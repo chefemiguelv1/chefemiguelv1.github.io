@@ -39,6 +39,8 @@ h2 { margin: 30px 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .02
 .pill:hover, .pill:focus-visible { background: #ecebe8; }
 .pill:active { transform: scale(.985); }
 .row { position: relative; }
+.row .pill { min-height: 64px; padding-left: 70px; padding-right: 70px; }
+.row .pill .th { position: absolute; left: 6px; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
 .pin { position: absolute; top: 50%; right: 8px; translate: 0 -50%; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: #111; color: #fff; transition: background .2s; }
 .pin:hover, .pin:focus-visible { background: #444; }
 .pin svg { width: 17px; height: 17px; }
@@ -68,22 +70,22 @@ h2 { margin: 30px 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .02
     </a>
   </div>
   <ul class="links">
-    <li><a class="pill" href="https://chefemiguelv1.github.io/" target="_blank" rel="noopener" data-pt="Visitar o site" data-en="Visit the website">Visitar o site</a></li>
+    <li><a class="pill" href="https://chefemiguelv1.github.io/" target="_blank" rel="noopener">Website</a></li>
     <li><a class="pill" href="https://www.instagram.com/chef_castrosilvamiguel/" target="_blank" rel="noopener">Instagram</a></li>
   </ul>
 
   <h2 data-pt="Restaurantes" data-en="Restaurants">Restaurantes</h2>
   <ul class="links">
     <li class="row">
-      <a class="pill" href="https://www.grancruzhouse.pt/restaurant" target="_blank" rel="noopener"><span>Casario<small data-pt="Porto · Reservar" data-en="Porto · Book a table">Porto · Reservar</small></span></a>
+      <a class="pill" href="https://www.grancruzhouse.pt/restaurant" target="_blank" rel="noopener"><img class="th" src="img/casario.webp" alt="" width="52" height="52" loading="lazy"><span>Casario<small data-pt="Porto" data-en="Porto">Porto</small></span></a>
       <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Casario%2C%20Gran%20Cruz%20House%2C%20Porto" target="_blank" rel="noopener" aria-label="Como chegar ao Casario" data-pt-label="Como chegar ao Casario" data-en-label="Directions to Casario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
     </li>
     <li class="row">
-      <a class="pill" href="https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia" target="_blank" rel="noopener"><span>deCastro Gaia<small data-pt="Vila Nova de Gaia · Reservar" data-en="Vila Nova de Gaia · Book a table">Vila Nova de Gaia · Reservar</small></span></a>
+      <a class="pill" href="https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia" target="_blank" rel="noopener"><img class="th" src="img/gaia.webp" alt="" width="52" height="52" loading="lazy"><span>deCastro Gaia<small data-pt="Vila Nova de Gaia" data-en="Vila Nova de Gaia">Vila Nova de Gaia</small></span></a>
       <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=deCastro%20Gaia%2C%20Av.%20de%20Diogo%20Leite%20162%2C%20Vila%20Nova%20de%20Gaia" target="_blank" rel="noopener" aria-label="Como chegar ao deCastro Gaia" data-pt-label="Como chegar ao deCastro Gaia" data-en-label="Directions to deCastro Gaia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
     </li>
     <li class="row">
-      <a class="pill" href="https://www.timeoutmarket.com/lisboa/comer-e-beber/miguel-castro-e-silva/" target="_blank" rel="noopener"><span>Time Out Market<small data-pt="Lisboa · Ver o menu" data-en="Lisbon · See the menu">Lisboa · Ver o menu</small></span></a>
+      <a class="pill" href="https://www.timeoutmarket.com/lisboa/comer-e-beber/miguel-castro-e-silva/" target="_blank" rel="noopener"><img class="th" src="img/timeout.webp" alt="" width="52" height="52" loading="lazy"><span>Time Out Market<small data-pt="Lisboa" data-en="Lisbon">Lisboa</small></span></a>
       <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Time%20Out%20Market%20Lisboa" target="_blank" rel="noopener" aria-label="Como chegar à Time Out Market" data-pt-label="Como chegar à Time Out Market" data-en-label="Directions to Time Out Market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
     </li>
   </ul>
@@ -91,7 +93,7 @@ h2 { margin: 30px 0 14px; font-size: 14px; font-weight: 700; letter-spacing: .02
   <h2 data-pt="Hotel e Quinta" data-en="Hotel and Estate">Hotel e Quinta</h2>
   <ul class="links">
     <li class="row">
-      <a class="pill" href="https://www.hotel.quintadeventozelo.pt/m/hotel-overview.html" target="_blank" rel="noopener"><span>Quinta de Ventozelo<small data-pt="Douro · Visitar o hotel" data-en="Douro Valley · Visit the hotel">Douro · Visitar o hotel</small></span></a>
+      <a class="pill" href="https://www.hotel.quintadeventozelo.pt/m/hotel-overview.html" target="_blank" rel="noopener"><img class="th" src="img/ventozelo.webp" alt="" width="52" height="52" loading="lazy"><span>Quinta de Ventozelo<small data-pt="Douro" data-en="Douro Valley">Douro</small></span></a>
       <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Quinta%20de%20Ventozelo%2C%20Ervedosa%20do%20Douro" target="_blank" rel="noopener" aria-label="Como chegar à Quinta de Ventozelo" data-pt-label="Como chegar à Quinta de Ventozelo" data-en-label="Directions to Quinta de Ventozelo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
     </li>
   </ul>
