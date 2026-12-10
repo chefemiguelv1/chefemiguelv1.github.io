@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miguel Castro e Silva</title>
+<meta name="description" content="Miguel Castro e Silva, cozinheiro. Site, Instagram e restaurantes.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Miguel Castro e Silva">
+<meta property="og:description" content="Cozinha portuguesa com alma">
+<meta property="og:image" content="https://chefemiguelv1.github.io/cartao/img/retrato.webp">
+<link rel="icon" href="img/logo.png">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Cormorant Garamond"; src: url(../assets/fonts/cormorant-garamond-latin.woff2) format("woff2"); font-weight: 300 600; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../assets/fonts/inter-latin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #f2f1ef; color: #111; font: 400 15px/1.5 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: none; }
+.card { max-width: 440px; min-height: 100svh; margin: 0 auto; background: #fff; padding-bottom: 40px; }
+.top { position: relative; }
+.top img.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
+.lang { position: absolute; top: 14px; right: 14px; display: flex; background: rgba(255,255,255,.92); border-radius: 99px; padding: 3px; }
+.lang button { border: 0; background: none; font: 600 11px/1 "Inter", sans-serif; letter-spacing: .08em; padding: 7px 10px; border-radius: 99px; color: #555; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #111; color: #fff; }
+.id { text-align: center; padding: 26px 24px 6px; }
+.id img { width: 44px; height: 44px; }
+h1 { margin: 10px 0 4px; font: 500 34px/1.05 "Cormorant Garamond", Georgia, serif; letter-spacing: -.01em; }
+.tag { margin: 0; color: #666; font-size: 14px; }
+.main { display: grid; gap: 10px; padding: 22px 20px 0; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 1px solid #111; border-radius: 10px; font-weight: 600; font-size: 14px; letter-spacing: .02em; transition: background .2s, color .2s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--dark { background: #111; color: #fff; }
+.btn:hover, .btn:focus-visible { background: #111; color: #fff; }
+.btn--dark:hover, .btn--dark:focus-visible { background: #333; }
+h2 { margin: 34px 20px 12px; font: 500 24px/1.1 "Cormorant Garamond", Georgia, serif; text-align: center; }
+.list { list-style: none; margin: 0; padding: 0 20px; display: grid; gap: 10px; }
+.place { display: grid; grid-template-columns: 64px 1fr; gap: 14px; align-items: center; padding: 10px; border: 1px solid #e3e1dd; border-radius: 12px; }
+.place img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; }
+.place b { display: block; font-weight: 600; font-size: 15px; line-height: 1.25; }
+.place small { display: block; color: #777; font-size: 12.5px; }
+.acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.acts a { font-size: 12px; font-weight: 600; padding: 7px 11px; border-radius: 99px; border: 1px solid #111; line-height: 1; transition: background .2s, color .2s; }
+.acts a:first-child { background: #111; color: #fff; }
+.acts a:hover, .acts a:focus-visible { background: #333; color: #fff; border-color: #333; }
+:focus-visible { outline: 2px solid #111; outline-offset: 2px; }
+@media (min-width: 480px) { body { padding: 24px 0; } .card { min-height: 0; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.08); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top">
+    <img class="photo" src="img/retrato.webp" alt="Miguel Castro e Silva" width="1000" height="750" fetchpriority="high">
+    <div class="lang" role="group" aria-label="Língua / Language">
+      <button type="button" data-set="pt" aria-pressed="true">PT</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+
+  <div class="id">
+    <img src="img/logo.png" alt="" width="44" height="44">
+    <h1>Miguel Castro e Silva</h1>
+    <p class="tag" data-pt="Cozinha portuguesa com alma" data-en="Portuguese cooking with soul">Cozinha portuguesa com alma</p>
+  </div>
+
+  <nav class="main">
+    <a class="btn btn--dark" id="site" href="https://chefemiguelv1.github.io/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      <span data-pt="Visitar o site" data-en="Visit the website">Visitar o site</span>
+    </a>
+    <a class="btn" href="https://www.instagram.com/chef_castrosilvamiguel/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagram
+    </a>
+  </nav>
+
+  <h2 data-pt="Restaurantes" data-en="Restaurants">Restaurantes</h2>
+  <ul class="list">
+    <li class="place">
+      <img src="img/casario.webp" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <b>Casario</b>
+        <small data-pt="Ribeira, Porto" data-en="Ribeira, Porto">Ribeira, Porto</small>
+        <div class="acts">
+          <a href="https://www.grancruzhouse.pt/restaurant" target="_blank" rel="noopener" data-pt="Reservar" data-en="Book">Reservar</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Casario%2C%20Gran%20Cruz%20House%2C%20Porto" target="_blank" rel="noopener" data-pt="Como chegar" data-en="Directions">Como chegar</a>
+        </div>
+      </div>
+    </li>
+    <li class="place">
+      <img src="img/gaia.webp" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <b>deCastro Gaia</b>
+        <small data-pt="Vila Nova de Gaia" data-en="Vila Nova de Gaia">Vila Nova de Gaia</small>
+        <div class="acts">
+          <a href="https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia" target="_blank" rel="noopener" data-pt="Reservar" data-en="Book">Reservar</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=deCastro%20Gaia%2C%20Av.%20de%20Diogo%20Leite%20162%2C%20Vila%20Nova%20de%20Gaia" target="_blank" rel="noopener" data-pt="Como chegar" data-en="Directions">Como chegar</a>
+        </div>
+      </div>
+    </li>
+    <li class="place">
+      <img src="img/timeout.webp" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <b>Time Out Market</b>
+        <small data-pt="Mercado da Ribeira, Lisboa" data-en="Mercado da Ribeira, Lisbon">Mercado da Ribeira, Lisboa</small>
+        <div class="acts">
+          <a href="https://www.timeoutmarket.com/lisboa/" target="_blank" rel="noopener" data-pt="Ver o mercado" data-en="See the market">Ver o mercado</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Time%20Out%20Market%20Lisboa" target="_blank" rel="noopener" data-pt="Como chegar" data-en="Directions">Como chegar</a>
+        </div>
+      </div>
+    </li>
+    <li class="place">
+      <img src="img/ventozelo.webp" alt="" width="64" height="64" loading="lazy">
+      <div>
+        <b>Quinta de Ventozelo</b>
+        <small data-pt="Douro" data-en="Douro Valley">Douro</small>
+        <div class="acts">
+          <a href="https://www.hotel.quintadeventozelo.pt/m/hotel-overview.html" target="_blank" rel="noopener" data-pt="Visitar" data-en="Visit">Visitar</a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Quinta%20de%20Ventozelo%2C%20Ervedosa%20do%20Douro" target="_blank" rel="noopener" data-pt="Como chegar" data-en="Directions">Como chegar</a>
+        </div>
+      </div>
+    </li>
+  </ul>
+</main>
+<script>
+(function () {
+  var btns = document.querySelectorAll('.lang button');
+  function set(l) {
+    document.documentElement.lang = l === 'en' ? 'en' : 'pt-PT';
+    document.querySelectorAll('[data-' + l + ']').forEach(function (el) { el.textContent = el.getAttribute('data-' + l); });
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === l ? 'true' : 'false'); });
+    try { localStorage.setItem('mcs-lang', l); } catch (e) {}
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.set); }); });
+  var saved = null; try { saved = localStorage.getItem('mcs-lang'); } catch (e) {}
+  var l = saved || ((navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en');
+  if (l !== 'pt') set(l);
+})();
+</script>
+</body>
+</html>
