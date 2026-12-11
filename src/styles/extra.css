@@ -379,3 +379,13 @@ p { text-wrap: pretty; }
   .hero--video::before { background: radial-gradient(ellipse 90% 40% at 50% 50%, rgba(0,0,0,.45), rgba(0,0,0,0) 100%), linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,0) 30%); }
   .hero > .hero__sound { position: absolute; right: 50%; bottom: 1.6rem; margin: 0; transform: translateX(50%); align-self: auto; }
 }
+
+/* Hero: frase em baixo, centrada, logo por cima do botao de som (telemovel e PC) */
+.hero.hero--video { justify-content: flex-end; align-items: center; padding-bottom: clamp(1.75rem, 4vw, 3rem); }
+.hero--video::before { background: linear-gradient(to top, rgba(0,0,0,.66), rgba(0,0,0,.28) 28%, rgba(0,0,0,0) 52%); }
+.hero > .hero__sound { position: relative; right: auto; bottom: auto; transform: none; margin-top: clamp(1rem, 2vw, 1.4rem); align-self: center; }
+@media (max-width: 900px) {
+  .hero.hero--video { justify-content: flex-end; padding-bottom: 1.6rem; }
+  .hero--video::before { background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.3) 26%, rgba(0,0,0,0) 48%); }
+  .hero > .hero__sound { position: relative; right: auto; bottom: auto; transform: none; margin-top: 1rem; }
+}
