@@ -112,7 +112,7 @@ export function Footer() {
         <div><h3>Informação legal</h3><a href="privacidade.html">Política de privacidade</a><a href="cookies.html">Política de cookies</a><a href="termos.html">Termos de utilização</a><a href="termos.html#litigios">Resolução de litígios</a><a href="https://www.livroreclamacoes.pt" {...out}>Livro de Reclamações</a></div>
         <div><h3>Seguir</h3><a href={INSTAGRAM} {...out}>Instagram</a></div>
       </div>
-      <p className="sitefoot__copy">© 2026 Miguel Castro e Silva. Todos os direitos reservados.</p>
+      <p className="sitefoot__copy">© 2026 Miguel Castro e Silva. Todos os direitos reservados.<span className="sitefoot__credit">Música do filme: “Dreams Become Real”, de Kevin MacLeod (<a href="https://incompetech.com" {...out}>incompetech.com</a>), licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt" {...out}>CC BY 3.0</a>.</span></p>
     </footer>
   );
 }

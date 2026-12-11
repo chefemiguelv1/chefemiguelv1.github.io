@@ -1,10 +1,78 @@
+import { useEffect, useRef, useState } from 'react';
 import { srcset } from '../img.js';
+
 // Hero and the chef's biography.
+
+const VIDEO = 'assets/video/hero-';
+// phones and "save data" get the 720p file, everyone else 1080p
+const videoSize = () => (matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData ? '720' : '1080');
+const stillMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Browsers only autoplay without sound, so the film starts muted and the button turns the sound on.
+// With "reduce motion" it does not start by itself: the button plays it with sound.
 export function Hero() {
+  const video = useRef(null);
+  const [size] = useState(videoSize);
+  const [still] = useState(stillMotion);
+  const [sound, setSound] = useState(false);
+  const want = useRef(!still); // should it be playing when the hero is on screen
+  const heard = useRef(false); // the first time the sound is turned on, start from the beginning
+
+  useEffect(() => {
+    const v = video.current;
+    v.defaultMuted = true;
+    v.muted = true;
+    const sync = () => setSound(!v.muted);
+    v.addEventListener('volumechange', sync);
+    // pause when the hero leaves the screen, play again when it comes back
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && want.current) v.play().catch(() => {});
+      else if (!e.isIntersecting) v.pause();
+    }, { threshold: 0.2 });
+    io.observe(v);
+    return () => { io.disconnect(); v.removeEventListener('volumechange', sync); };
+  }, []);
+
+  const toggleSound = () => {
+    const v = video.current;
+    if (v.muted) {
+      if (!heard.current) { heard.current = true; v.currentTime = 0; }
+      v.muted = false;
+      want.current = true;
+      v.play().catch(() => { v.muted = true; });
+    } else {
+      v.muted = true;
+      if (still) { want.current = false; v.pause(); }
+    }
+  };
+
   return (
-    <section className="hero">
-      <img className="hero__img" src="assets/img/hero_retrato_pb.jpg" srcSet={srcset("assets/img/hero_retrato_pb.jpg", true)} sizes="100vw" fetchPriority="high" alt="Miguel Castro e Silva" />
+    <section className="hero hero--video">
+      <video
+        ref={video}
+        className="hero__video"
+        poster={VIDEO + 'poster.jpg'}
+        autoPlay={!still}
+        muted
+        loop
+        playsInline
+        preload={still ? 'none' : 'auto'}
+        aria-label="Filme sobre Miguel Castro e Silva: a cozinha, os pratos e os restaurantes"
+      >
+        <source src={VIDEO + size + '.webm'} type='video/webm; codecs="av01.0.08M.08, opus"' />
+        <source src={VIDEO + size + '.mp4'} type="video/mp4" />
+      </video>
       <h1>Cozinha portuguesa com alma.</h1>
+      <button type="button" className="hero__sound" aria-pressed={sound} onClick={toggleSound}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {still && !sound
+            ? <path className="spk" d="M8 5.5v13l10.5-6.5z" />
+            : <path className="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />}
+          {sound && <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />}
+          {!sound && !still && <path d="M16 9.5l5 5M21 9.5l-5 5" />}
+        </svg>
+        <span>{sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som'}</span>
+      </button>
     </section>
   );
 }

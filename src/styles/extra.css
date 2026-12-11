@@ -329,3 +329,41 @@ p { text-wrap: pretty; }
   .shelf figure img { height: 150px; }
 }
 .gallery .head { margin-bottom: 1.6rem; }
+
+/* Base visual (dez 2026): titulos em Cormorant Garamond, mais pequenos que na versao 2. O texto continua em Inter. */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/cormorant-garamond-500.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/cormorant-garamond-600.woff2") format("woff2"); }
+:root { --serif: "Cormorant Garamond", Garamond, Georgia, serif; }
+.title, .hero h1, .statement, .press blockquote, .wines__quote, .hp h2, .hp__story blockquote, .house h3, .path__list h3, .shelf h3 { font-family: var(--serif); font-variant-numeric: lining-nums; }
+.title { font-weight: 500; font-size: clamp(2.25rem, 4.2vw, 3.6rem); line-height: 1.02; letter-spacing: -.012em; }
+.hero h1 { font-weight: 500; font-size: clamp(2.7rem, 5.4vw, 5rem); line-height: .98; letter-spacing: -.015em; }
+.statement { font-weight: 500; font-size: clamp(1.75rem, 2.6vw, 2.45rem); line-height: 1.14; letter-spacing: -.008em; }
+.press blockquote { font-weight: 500; font-size: clamp(1.7rem, 2.9vw, 2.6rem); line-height: 1.18; letter-spacing: -.008em; }
+.wines__quote, .wines .wines__quote { font-weight: 500; font-size: clamp(1.3rem, 1.05rem + .8vw, 1.75rem); line-height: 1.32; letter-spacing: 0; }
+.hp h2 { font-weight: 500; font-size: clamp(1.85rem, 2.8vw, 2.5rem); line-height: 1.08; letter-spacing: -.01em; }
+.hp__story blockquote { font-weight: 500; font-size: 1.35rem; line-height: 1.4; }
+.house h3 { font-weight: 600; font-size: 1.75rem; letter-spacing: -.005em; }
+.houses--old .house h3 { font-size: 1.35rem; }
+.path__list h3 { font-weight: 600; font-size: 1.5rem; letter-spacing: -.005em; }
+.path__list h3 small { font-family: var(--sans); font-variant-numeric: normal; }
+.shelf h3 { font-weight: 600; font-size: 1.4rem; letter-spacing: 0; }
+@media (max-width: 900px) {
+  .hero h1 { font-size: 2.45rem; letter-spacing: -.01em; }
+  .house h3 { font-size: 1.4rem; }
+  .shelf h3 { font-size: 1.1rem; }
+}
+
+/* Hero com o filme (dez 2026): so o video e a frase, mais o botao de som */
+.hero > .hero__video { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: #000; }
+.hero--video::before { background: linear-gradient(to right, rgba(0,0,0,.58), rgba(0,0,0,.18) 52%, rgba(0,0,0,0) 74%), linear-gradient(to top, rgba(0,0,0,.42), rgba(0,0,0,0) 38%); }
+.hero--video h1 { text-shadow: 0 1px 24px rgba(0,0,0,.35); }
+.hero > .hero__sound { position: absolute; right: var(--gut); bottom: clamp(2rem, 4vw, 3.25rem); z-index: 3; display: inline-flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem .7rem .9rem; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; background: rgba(0,0,0,.28); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; font: 700 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; transition: background .25s, color .25s, border-color .25s; }
+.hero__sound svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hero__sound .spk { fill: currentColor; stroke-width: 1.2; }
+.hero__sound:hover { background: #fff; color: var(--ink); border-color: #fff; }
+@media (max-width: 900px) {
+  .hero--video::before { background: linear-gradient(to top, rgba(0,0,0,.72), rgba(0,0,0,.12) 55%, rgba(0,0,0,0) 75%); }
+  .hero > .hero__sound { position: relative; right: auto; bottom: auto; align-self: flex-start; margin-top: 1.2rem; }
+}
+.sitefoot__credit { display: block; margin-top: .45rem; font-size: .75rem; }
+.sitefoot__credit a { text-decoration: underline; text-underline-offset: 2px; }
