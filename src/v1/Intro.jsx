@@ -4,8 +4,11 @@ import { srcset } from '../img.js';
 // Hero and the chef's biography.
 
 const VIDEO = 'assets/video/hero-';
-// phones and "save data" get the 720p file, everyone else 1080p
-const videoSize = () => (matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData ? '720' : '1080');
+// portrait screens (phones) get the vertical cut; small or "save data" screens 720p; everyone else 1080p
+const videoSize = () => {
+  if (matchMedia('(max-aspect-ratio: 4/5)').matches) return 'vert';
+  return matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData ? '720' : '1080';
+};
 const stillMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Browsers only autoplay without sound, so the film starts muted and the button turns the sound on.
@@ -51,7 +54,7 @@ export function Hero() {
       <video
         ref={video}
         className="hero__video"
-        poster={VIDEO + 'poster.jpg'}
+        poster={VIDEO + (size === 'vert' ? 'vert-poster.jpg' : 'poster.jpg')}
         autoPlay={!still}
         muted
         loop

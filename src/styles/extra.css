@@ -367,3 +367,15 @@ p { text-wrap: pretty; }
 }
 .sitefoot__credit { display: block; margin-top: .45rem; font-size: .75rem; }
 .sitefoot__credit a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Hero: frase numa linha, ao centro (pedido do Afonso, 11 dez) */
+.hero.hero--video { justify-content: center; align-items: center; text-align: center; padding-bottom: 0; }
+.hero--video h1 { max-width: none; white-space: nowrap; font-size: min(4.6rem, 6.2vw); }
+.hero--video::before { background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(0,0,0,.42), rgba(0,0,0,0) 100%), linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 30%); }
+.hero > .hero__sound { right: 50%; transform: translateX(50%); }
+@media (max-width: 900px) {
+  .hero.hero--video { justify-content: center; }
+  .hero--video h1 { font-size: 6.9vw; letter-spacing: -.005em; }
+  .hero--video::before { background: radial-gradient(ellipse 90% 40% at 50% 50%, rgba(0,0,0,.45), rgba(0,0,0,0) 100%), linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,0) 30%); }
+  .hero > .hero__sound { position: absolute; right: 50%; bottom: 1.6rem; margin: 0; transform: translateX(50%); align-self: auto; }
+}
