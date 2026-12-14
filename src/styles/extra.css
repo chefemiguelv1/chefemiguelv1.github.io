@@ -544,3 +544,4 @@ button.shelf__buy { background: none; border: 0; border-bottom: 1px solid curren
 .hp__story .hp__brand { display: block; width: auto; height: clamp(44px, 5vw, 64px); max-width: 240px; aspect-ratio: auto; object-fit: contain; margin: 0 0 1.6rem; }
 /* Safari: os botões não herdam a letra; igualar aos links do menu */
 .bar__nav .dd__btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.sitefoot .etiqueta-mawebs__local { color: rgba(0,0,0,.72); }

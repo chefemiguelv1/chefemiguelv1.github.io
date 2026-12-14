@@ -133,7 +133,7 @@ export function Footer() {
       </div>
       <p className="sitefoot__copy">© 2026 Miguel Castro e Silva. Todos os direitos reservados.<span className="sitefoot__credit">Música do filme: “Dreams Become Real”, de Kevin MacLeod (<a href="https://incompetech.com" {...out}>incompetech.com</a>), licença <a href="https://creativecommons.org/licenses/by/3.0/deed.pt" {...out}>CC BY 3.0</a>.</span></p>
       <div className="sitefoot__badge">
-        <a className="etiqueta-mawebs" href="https://mawebs.com" {...out} aria-label="Site feito pela MA Webs, mawebs.com">
+        <a className="etiqueta-mawebs" href="https://mawebs.com" {...out}>
           <span className="etiqueta-mawebs__nome">MA WEBS</span><span className="etiqueta-mawebs__local">FEITO À MÃO EM MAFRA</span>
         </a>
       </div>
