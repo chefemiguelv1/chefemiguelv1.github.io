@@ -11,6 +11,7 @@ import ProjectPage from './v1/ProjectPage.jsx';
 import { HOUSES } from './data/houses.js';
 import { PROJECTS } from './data/projects.js';
 import { LightboxProvider } from './lightbox.jsx';
+import { LangProvider, useLang } from './i18n.jsx';
 import './styles/v1.css';
 import './styles/extra.css';
 
@@ -27,6 +28,11 @@ const isProject = (id) => PROJECTS.some((p) => p.id === id);
 const pageName = (id) => (PROJECTS.find((p) => p.id === id) || HOUSES.find((h) => h.id === id)).name;
 
 export default function App() {
+  return <LangProvider><Site /></LangProvider>;
+}
+
+function Site() {
+  const { t } = useLang();
   const [house, setHouse] = useState(houseFromHash);
 
   useEffect(() => {
@@ -39,9 +45,11 @@ export default function App() {
   useEffect(() => {
     const target = !house && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView(); else scrollTo(0, 0);
-    document.title = house ? pageName(house) + ' · Miguel Castro e Silva' : 'Miguel Castro e Silva · Cozinheiro';
     return startReveal();
   }, [house]);
+  useEffect(() => {
+    document.title = house ? t(pageName(house)) + ' · Miguel Castro e Silva' : t('Miguel Castro e Silva · Cozinheiro');
+  }, [house, t]);
 
   return (
     <LightboxProvider>

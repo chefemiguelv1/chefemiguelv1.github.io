@@ -3,12 +3,14 @@ import { sm } from '../img.js';
 import { useLightbox } from '../lightbox.jsx';
 import { COLLAB } from '../data/content.js';
 import { PROJECTS, EVENTS, EVENT_FILMS } from '../data/projects.js';
+import { useLang } from '../i18n.jsx';
 
 // Projetos e Eventos (dez 2026, replaces the Vinhos section): the continuous projects, each
 // with its own page (#/id), then the events with Melody's captions, the event videos and
 // the collaborations.
 export default function Wines() {
   const open = useLightbox();
+  const { t } = useLang();
   const [all, setAll] = useState(false);
   const FIRST = 8;
   const shown = all ? EVENTS : EVENTS.slice(0, FIRST);
@@ -21,8 +23,8 @@ export default function Wines() {
   return (
     <section className="wines" id="projetos">
       <div className="head">
-        <div><p className="label">Projetos e Eventos</p><h2 className="title">Projetos <em>e eventos</em></h2></div>
-        <p className="head__aside">Para lá dos restaurantes: projetos que continuam e os eventos onde leva a sua cozinha.</p>
+        <div><p className="label">{t('Projetos e Eventos')}</p><h2 className="title">{t('Projetos')} <em>{t('e eventos')}</em></h2></div>
+        <p className="head__aside">{t('Para lá dos restaurantes: projetos que continuam e os eventos onde leva a sua cozinha.')}</p>
       </div>
 
       <div className="houses houses--proj">
@@ -33,29 +35,29 @@ export default function Wines() {
                 ? <img src={p.logoLight} alt="" loading="lazy" />
                 : <img src={sm(p.cover)} alt="" loading="lazy" style={p.coverPos ? { objectPosition: p.coverPos } : undefined} />}
             </div>
-            <h3>{p.name}</h3>
-            <p>{p.line}</p>
-            <small>{p.text}</small>
-            <span className="house__go">Ver projeto →</span>
+            <h3>{t(p.name)}</h3>
+            <p>{t(p.line)}</p>
+            <small>{t(p.text)}</small>
+            <span className="house__go">{t('Ver projeto →')}</span>
           </a>
         ))}
       </div>
 
       <div className="events" id="eventos">
-        <p className="label">Eventos</p>
+        <p className="label">{t('Eventos')}</p>
         <div className="events__grid">
           {shown.map((e, i) => (
             <figure key={e.img}>
-              <button type="button" className="hp__zoom" onClick={() => open(items, i)} aria-label={'Ampliar: ' + e.cap}>
+              <button type="button" className="hp__zoom" onClick={() => open(items, i)} aria-label={t('Ampliar') + ': ' + t(e.cap)}>
                 <img src={sm(e.img)} alt="" loading="lazy" />
               </button>
-              <figcaption>{e.cap}</figcaption>
+              <figcaption>{t(e.cap)}</figcaption>
             </figure>
           ))}
         </div>
         <div className="path__more">
           <button type="button" onClick={toggle} aria-expanded={all}>
-            {all ? 'Mostrar menos' : 'Ver todos os eventos (' + EVENTS.length + ')'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+            {all ? t('Mostrar menos') : t('Ver todos os eventos') + ' (' + EVENTS.length + ')'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
           </button>
         </div>
 
@@ -63,15 +65,15 @@ export default function Wines() {
           {EVENT_FILMS.map((v) => (
             <button key={v.id} type="button" className="film" onClick={() => open([{ video: v.id, title: v.title }], 0)}>
               <span className="film__img"><img src={sm(v.thumb)} alt="" loading="lazy" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
-              <span className="film__t">{v.title}</span>
+              <span className="film__t">{t(v.title)}</span>
             </button>
           ))}
         </div>
       </div>
 
       <div className="collab">
-        <p className="label">Colaborações</p>
-        <ul>{COLLAB.map((c) => <li key={c.b}><b>{c.b}</b><span>{c.s}</span></li>)}</ul>
+        <p className="label">{t('Colaborações')}</p>
+        <ul>{COLLAB.map((c) => <li key={c.b}><b>{t(c.b)}</b><span>{t(c.s)}</span></li>)}</ul>
       </div>
     </section>
   );

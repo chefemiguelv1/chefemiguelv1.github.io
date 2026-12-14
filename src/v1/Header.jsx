@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { HOUSES } from '../data/houses.js';
 import { BOOKS, INSTAGRAM } from '../data/content.js';
+import { useLang } from '../i18n.jsx';
 
 const Chevron = ({ w = 1.8 }) => (
   <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth={w} /></svg>
@@ -31,7 +32,7 @@ export default function Header() {
   const [solid, setSolid] = useState(false);
   const [menu, setMenu] = useState(false);
   const [sub, setSub] = useState(null);
-  const [lang, setLang] = useState('pt');
+  const { lang, setLang, t } = useLang();
 
   useEffect(() => {
     // the page can change (home or a restaurant), so look for its hero each time
@@ -47,7 +48,7 @@ export default function Header() {
   }, [menu]);
 
   const Lang = () => (
-    <div className="lang" role="group" aria-label="Língua">
+    <div className="lang" role="group" aria-label={t('Língua')}>
       {['pt', 'en'].map((l) => <button key={l} type="button" lang={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}
     </div>
   );
@@ -59,21 +60,21 @@ export default function Header() {
         <a className="bar__mark" href="#top"><img className="bar__logo" src="assets/img/logo.png" alt="" width="36" height="36" /><b>Miguel Castro e Silva</b></a>
         <div className="bar__right">
           <nav className="bar__nav">
-            <a href="#chef">O Chef</a>
-            <a href="#percurso">Percurso</a>
-            <Dropdown label="Restaurantes">
-              {CURRENT.map((h) => <a key={h.id} href={'#/' + h.id}>{h.name}<small>{h.place}</small></a>)}
+            <a href="#chef">{t('O Chef')}</a>
+            <a href="#percurso">{t('Percurso')}</a>
+            <Dropdown label={t('Restaurantes')}>
+              {CURRENT.map((h) => <a key={h.id} href={'#/' + h.id}>{h.name}<small>{t(h.place)}</small></a>)}
             </Dropdown>
-            <a href="#projetos">Projetos e Eventos</a>
-            <Dropdown label="Livros">
-              {BOOKS.map((b) => <a key={b.id} href={'#' + b.id}>{b.title}<small>{b.year}</small></a>)}
+            <a href="#projetos">{t('Projetos e Eventos')}</a>
+            <Dropdown label={t('Livros')}>
+              {BOOKS.map((b) => <a key={b.id} href={'#' + b.id}>{t(b.title)}<small>{b.year}</small></a>)}
             </Dropdown>
-            <a href="#imprensa">Imprensa</a>
-            <a href="#galeria">Galeria</a>
-            <a href="#contactos">Contactos</a>
+            <a href="#imprensa">{t('Imprensa')}</a>
+            <a href="#galeria">{t('Galeria')}</a>
+            <a href="#contactos">{t('Contactos')}</a>
           </nav>
           <Lang />
-          <button className="bar__burger" type="button" aria-label="Abrir menu" aria-expanded={menu} onClick={() => setMenu(true)}>
+          <button className="bar__burger" type="button" aria-label={t('Abrir menu')} aria-expanded={menu} onClick={() => setMenu(true)}>
             <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" strokeWidth="2"><path d="M0 1h20M0 7h20M0 13h20" /></svg><span>Menu</span>
           </button>
         </div>
@@ -83,24 +84,24 @@ export default function Header() {
         <div className="mnav__top">
           <span className="bar__mark"><img className="bar__logo" src="assets/img/logo.png" alt="" width="36" height="36" /><b>Miguel Castro e Silva</b></span>
           <button className="mnav__close" type="button" onClick={close}>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 2l12 12M14 2L2 14" /></svg>Fechar
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 2l12 12M14 2L2 14" /></svg>{t('Fechar')}
           </button>
         </div>
         <nav className="mnav__list">
-          <a href="#chef" onClick={close}>O Chef</a>
-          <a href="#percurso" onClick={close}>Percurso</a>
+          <a href="#chef" onClick={close}>{t('O Chef')}</a>
+          <a href="#percurso" onClick={close}>{t('Percurso')}</a>
           <div className={'mnav__sub' + (sub === 'r' ? ' open' : '')}>
-            <button type="button" onClick={() => setSub(sub === 'r' ? null : 'r')}>Restaurantes <Chevron w={1.6} /></button>
+            <button type="button" onClick={() => setSub(sub === 'r' ? null : 'r')}>{t('Restaurantes')} <Chevron w={1.6} /></button>
             <div>{CURRENT.map((h) => <a key={h.id} href={'#/' + h.id} onClick={close}>{h.name}</a>)}</div>
           </div>
-          <a href="#projetos" onClick={close}>Projetos e Eventos</a>
+          <a href="#projetos" onClick={close}>{t('Projetos e Eventos')}</a>
           <div className={'mnav__sub' + (sub === 'l' ? ' open' : '')}>
-            <button type="button" onClick={() => setSub(sub === 'l' ? null : 'l')}>Livros <Chevron w={1.6} /></button>
-            <div>{BOOKS.map((b) => <a key={b.id} href={'#' + b.id} onClick={close}>{b.title}</a>)}</div>
+            <button type="button" onClick={() => setSub(sub === 'l' ? null : 'l')}>{t('Livros')} <Chevron w={1.6} /></button>
+            <div>{BOOKS.map((b) => <a key={b.id} href={'#' + b.id} onClick={close}>{t(b.title)}</a>)}</div>
           </div>
-          <a href="#imprensa" onClick={close}>Imprensa</a>
-          <a href="#galeria" onClick={close}>Galeria</a>
-          <a href="#contactos" onClick={close}>Contactos</a>
+          <a href="#imprensa" onClick={close}>{t('Imprensa')}</a>
+          <a href="#galeria" onClick={close}>{t('Galeria')}</a>
+          <a href="#contactos" onClick={close}>{t('Contactos')}</a>
         </nav>
         <div className="mnav__foot"><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></div>
       </div>

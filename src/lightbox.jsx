@@ -1,10 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { useLang } from './i18n.jsx';
 
 // One enlarged view for the whole page: photos (dishes, gallery) and films.
 const LightboxContext = createContext(() => {});
 export const useLightbox = () => useContext(LightboxContext);
 
 export function LightboxProvider({ children }) {
+  const { t } = useLang();
   const [state, setState] = useState(null); // { items, at }
   const open = useCallback((items, at) => setState({ items, at }), []);
   const close = () => setState(null);
@@ -27,13 +29,13 @@ export function LightboxProvider({ children }) {
     <LightboxContext.Provider value={open}>
       {children}
       <div className={'lb' + (state ? ' open' : '')} aria-hidden={!state} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-        <button className="lb__x" type="button" onClick={close}>Fechar ✕</button>
-        {state && state.items.length > 1 && <button className="lb__p" type="button" aria-label="Anterior" onClick={() => step(-1)}>←</button>}
+        <button className="lb__x" type="button" onClick={close}>{t('Fechar ✕')}</button>
+        {state && state.items.length > 1 && <button className="lb__p" type="button" aria-label={t('Anterior')} onClick={() => step(-1)}>←</button>}
         {it && (it.video
-          ? <div className="lb__film"><iframe src={'https://www.youtube-nocookie.com/embed/' + it.video + '?autoplay=1&rel=0'} title={it.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
-          : <img src={it.img} alt={it.title || ''} />)}
-        {state && state.items.length > 1 && <button className="lb__n" type="button" aria-label="Seguinte" onClick={() => step(1)}>→</button>}
-        <div className="lb__cap"><b>{it && it.title}</b><span>{it && it.place}</span></div>
+          ? <div className="lb__film"><iframe src={'https://www.youtube-nocookie.com/embed/' + it.video + '?autoplay=1&rel=0'} title={t(it.title)} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
+          : <img src={it.img} alt={t(it.title) || ''} />)}
+        {state && state.items.length > 1 && <button className="lb__n" type="button" aria-label={t('Seguinte')} onClick={() => step(1)}>→</button>}
+        <div className="lb__cap"><b>{it && t(it.title)}</b><span>{it && t(it.place)}</span></div>
       </div>
     </LightboxContext.Provider>
   );
