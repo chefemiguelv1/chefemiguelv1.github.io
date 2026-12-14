@@ -465,3 +465,77 @@ p { text-wrap: pretty; }
 .path__items li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 1px; background: currentColor; opacity: .6; }
 .path__list img.path__fit { object-fit: contain; background: #fff; padding: 6px; }
 .path__list img.path__logo { object-fit: contain; background: #fff; padding: 6px 4px; filter: none; }
+
+/* Livros: 4 livros; o do Club Portuense abre as fotos do lançamento */
+.shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 1180px; }
+.shelf__open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+button.shelf__buy { background: none; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; cursor: pointer; }
+@media (max-width: 760px) { .shelf { grid-template-columns: 1fr 1fr; row-gap: 2.2rem; } }
+
+/* Imprensa: entrevista no início e imagem em alguns prémios (dez 2026) */
+.press__film { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; width: 100%; margin: 0 0 clamp(3rem, 5vw, 4.5rem); padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; }
+.press__film:hover .film__img img { transform: scale(1.03); }
+.press__filmtxt { font: 500 clamp(1.25rem, 1rem + 1vw, 1.9rem)/1.25 var(--serif); }
+.press__filmtxt small { display: block; margin-bottom: .9rem; font: 700 .7rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.prizes__img { width: 64px; height: 84px; margin-bottom: .5rem; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; overflow: hidden; }
+.prizes__img img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 760px) { .press__film { grid-template-columns: 1fr; } }
+
+/* Galeria: só o rótulo, sem título grande */
+.gallery .head { margin-bottom: 1.2rem; }
+.gallery__label { margin: 0; }
+
+/* Chef: filme da biografia, discreto, sobre a foto */
+.chef__media { position: relative; display: block; }
+.chef__play { position: absolute; left: 1rem; bottom: 1rem; display: inline-flex; align-items: center; gap: .6rem; padding: .45rem 1rem .45rem .45rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--ink); font: 700 .68rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s; }
+.chef__play:hover { background: #fff; }
+.chef__play i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); }
+.chef__play svg { width: 12px; fill: #fff; margin-left: 2px; }
+
+/* Perguntas frequentes */
+.faq { background: var(--paper); border-top: 1px solid var(--line); }
+.faq__list { max-width: 920px; border-top: 1px solid var(--ink); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.3rem 0; font-weight: 600; font-size: 1.05rem; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary span { flex: none; font: 400 1.5rem/1 var(--sans); transition: transform .3s; }
+.faq details[open] summary span { transform: rotate(45deg); }
+.faq details p { max-width: 44rem; padding: 0 0 1.4rem; color: #3b3530; }
+
+/* Contactos: reservas por restaurante */
+.contact__sub { margin: 2.2rem 0 .6rem; font: 700 .7rem var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.contact__res { max-width: 26rem; border-top: 1px solid var(--line); }
+.contact__res a { display: flex; align-items: baseline; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.contact__res small { color: var(--muted); font-weight: 400; font-size: .82rem; }
+.contact__res span { margin-left: auto; }
+.contact__res a:hover { color: #8A8075; }
+
+/* Rodapé: colunas iguais, sem o nome, selo MA Webs pequeno no fim */
+.sitefoot { display: block; position: relative; }
+.sitefoot__up { position: absolute; right: var(--gut); top: clamp(3rem, 5vw, 4rem); }
+.sitefoot__cols { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-right: 3rem; }
+.sitefoot__badge { margin: 1.5rem 0 0; justify-content: center; }
+.sitefoot .etiqueta-mawebs { padding: 6px 14px; transform: scale(.85); }
+.sitefoot .etiqueta-mawebs__nome { font-size: 10px; }
+.sitefoot .etiqueta-mawebs__local { font-size: 7px; }
+@media (max-width: 1100px) { .sitefoot__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .sitefoot__cols { grid-template-columns: 1fr 1fr; padding-right: 0; } .sitefoot__up { top: auto; bottom: 1.5rem; } }
+
+/* Ecrãs de portátil (MacBook): folga no cabeçalho para o PT/EN nunca ser cortado */
+.bar__right { flex-shrink: 0; }
+.bar__mark { min-width: 0; }
+@media (max-width: 1480px) {
+  .bar__nav { gap: .95rem; letter-spacing: .07em; font-size: .7rem; }
+  .bar__right { gap: 1.1rem; }
+  .bar__mark b { font-size: 1.05rem; }
+}
+@media (max-width: 1300px) {
+  .bar__nav { display: none; }
+  .bar__burger { display: inline-flex; }
+}
+.prizes li.has-img { position: relative; padding-right: 5rem; }
+.prizes li.has-img .prizes__img { position: absolute; top: 1.2rem; right: 1.2rem; width: 52px; height: 68px; margin: 0; }
+@media (max-width: 760px) {
+  .prizes li.has-img { padding-right: 0; }
+  .prizes li.has-img .prizes__img { position: static; width: 44px; height: 58px; margin-bottom: .4rem; }
+}

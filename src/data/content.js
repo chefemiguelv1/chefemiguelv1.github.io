@@ -28,24 +28,35 @@ export const TIMELINE = [
   { y: '2018', t: 'Casario', where: 'Ribeira, Porto', items: ['Abre o restaurante Casario, no Porto, a quatro mãos com o chef José Guedes.'], img: A + 'restaurantes/casario.webp' },
   { y: '2021', t: 'Prémio Cutipol', where: 'Mesa Marcada · National Geographic', items: ['Prémio Especial Cutipol da Mesa Marcada, votado por um painel de 22 chefs.', 'A Quinta de Ventozelo é distinguida pela National Geographic Traveller.'], img: PJ + 'ventozelo/vz-national-geographic.jpg', fit: true },
   { y: '2022', t: 'Cantina Incomum', where: 'Com Pedro Sá', items: ['Cria com Pedro Sá a Cantina Incomum, uma forma diferente de fazer um refeitório de empresa. O modelo ganha adeptos e tem sido replicado.'], img: PJ + 'cantina/cantina-worten.jpg' },
-  { y: '2026', t: 'À Mesa do Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.'], img: PJ + 'eventos/cport-lancamento-1.jpg' },
+  { y: '2026', t: 'À Mesa do Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.'], img: A + 'livros/club-portuense-capa.jpg', fit: true },
   { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'] }
 ];
 
 export const BOOKS = [
   { id: 'l-aromas', title: 'Uma Cozinha de Aromas', year: '2001', img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', note: 'Com José Nogueira Gil. Editora Civilização. Esgotado.', buy: q('Uma Cozinha de Aromas Miguel Castro e Silva livro') },
   { id: 'l-food', title: 'The Food & Cooking of Portugal', year: '2007', img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', note: '65 receitas de norte a sul. Lorenz Books, Londres.', buy: q('Recipes from My Portuguese Kitchen Miguel Castro e Silva 9781908991072') },
-  { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro') }
+  { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro') },
+  // Club Portuense: não está à venda (edição para os sócios). Ao clicar mostra o lançamento.
+  { id: 'l-club', title: 'À Mesa do Club Portuense', year: '2026', img: A + 'livros/club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.',
+    launch: [
+      { img: A + 'livros/club-portuense-capa.jpg', title: 'À Mesa do Club Portuense', place: '2026' },
+      { img: A + 'projetos/eventos/cport-lancamento-1.jpg', title: 'Lançamento do livro', place: 'Club Portuense' },
+      { img: A + 'projetos/eventos/cport-lancamento-2.jpg', title: 'Lançamento do livro, com Jorge Dias', place: 'Club Portuense' }
+    ] }
 ];
 
 export const AWARDS = [
-  { y: '2000', t: 'Cozinheiro do Ano', s: 'Academia Portuguesa de Gastronomia' },
+  { y: '2001', t: 'Cozinheiro do Ano 2000', s: 'Academia Portuguesa de Gastronomia' },
   { y: '2003', t: 'Garfo de Ouro', s: 'Expresso · Bull & Bear' },
   { y: '2004', t: 'Três Sóis Repsol', s: 'Bull & Bear' },
   { y: '2004', t: '25 melhores restaurantes da Europa', s: 'Financial Times · Bull & Bear' },
-  { y: '2004', t: '1.º lugar entre os chefs de referência em Portugal', s: 'International Who’s Who of Chefs' },
+  { y: '2004', t: 'Entra no International Who’s Who of Chefs', s: 'International Who’s Who of Chefs' },
+  { y: '2005', t: '1.º lugar entre os 10 chefs de referência em Portugal', s: '24 Horas' },
+  { y: '2011', t: 'Cavaleiro da Confraria do Vinho do Porto', s: 'Confraria do Vinho do Porto' },
   { y: '2017', t: 'Prémio de gastronomia David Lopes Ramos', s: 'Revista de Vinhos' },
-  { y: '2023', t: 'Estatuto PME Líder', s: 'Turismo de Portugal e IAPMEI' }
+  { y: '2021', t: 'Top 3 Gourmet Getaway, Quinta de Ventozelo', s: 'National Geographic Traveller Hotel Awards', img: A + 'projetos/ventozelo/vz-national-geographic.jpg' },
+  { y: '2021', t: 'Prémio Especial Cutipol', s: 'Mesa Marcada' },
+  { y: '2023 a 2025', t: 'Estatuto PME Líder', s: 'Turismo de Portugal e IAPMEI', img: A + 'PME_lider_2023.jpg' }
 ];
 
 // Each clipping opens the article: the PDF from his site, the page online, or a search.

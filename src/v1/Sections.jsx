@@ -37,15 +37,20 @@ export function Path() {
 }
 
 export function Books() {
+  const open = useLightbox();
   return (
     <section className="books" id="livros">
       <div className="head"><div><p className="label">Livros</p><h2 className="title">A cozinha, <em>por escrito</em></h2></div></div>
       <div className="shelf">
         {BOOKS.map((b) => (
           <figure id={b.id} key={b.id}>
-            <img src={sm(b.img)} alt={b.title} loading="lazy" />
+            {b.launch
+              ? <button type="button" className="shelf__open" onClick={() => open(b.launch, 0)} aria-label={'Ver o lançamento de ' + b.title}><img src={sm(b.img)} alt={b.title} loading="lazy" /></button>
+              : <img src={sm(b.img)} alt={b.title} loading="lazy" />}
             <p className="y">{b.year}</p><h3>{b.title}</h3><p className="shelf__note">{b.note}</p>
-            <a className="shelf__buy" href={b.buy} target="_blank" rel="noopener">Onde encontrar ↗</a>
+            {b.launch
+              ? <button type="button" className="shelf__buy" onClick={() => open(b.launch, 0)}>Ver o lançamento</button>
+              : <a className="shelf__buy" href={b.buy} target="_blank" rel="noopener">Onde encontrar ↗</a>}
           </figure>
         ))}
       </div>
@@ -55,14 +60,24 @@ export function Books() {
 
 export function Press() {
   const [all, setAll] = useState(false);
-  const awards = all ? AWARDS : AWARDS.slice(0, 4);
-  const clips = all ? CLIPS : CLIPS.slice(0, 5);
+  const open = useLightbox();
+    const clips = all ? CLIPS : CLIPS.slice(0, 5);
+  const shown = AWARDS.filter((a) => a.img).map((a) => ({ img: a.img, title: a.t, place: a.s + ', ' + a.y }));
   return (
     <section className="press" id="imprensa">
       <div className="head"><div><p className="label">Imprensa</p><h2 className="title">Distinções <em>e media</em></h2></div></div>
+      <button type="button" className="press__film" onClick={() => open([{ video: 'xBet9sDm69s', title: 'Entrevista' }], 0)}>
+        <span className="film__img"><img src={sm('assets/img/yt_intro.jpg')} alt="" loading="lazy" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
+        <span className="press__filmtxt"><small>Entrevista</small>Miguel Castro e Silva fala da sua cozinha, do Porto e do caminho até aqui.</span>
+      </button>
       <h3 className="press__sub">Prémios</h3>
       <ul className="prizes">
-        {awards.map((a) => <li key={a.y + a.t}><b>{a.y}</b><span>{a.t}</span><small>{a.s}</small></li>)}
+        {AWARDS.map((a) => (
+          <li key={a.y + a.t} className={a.img ? "has-img" : undefined}>
+            {a.img && <button type="button" className="prizes__img" onClick={() => open(shown, shown.findIndex((x) => x.img === a.img))} aria-label={'Ver ' + a.t}><img src={sm(a.img)} alt="" loading="lazy" /></button>}
+            <b>{a.y}</b><span>{a.t}</span><small>{a.s}</small>
+          </li>
+        ))}
       </ul>
       <h3 className="press__sub">Na imprensa</h3>
       <div className={'clips' + (all ? ' clips--all' : '')}>
@@ -72,14 +87,14 @@ export function Press() {
       </div>
       <div className="path__more">
         <button type="button" onClick={() => { if (all) document.getElementById('imprensa')?.scrollIntoView({ behavior: 'smooth' }); setAll(!all); }} aria-expanded={all}>
-          {all ? 'Mostrar menos' : 'Ver mais prémios e artigos'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+          {all ? 'Mostrar menos' : 'Ver mais artigos'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
         </button>
       </div>
     </section>
   );
 }
 
-const TABS = [['all', 'Tudo'], ['pratos', 'Gastronomia'], ['espacos', 'Espaços'], ['momentos', 'Momentos'], ['videos', 'Vídeos']];
+const TABS = [['all', 'Todos'], ['pratos', 'Gastronomia'], ['espacos', 'Espaços'], ['videos', 'Vídeos']];
 
 // Gallery: one clean strip of photos (all the same height, dragged sideways),
 // then the films. The tabs choose what the strip shows.
@@ -107,7 +122,7 @@ export function Gallery() {
   return (
     <section className="gallery" id="galeria">
       <div className="head">
-        <div><p className="label">Galeria</p><h2 className="title">Pratos, espaços <em>e momentos</em></h2></div>
+        <div><h2 className="label gallery__label">Galeria</h2></div>
       </div>
       <div className="gbar">
         <div className="tabs">

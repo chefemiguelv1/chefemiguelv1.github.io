@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { srcset } from '../img.js';
+import { useLightbox } from '../lightbox.jsx';
 
 // Hero and the chef's biography.
 
@@ -81,10 +82,16 @@ export function Hero() {
 }
 
 export function Chef() {
+  const open = useLightbox();
   return (
     <section className="chef" id="chef">
       <figure className="chef__photo">
-        <img src="assets/img/hero_miguel_frigideira.jpg" srcSet={srcset("assets/img/hero_miguel_frigideira.jpg")} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" alt="Miguel Castro e Silva a cozinhar no Casario" />
+        <span className="chef__media">
+          <img src="assets/img/hero_miguel_frigideira.jpg" srcSet={srcset("assets/img/hero_miguel_frigideira.jpg")} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" alt="Miguel Castro e Silva a cozinhar no Casario" />
+        <button type="button" className="chef__play" onClick={() => open([{ video: 'OEja3sMxw6c', title: 'Biografia' }], 0)}>
+          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i>Ver o filme
+          </button>
+        </span>
         <figcaption>Na cozinha do Casario, Porto</figcaption>
       </figure>
       <div>
@@ -100,7 +107,7 @@ export function Chef() {
         <div className="facts">
           <div><b>1992</b><span>Primeiro restaurante</span></div>
           <div><b>3</b><span>Casas abertas hoje</span></div>
-          <div><b>3</b><span>Livros publicados</span></div>
+          <div><b>4</b><span>Livros publicados</span></div>
           <div><b>2017</b><span>Prémio de carreira</span></div>
         </div>
       </div>

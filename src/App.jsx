@@ -5,7 +5,7 @@ import { Hero, Chef } from './v1/Intro.jsx';
 import Restaurants from './v1/Restaurants.jsx';
 import Wines from './v1/Wines.jsx';
 import { Path, Books, Press, Gallery } from './v1/Sections.jsx';
-import { Instagram, Contact, Footer } from './v1/Closing.jsx';
+import { Instagram, Faq, Contact, Footer } from './v1/Closing.jsx';
 import HousePage from './v1/HousePage.jsx';
 import ProjectPage from './v1/ProjectPage.jsx';
 import { HOUSES } from './data/houses.js';
@@ -58,6 +58,7 @@ export default function App() {
             <Press />
             <Gallery />
             <Instagram />
+            <Faq />
             <Contact />
           </>
         )}
