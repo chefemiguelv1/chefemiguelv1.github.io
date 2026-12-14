@@ -15,7 +15,7 @@ import './styles/extra.css';
 // "#/casario" opens that restaurant's page; any other hash is a section of the home page.
 const houseFromHash = () => {
   const m = location.hash.match(/^#\/([\w-]+)/);
-  return m && HOUSES.some((h) => h.id === m[1]) ? m[1] : null;
+  return m && HOUSES.some((h) => h.id === m[1] && h.group !== 'soon') ? m[1] : null;
 };
 
 export default function App() {
@@ -43,8 +43,8 @@ export default function App() {
           <>
             <Hero />
             <Chef />
-            <Restaurants />
             <Path />
+            <Restaurants />
             <Wines />
             <Books />
             <Press />

@@ -108,7 +108,7 @@ export function Footer() {
       <div className="sitefoot__cols">
         <div><h3>Contactos</h3><p>Miguel Castro e Silva</p><p>Cozinheiro e consultor</p><a href="#contactos">Enviar mensagem</a></div>
         <div><h3>Restaurantes</h3>{now.map((h) => <a key={h.id} href={"#/" + h.id}>{h.name}</a>)}</div>
-        <div><h3>O Chef</h3><a href="#chef">Biografia</a><a href="#percurso">Percurso</a><a href="#vinhos">Vinhos</a><a href="#livros">Livros</a><a href="#imprensa">Imprensa</a><a href="#galeria">Galeria</a></div>
+        <div><h3>O Chef</h3><a href="#chef">Biografia</a><a href="#percurso">Percurso</a><a href="#projetos">Projetos e Eventos</a><a href="#livros">Livros</a><a href="#imprensa">Imprensa</a><a href="#galeria">Galeria</a></div>
         <div><h3>Informação legal</h3><a href="privacidade.html">Política de privacidade</a><a href="cookies.html">Política de cookies</a><a href="termos.html">Termos de utilização</a><a href="termos.html#litigios">Resolução de litígios</a><a href="https://www.livroreclamacoes.pt" {...out}>Livro de Reclamações</a></div>
         <div><h3>Seguir</h3><a href={INSTAGRAM} {...out}>Instagram</a></div>
       </div>

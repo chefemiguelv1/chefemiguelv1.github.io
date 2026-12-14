@@ -60,11 +60,11 @@ export default function Header() {
         <div className="bar__right">
           <nav className="bar__nav">
             <a href="#chef">O Chef</a>
+            <a href="#percurso">Percurso</a>
             <Dropdown label="Restaurantes">
               {CURRENT.map((h) => <a key={h.id} href={'#/' + h.id}>{h.name}<small>{h.place}</small></a>)}
             </Dropdown>
-            <a href="#percurso">Percurso</a>
-            <a href="#vinhos">Vinhos</a>
+            <a href="#projetos">Projetos e Eventos</a>
             <Dropdown label="Livros">
               {BOOKS.map((b) => <a key={b.id} href={'#' + b.id}>{b.title}<small>{b.year}</small></a>)}
             </Dropdown>
@@ -88,12 +88,12 @@ export default function Header() {
         </div>
         <nav className="mnav__list">
           <a href="#chef" onClick={close}>O Chef</a>
+          <a href="#percurso" onClick={close}>Percurso</a>
           <div className={'mnav__sub' + (sub === 'r' ? ' open' : '')}>
             <button type="button" onClick={() => setSub(sub === 'r' ? null : 'r')}>Restaurantes <Chevron w={1.6} /></button>
             <div>{CURRENT.map((h) => <a key={h.id} href={'#/' + h.id} onClick={close}>{h.name}</a>)}</div>
           </div>
-          <a href="#percurso" onClick={close}>Percurso</a>
-          <a href="#vinhos" onClick={close}>Vinhos</a>
+          <a href="#projetos" onClick={close}>Projetos e Eventos</a>
           <div className={'mnav__sub' + (sub === 'l' ? ' open' : '')}>
             <button type="button" onClick={() => setSub(sub === 'l' ? null : 'l')}>Livros <Chevron w={1.6} /></button>
             <div>{BOOKS.map((b) => <a key={b.id} href={'#' + b.id} onClick={close}>{b.title}</a>)}</div>

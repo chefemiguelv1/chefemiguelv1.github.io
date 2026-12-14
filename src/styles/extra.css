@@ -389,3 +389,18 @@ p { text-wrap: pretty; }
   .hero--video::before { background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,.3) 26%, rgba(0,0,0,0) 48%); }
   .hero > .hero__sound { position: relative; right: auto; bottom: auto; transform: none; margin-top: 1rem; }
 }
+
+/* Restaurantes (dez 2026): caixa "Em breve" para o deCastro Funchal, sem foto */
+.house--soon .house__img { display: grid; place-items: center; aspect-ratio: 4/5; border: 1px solid var(--line-light); background: rgba(242,237,228,.04); }
+.house--soon .house__img span { font: 600 .7rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--sand); padding: .7rem 1.1rem; border: 1px solid rgba(205,191,169,.45); border-radius: 999px; }
+
+/* Nav: rótulos numa só linha; aperta o espaço antes de passar ao menu */
+.bar__nav > a, .bar__nav .dd__btn { white-space: nowrap; }
+@media (max-width: 1360px) {
+  .bar__nav { gap: 1.15rem; letter-spacing: .09em; }
+  .bar__right { gap: 1.3rem; }
+}
+@media (max-width: 1180px) {
+  .bar__nav { display: none; }
+  .bar__burger { display: inline-flex; }
+}

@@ -16,9 +16,18 @@ export const HOUSES = [
     link: 'https://www.grancruzhouse.pt/restaurant',
     hero: 'assets/img/hero-casas/casario.webp',
     info: 'Praça da Ribeira, Viela do Buraco 19, Porto · +351 227 662 270',
+    // dez 2026: pratos de 2022 a 2025 da pasta da Melody primeiro
     dishes: dishes('casario', [
-      ['Casario_vieira_acafrao', 'Vieira, arroz de açafrão e limão, ovas avruga'],
-      ['Casario_robalo', 'Robalo com funcho e laranja'],
+      ['cas-2025-vieiras', 'Vieiras, arroz de limão e açafrão, ovas'],
+      ['cas-2025-robalo', 'Robalo com laranja, funcho e cuscuz'],
+      ['cas-2025-cavala', 'Cavala com citrinos'],
+      ['cas-2025-pudim-peixe', 'Pudim de peixe com fricassé de acelga'],
+      ['cas-2022-bacalhau', 'Bacalhau à Gomes de Sá'],
+      ['cas-2022-lirio', 'Lírio curado'],
+      ['cas-2022-lollipop', 'Lollipop de lula e camarão'],
+      ['cas-2023-beterraba', 'Beterraba'],
+      ['cas-polvo', 'Polvo'],
+      ['cas-panqueca', 'Panqueca com maçã caramelizada'],
       ['Casario_polvo_agriao', 'Polvo com batata doce e agrião'],
       ['Casario_rodovalho', 'Rodovalho com arroz de algas'],
       ['Casario_terrina_sapateira', 'Terrina de sapateira e maçã verde'],
@@ -26,10 +35,10 @@ export const HOUSES = [
       ['Casario_04', 'Vitela barrosã com ensopado de grão e trompetas'],
       ['Casario_07', 'Puré de batata trufado com gema, espargo e queijo dos Açores · Lollipop de lula e camarão · Carpaccio de novilho'],
       ['Casario_08', 'Barriga de porco bísaro, couve · Novilho, legumes assados e molho de vinho · Bacalhau à Gomes de Sá'],
-      ['Casario_03'], ['Casario_06'],
       ['Casario_leite_creme', 'Leite-creme de anis e laranja, amêndoa e figo'],
       ['Casario_tartelete_choco', 'Tartelete de chocolate com frutos tropicais'],
-      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate']
+      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate'],
+      ['Casario_06']
     ])
   },
   {
@@ -39,7 +48,20 @@ export const HOUSES = [
     link: 'https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia',
     hero: 'assets/img/hero-casas/gaia.jpg',
     info: 'Espaço Porto Cruz, Vila Nova de Gaia · +351 910 553 559',
+    // dez 2026: pratos da pasta da Melody primeiro (2026, depois as fotos de 2015 de Jorge Simão)
     dishes: dishes('decastro-gaia', [
+      ['gaia-2026-arroz-camarao', 'Arroz de camarão e açafrão'],
+      ['gaia-costela', 'Costela mendinha com milhos e couve'],
+      ['gaia-lula', 'Lula'],
+      ['gaia-pudim-mel', 'Pudim de mel, requeijão e compota de abóbora'],
+      ['gaia-gratinado-maca', 'Gratinado de maçã com molho de baunilha'],
+      ['gaia-tarte-tatin', 'Tarte tatin de figo'],
+      ['gaia-tarte-maca', 'Tarte de maçã'],
+      ['gaia-toucinho', 'Toucinho do céu'],
+      ['gaia-2015-ourico', 'Ouriço do mar e ovo'],
+      ['gaia-2015-bacalhau', 'Bacalhau com mão de vitela e compota de Porto'],
+      ['gaia-2015-risotto', 'Risotto de cogumelos'],
+      ['gaia-2015-maca', 'Maçã com sabayon'],
       ['de_castro_arroz_marisco', 'Arroz de marisco'],
       ['de_castro_camarao_alho', 'Camarão com malagueta e alho'],
       ['de_castro_bacalhau_bras', 'Bacalhau à Brás'],
@@ -63,23 +85,29 @@ export const HOUSES = [
   {
     id: 'tom', group: 'now', name: 'Time Out Market', place: 'Lisboa',
     text: 'Ao balcão, no Mercado da Ribeira, desde 2014.',
-    cover: 'assets/img/restaurantes/time-out-market.jpg',
+    // dez 2026: o balcão mudou; foto "Updated TimeOut" da Melody. Pratos dela primeiro.
+    cover: 'assets/img/restaurantes/time-out-market-2025.jpg',
     link: 'https://www.timeoutmarket.com/lisboa/',
-    hero: 'assets/img/hero-casas/tom.jpg',
+    hero: 'assets/img/hero-casas/tom-2025.jpg',
     info: 'Mercado da Ribeira, loja 10, Av. 24 de Julho 49, Lisboa',
     dishes: dishes('time-out-market', [
-      ['2025_MCS_Mercado_Bacalhau_bras_peq', 'Bacalhau à Brás, o clássico'],
+      ['tom-2025-bacalhau-bras', 'Bacalhau à Brás, o clássico'],
+      ['tom-2025-arroz-cachaco', 'Arroz de enchidos e cogumelos com cachaço de porco'],
+      ['tom-2025-caldo-verde', 'Caldo verde'],
+      ['tom-francesinha', 'Francesinha'],
+      ['tom-lulinhas-fritas', 'Lulinhas fritas'],
+      ['tom-perna-frango', 'Perna de frango assada'],
+      ['tom-tartaro-atum', 'Tártaro de atum'],
+      ['tom-iscas-bacalhau', 'Iscas de bacalhau com milhos de tomate'],
+      ['tom-toucinho-ceu', 'Toucinho do céu'],
       ['MCS_Mercado_TO_2025_03_lombo_bacalhau', 'Lombo de bacalhau fresco com feijoca'],
       ['MCS_Mercado_TO_2025_01_lula', 'Lula grelhada e arroz negro, molho de manteiga'],
-      ['MCS_Mercado_TO_2025_06_arroz_enchidos', 'Arroz de enchidos e cogumelos com cachaço de porco'],
       ['MCS_Mercado_TO_2025_04_vitela', 'Vitela em vinho tinto com puré de batata trufado'],
-      ['MCS_Mercado_TO_2025_05_caldo_verde', 'Caldo verde'],
       ['MCS_Mercado_TO_2025_07_burger', 'Hambúrguer em pão de Mafra, chèvre, mostarda e mel'],
       ['MCS_Mercado_TO_2025_08_asa_frango', 'Coxa e asa de frango assada com batata frita'],
       ['Mercado_Ribeira_02', 'Francesinha de carnes assadas e paio de porco alentejano'],
       ['Mercado_Ribeira_03', 'Camarão e lulas salteadas com arroz de manjericão'],
       ['MerRib_17', 'Lulas recheadas com arroz de limão e guisado de alho-francês'],
-      ['MerRib_14', 'Iscas de bacalhau com arroz de tomate'],
       ['MerRib_19', 'Sandes de porco com queijo de São Miguel'],
       ['MerRib_15', 'Cachaço de porco com arroz cremoso de enchidos'],
       ['MerRib_16', 'Lombelo de vitela em vinho tinto com puré de batata trufado'],
@@ -87,12 +115,18 @@ export const HOUSES = [
       ['Mercado_Ribeira_05', 'Costela mendinha de vitela maronesa com arroz de forno'],
       ['Mercado_Ribeira_04'],
       ['MerRib_12', 'Bolo de chocolate sem farinha'],
-      ['MerRib_13', 'Toucinho do céu'],
       ['Mercado_Ribeira_09']
     ])
   },
   {
-    id: 'ventozelo', group: 'now', name: 'Cantina de Ventozelo', place: 'Douro',
+    // Madeira: ainda sem fotos nem página, só a caixa "Em breve" (Melody, R0 e R1; data e parceiro no CV)
+    id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira',
+    text: 'Abertura prevista para abril de 2027, com a Justino’s Madeira Wine Company.',
+    dishes: []
+  },
+  {
+    // dez 2026: sai dos restaurantes, passa a projeto (Projetos e Eventos)
+    id: 'ventozelo', group: 'project', name: 'Cantina de Ventozelo', place: 'Douro',
     text: 'A cozinha da região, na Quinta de Ventozelo.',
     cover: 'assets/img/restaurantes/cantina-ventozelo.jpg',
     link: 'https://hotel.quintadeventozelo.pt/cantina',
@@ -167,6 +201,9 @@ export const HOUSES = [
     text: 'Fine dining descontraído, no palacete da Embaixada.',
     cover: C + 'less/MCS_LESS_05.jpg',
     dishes: dishes('less', [
+      ['less-cevada-camarao', 'Cevada com camarão'],
+      ['less-gyoza', 'Gyoza de bochecha'],
+      ['less-pr-13'], ['less-pr-23'],
       ['MCS_LESS_01', 'Lula recheada com arroz de limão'],
       ['MCS_LESS_07', 'Lollipop de lula e camarão'],
       ['MCS_LESS_03', 'Puré de batata doce com cavala fumada'],
@@ -178,7 +215,24 @@ export const HOUSES = [
     ])
   },
   {
-    id: 'decastro', group: 'archive', name: 'deCastro', place: 'Lisboa', years: '2009 a 2014',
+    // Lumni (2017, CV). Só pratos: a Melody não tem fotos do espaço (R2 3:52).
+    id: 'lumni', group: 'archive', name: 'Lumni', place: '', years: '2017',
+    text: 'Restaurante aberto em 2017.',
+    cover: C + 'lumni/lumni-vieiras.jpg',
+    dishes: dishes('lumni', [
+      ['lumni-vieiras', 'Vieiras com açafrão'],
+      ['lumni-linguado-carabineiro', 'Linguado com carabineiro'],
+      ['lumni-linguado-vieira', 'Linguado com vieira'],
+      ['lumni-bacalhau', 'Bacalhau com mão de vitela'],
+      ['lumni-tartaro', 'Tártaro de tomate coração-de-boi'],
+      ['lumni-xerem', 'Xerém de berbigão'],
+      ['lumni-mousse', 'Mousse de chocolate a 0 ºC'],
+      ['lumni-eat-art']
+    ])
+  },
+  {
+    // dez 2026: sai das casas anteriores (já está no Percurso). A página #/decastro continua a abrir.
+    id: 'decastro', group: 'out', name: 'deCastro', place: 'Lisboa', years: '2009 a 2014',
     text: 'A cultura da mesa portuguesa, dos petiscos às sobremesas.',
     cover: C + 'decastro-lisboa/deCastro_03.jpg',
     dishes: dishes('decastro-lisboa', [

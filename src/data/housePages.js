@@ -17,7 +17,8 @@ export const HOUSE_PAGES = {
       ['Telefone', '+351 227 662 270'],
       ['Horário', 'Quarta a sexta, 18h às 23h · Sábado, 12h30 às 23h · Domingo, 12h30 às 18h']
     ],
-    spaces: [C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/Casario_02.jpg']
+    story: C + 'casario/cas-chefs-1.jpg', // Miguel e José Guedes (pasta da Melody)
+    spaces: [C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/cas-chefs-2.jpg', C + 'casario/cas-equipa.jpg', C + 'casario/Casario_02.jpg']
   },
   gaia: {
     theme: '#A4532C',
@@ -33,6 +34,7 @@ export const HOUSE_PAGES = {
       ['Horário', 'Terça a sábado, 12h30 às 16h e 19h30 às 23h · Domingo, 12h30 às 16h']
     ],
     spaces: ['01', '02', '04', '05', '06', '07'].map((n) => C + 'decastro-gaia/deCastro_Gaia_' + n + '.jpg')
+      .concat([C + 'decastro-gaia/gaia-edificio-1.jpg', C + 'decastro-gaia/gaia-edificio-2.jpg'])
       .concat([C + 'decastro-gaia/de_castro_espa_01.jpg', C + 'decastro-gaia/de_castro_espa_02.jpg'])
   },
   tom: {
@@ -115,6 +117,7 @@ export const HOUSE_PAGES = {
       'Clássicos renascidos, de talher em riste ou em modo finger food, com o rigor do fine dining num ambiente descontraído.'
     ],
     facts: [['Anos', '2015 a 2019'], ['Onde', 'Embaixada, Príncipe Real, Lisboa']],
+    story: C + 'less/less-sala.jpg', // a sala do Less (pasta da Melody)
     spaces: []
   },
   decastro: {

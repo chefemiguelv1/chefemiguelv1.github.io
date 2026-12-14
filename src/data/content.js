@@ -53,7 +53,6 @@ export const CLIPS = [
 ];
 
 export const COLLAB = [
-  { b: 'Gran Cruz', s: 'Casario, deCastro Gaia e Quinta de Ventozelo' },
   { b: 'Fundação de Serralves', s: 'Consultor, 2005 a 2007' },
   { b: 'Fundação Gulbenkian', s: 'Consultor' },
   { b: 'Sonae e Itaú', s: 'Consultoria industrial e hospitalar' },

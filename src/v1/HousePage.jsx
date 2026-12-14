@@ -4,7 +4,7 @@ import { HOUSES } from '../data/houses.js';
 import { HOUSE_PAGES } from '../data/housePages.js';
 import { useLightbox } from '../lightbox.jsx';
 
-const KIND = { now: 'Restaurante', project: 'Projeto', archive: 'Casa anterior' };
+const KIND = { now: 'Restaurante', project: 'Projeto', archive: 'Casa anterior', out: 'Casa anterior' };
 
 // A page for each restaurant (#/id), the same layout for all of them:
 // the photo from the restaurant's own site, then where it is and how to book,
@@ -23,10 +23,10 @@ export default function HousePage({ id }) {
   const shown = all ? sorted : sorted.slice(0, 4);
   const plates = sorted.map((d) => ({ img: d.img, title: d.name, place }));
   const spaces = p.spaces.map((img) => ({ img, title: h.name, place: h.place }));
-  const storyImg = p.spaces[0] || (sorted[4] || sorted[0]).img;
+  const storyImg = p.story || p.spaces[0] || (sorted[4] || sorted[0]).img;
   const spaceShown = moreSpace ? spaces : spaces.slice(0, 3);
   const address = (p.facts.find(([k]) => k === 'Morada') || [])[1];
-  const facts = p.facts.length ? p.facts : [['Onde', h.place]];
+  const facts = p.facts.length ? p.facts : [['Onde', h.place], ['Ano', h.years]].filter(([, v]) => v);
 
   const toDishes = () => document.getElementById('pratos').scrollIntoView({ behavior: 'smooth' });
   const value = (k, v) => k === 'Telefone' ? <a href={'tel:' + v.replace(/\s/g, '')}>{v}</a>
@@ -36,7 +36,7 @@ export default function HousePage({ id }) {
     <article className="hp">
       <section className="hero hp__hero">
         <img className="hero__img" src={h.hero || h.cover} srcSet={srcset(h.hero || h.cover, true)} sizes="100vw" fetchPriority="high" alt={h.name} />
-        <p className="label">{KIND[h.group]} · {h.place}{h.years ? ' · ' + h.years : ''}</p>
+        <p className="label">{[KIND[h.group], h.place, h.years].filter(Boolean).join(' · ')}</p>
         <h1>{h.name}</h1>
         <div className="hp__btns">
           {h.link && <a className="hpb hpb--light" href={h.link} target="_blank" rel="noopener">{now ? 'Reservar mesa' : 'Visitar site'} ↗</a>}

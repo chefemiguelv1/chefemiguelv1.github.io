@@ -1,39 +1,46 @@
 import { sm } from '../img.js';
 import { HOUSES } from '../data/houses.js';
-import { COLLAB } from '../data/content.js';
 
-// The restaurants on the home page. Each card opens that house's own page (#/id).
+// The restaurants on the home page (Melody, dez 2026): the three open today, the
+// Madeira one as "Em breve", then the former houses. Each card opens that house's page (#/id).
+// Cantinas, Ventozelo and the collaborations moved to Projetos e Eventos.
+const line = (h) => [h.place, h.years].filter(Boolean).join(' · ');
+
 export default function Restaurants() {
   const Card = ({ h }) => (
     <a className={'house' + (h.group !== 'now' ? ' house--old' : '')} href={'#/' + h.id}>
       <div className="house__img"><img src={sm(h.cover)} alt="" loading="lazy" /></div>
       <h3>{h.name}</h3>
-      <p>{h.place}{h.years ? ' · ' + h.years : ''}</p>
+      <p>{line(h)}</p>
       <small>{h.text}</small>
       <span className="house__go">Ver restaurante →</span>
     </a>
+  );
+  const Soon = ({ h }) => (
+    <div className="house house--soon">
+      <div className="house__img"><span>Em breve</span></div>
+      <h3>{h.name}</h3>
+      <p>{line(h)}</p>
+      <small>{h.text}</small>
+    </div>
   );
 
   return (
     <section className="projects" id="restaurantes">
       <div className="head">
-        <div><p className="label">Restaurantes</p><h2 className="title">Onde se come <em>hoje</em></h2></div>
+        <div><p className="label">Restaurantes</p><h2 className="title">Encontre a cozinha do Miguel <em>em cada restaurante</em></h2></div>
         <p className="head__aside">Escolha uma casa para conhecer o espaço, a história e os pratos.</p>
       </div>
       <div className="houses">
         {HOUSES.filter((h) => h.group === 'now').map((h) => <Card key={h.id} h={h} />)}
+        {HOUSES.filter((h) => h.group === 'soon').map((h) => <Soon key={h.id} h={h} />)}
       </div>
 
       <div className="archive">
-        <p className="label">Outros projetos e casas anteriores</p>
+        <p className="label">Casas anteriores</p>
         <div className="houses houses--old">
-          {HOUSES.filter((h) => h.group !== 'now').map((h) => <Card key={h.id} h={h} />)}
+          {HOUSES.filter((h) => h.group === 'archive').map((h) => <Card key={h.id} h={h} />)}
         </div>
-      </div>
-
-      <div className="collab">
-        <p className="label">Colaborações</p>
-        <ul>{COLLAB.map((c) => <li key={c.b}><b>{c.b}</b><span>{c.s}</span></li>)}</ul>
       </div>
     </section>
   );
