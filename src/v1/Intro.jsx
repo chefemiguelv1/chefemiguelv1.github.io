@@ -53,7 +53,7 @@ export function Hero() {
   };
 
   return (
-    <section className="hero hero--video">
+    <section className="hero hero--video" data-tone="dark">
       <video
         ref={video}
         className="hero__video"

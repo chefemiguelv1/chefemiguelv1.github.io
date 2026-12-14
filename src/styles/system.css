@@ -1,0 +1,125 @@
+/* Sistema de design (dez 2026)
+   Uma página, duas luzes: "almoço" (louça, claro) e "jantar" (grafite, escuro).
+   Cada secção diz o seu tom (data-tone="dark", ou nada para claro) e tone.js muda o
+   tom da página inteira quando a secção chega ao meio do ecrã. As cores todas saem
+   destas variáveis, por isso o texto fica legível em qualquer momento da passagem.
+   Este ficheiro vem por último e manda nas cores de v1.css e extra.css. */
+
+@property --bg { syntax: '<color>'; inherits: true; initial-value: #F4F4F2; }
+@property --fg { syntax: '<color>'; inherits: true; initial-value: #111110; }
+@property --soft { syntax: '<color>'; inherits: true; initial-value: #3A3A37; }
+@property --muted { syntax: '<color>'; inherits: true; initial-value: #6B6B67; }
+@property --em { syntax: '<color>'; inherits: true; initial-value: #8C8C87; }
+@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(17, 17, 16, .14); }
+@property --card { syntax: '<color>'; inherits: true; initial-value: #E9E9E6; }
+
+:root {
+  --louca: #F4F4F2;
+  --grafite: #111110;
+
+  --bg: var(--louca);
+  --fg: var(--grafite);
+  --soft: #3A3A37;
+  --muted: #6B6B67;
+  --em: #8C8C87;
+  --line: rgba(17, 17, 16, .14);
+  --card: #E9E9E6;
+
+  /* os nomes antigos passam a seguir o tom */
+  --ink: var(--fg);
+  --paper: var(--bg);
+  --paper-2: var(--card);
+  --wine: var(--em);
+  --sand: var(--em);
+  --line-light: var(--line);
+
+  transition: --bg .9s ease, --fg .9s ease, --soft .9s ease, --muted .9s ease, --em .9s ease, --line .9s ease, --card .9s ease;
+}
+:root[data-tone="dark"] {
+  --bg: var(--grafite);
+  --fg: var(--louca);
+  --soft: rgba(244, 244, 242, .8);
+  --muted: rgba(244, 244, 242, .56);
+  --em: #A3A39E;
+  --line: rgba(244, 244, 242, .16);
+  --card: #1E1E1C;
+}
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+
+html, body { background: var(--bg); color: var(--fg); }
+
+/* secções sem fundo próprio: a cor vem da página */
+main > section:not(.hero), main > article > section:not(.hero), .hp {
+  background: transparent !important;
+  color: var(--fg);
+  border-top: 0;
+}
+main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { padding-top: clamp(5rem, 9vw, 8rem); padding-bottom: clamp(5rem, 9vw, 8rem); }
+.hp .hp__info { padding-top: 2.4rem; padding-bottom: 2.4rem; border-bottom: 1px solid var(--line); }
+.hp .hp__back { padding-top: 0; }
+.hero { background: var(--grafite); }
+
+/* cabeçalho de secção: rótulo, linha que se desenha e título que sobe */
+.head { position: relative; padding-top: 1.4rem; }
+.head::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--line); transform-origin: left center; }
+.head.reveal::before { transform: scaleX(0); transition: transform 1.3s cubic-bezier(.22, 1, .36, 1) .05s; }
+.head.reveal.in::before { transform: scaleX(1); }
+.head.reveal .title { clip-path: inset(0 0 100% 0); transform: translateY(.35em); transition: clip-path 1s cubic-bezier(.22, 1, .36, 1) .2s, transform 1s cubic-bezier(.22, 1, .36, 1) .2s; }
+.head.reveal.in .title { clip-path: inset(-.2em -.2em -.3em -.2em); transform: none; }
+
+/* texto */
+.label, .head__aside, .projects .label, .projects .archive .label, .wines .label, .contact .label,
+.projects .head__aside, .house small, .collab li span, .wine__text, .wines__quote cite, .plates__info,
+.flabel, .contact .flabel, .facts span, .chef__photo figcaption, .path__list h3 small, .shelf p:last-child,
+.clips figcaption, .awards small, .prizes small, .press__sub, .contact__sub, .contact__res small, .press cite { color: var(--muted); }
+.chef__text, .path__list p, .path__list .path__items li, .hp__story p, .hp__cols p, .hp__winetext,
+.hp__strip--caps figcaption, .faq details p, .contact__note, .contact .sent, .consent, .events__grid figcaption,
+.hp__plates figcaption { color: var(--soft); }
+.title em, .statement em, .projects .title em, .wines .title em, .contact .title em,
+.house p, .wine__region, .facts b, .path__list b, .shelf .y, .awards b { color: var(--em); opacity: 1; }
+.house__go, .shelf__buy, .clips figcaption span, .contact__social a, .contact__res a { color: var(--fg); }
+.contact__res a:hover { color: var(--em); }
+
+/* botões e controlos */
+.tabs button, .gstrip__nav button { color: var(--fg); border-color: var(--line); }
+.tabs button.on { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.gstrip__nav button:hover { background: var(--fg); color: var(--bg); }
+.path__more button, .wines .path__more button { color: var(--fg); border-color: var(--fg); }
+.path__more button:hover, .wines .path__more button:hover { background: var(--fg); color: var(--bg); }
+.hpb { color: var(--fg); border-color: var(--fg); }
+.hpb:hover, .hpb--dark { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.hpb--dark:hover { background: var(--fg); opacity: .85; }
+.hero .hpb--light { background: #fff; border-color: #fff; color: #111; }
+.hero .hpb--light:hover { background: transparent; color: #fff; }
+.hero .hpb--ghost { border-color: rgba(255, 255, 255, .8); color: #fff; }
+.hero .hpb--ghost:hover { background: #fff; color: #111; }
+.hero__sound:hover { color: #111; }
+.contact .send { background: var(--fg); color: var(--bg); }
+.contact .field input, .contact .field textarea { color: var(--fg); border-bottom-color: var(--line); }
+.contact .field input:focus, .contact .field textarea:focus { border-color: var(--fg); }
+.contact .field input::placeholder, .contact .field textarea::placeholder { color: var(--muted); opacity: .7; }
+.consent input { accent-color: var(--fg); }
+.chef__play { color: #111; }
+.chef__play i { background: #111; }
+.film__img i { background: rgba(17, 17, 16, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.house--soon .house__img { border-color: var(--line); background: transparent; }
+.house--soon .house__img span { color: var(--muted); border-color: var(--line); }
+.gstrip__shot { background: var(--card); }
+.faq__list, .prizes, .facts, .awards { border-top-color: var(--fg); }
+
+/* barra do topo: segue o tom da página */
+.bar.solid { background: color-mix(in srgb, var(--bg) 92%, transparent); color: var(--fg); box-shadow: 0 1px 0 var(--line); transition: color .35s, height .35s, box-shadow .35s; }
+.bar.solid .lang { border-color: var(--line); }
+.bar.solid .lang button.on { background: var(--fg); color: var(--bg); }
+.bar:not(.solid) .lang button.on { background: #fff; color: #111; }
+
+/* rodapé: sempre grafite, fecha a página como o jantar */
+.sitefoot { background: var(--grafite); color: var(--louca); border-top: 0; }
+.sitefoot__cols h3 { color: var(--louca); }
+.sitefoot__cols p, .sitefoot__cols a { color: rgba(244, 244, 242, .72); }
+.sitefoot__cols a:hover { color: #fff; }
+.sitefoot__copy { color: rgba(244, 244, 242, .5); border-top-color: rgba(244, 244, 242, .14); }
+.sitefoot__up { color: var(--louca); }
+
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+.hero :focus-visible, .sitefoot :focus-visible { outline-color: #fff; }

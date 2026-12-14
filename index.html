@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miguel Castro e Silva · Cozinheiro</title>
 <meta name="description" content="Miguel Castro e Silva, cozinheiro. Mais de trinta anos de cozinha portuguesa com alma: restaurantes, livros e consultoria.">
-<meta name="theme-color" content="#14110F">
+<meta name="theme-color" content="#111110">
 <link rel="icon" href="/assets/img/logo.png" type="image/png">
 
 <meta property="og:type" content="website">
@@ -20,8 +20,44 @@
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/cormorant-garamond-500.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Miguel Castro e Silva","jobTitle":"Cozinheiro","description":"Cozinheiro português nascido no Porto, com mais de trinta anos de cozinha portuguesa. Chefe do Casario, do deCastro Gaia e do Time Out Market Lisboa.","url":"https://chefemiguelv1.github.io/","image":"https://chefemiguelv1.github.io/assets/img/hero_retrato_pb.jpg","nationality":"Portuguese","sameAs":["https://www.instagram.com/chef_castrosilvamiguel/"],"worksFor":[{"@type":"Restaurant","name":"Casario","servesCuisine":"Portuguesa","telephone":"+351227662270","url":"https://www.grancruzhouse.pt/restaurant","address":{"@type":"PostalAddress","streetAddress":"Praça da Ribeira, Viela do Buraco 19","addressLocality":"Porto","addressCountry":"PT"}},{"@type":"Restaurant","name":"deCastro Gaia","servesCuisine":"Portuguesa","telephone":"+351910553559","url":"https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia","address":{"@type":"PostalAddress","streetAddress":"Av. de Diogo Leite 162","addressLocality":"Vila Nova de Gaia","addressCountry":"PT"}},{"@type":"Restaurant","name":"Miguel Castro e Silva, Time Out Market Lisboa","servesCuisine":"Portuguesa","address":{"@type":"PostalAddress","streetAddress":"Mercado da Ribeira, Av. 24 de Julho 49","addressLocality":"Lisboa","addressCountry":"PT"}}]}</script>
+<style>
+/* Entrada: o anel desenha-se, o monograma sobe, o nome entra palavra a palavra e a barra conta até 100%.
+   Uma vez por sessão; não aparece em links para uma secção nem com movimento reduzido. */
+.ent{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#111110;color:#F4F4F2;pointer-events:none;animation:entSobe .55s cubic-bezier(.7,0,.2,1) 2.9s forwards,entFim 0s linear 3.5s forwards}
+.ent__in{display:flex;flex-direction:column;align-items:center;gap:26px;max-width:92vw;animation:entSai .35s cubic-bezier(.7,0,.2,1) 2.75s forwards}
+.ent__logo{position:relative;width:min(132px,34vw);aspect-ratio:1}
+.ent__logo svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ent__logo circle{fill:none;stroke:#F4F4F2;stroke-width:17;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center;animation:entAnel .9s cubic-bezier(.7,0,.2,1) .1s forwards}
+.ent__mono{position:absolute;inset:4.4%;border-radius:50%;overflow:hidden}
+.ent__mono i{position:absolute;inset:0;background:#F4F4F2;-webkit-mask:url(/assets/img/monograma.png) center/109.6% no-repeat;mask:url(/assets/img/monograma.png) center/109.6% no-repeat;transform:translateY(105%);animation:entSobeMono .8s cubic-bezier(.2,.7,.2,1) .45s forwards}
+.ent__nome{margin:0;text-align:center;text-wrap:balance;font:500 clamp(1.7rem,1.05rem + 2.2vw,2.6rem)/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:.005em}
+.ent__nome>span{display:inline-block;opacity:0;transform:translateY(55%);animation:entPal .55s cubic-bezier(.2,.7,.2,1) calc(.85s + var(--i)*90ms) forwards}
+.ent__nome em{font-style:italic;color:#A3A39E}
+.ent__carga{display:flex;align-items:center;gap:16px;width:min(280px,56vw);opacity:0;animation:entAparece .35s ease .65s forwards}
+.ent__barra{flex:1;height:2px;border-radius:2px;background:rgba(244,244,242,.14);overflow:hidden}
+.ent__barra i{display:block;height:100%;background:#F4F4F2;transform:scaleX(0);transform-origin:0 50%;animation:entBarra 2s cubic-bezier(.45,.05,.25,1) .75s forwards}
+.ent__pct{flex:0 0 auto;min-width:3.2em;text-align:right;font:500 13px/1 "Inter",Arial,sans-serif;font-variant-numeric:tabular-nums}
+@keyframes entAnel{to{stroke-dashoffset:0}}
+@keyframes entSobeMono{to{transform:none}}
+@keyframes entPal{to{opacity:1;transform:none}}
+@keyframes entAparece{to{opacity:1}}
+@keyframes entBarra{to{transform:scaleX(1)}}
+@keyframes entSai{to{opacity:0;transform:translateY(-24px) scale(.96)}}
+@keyframes entSobe{to{transform:translateY(-100%)}}
+@keyframes entFim{to{visibility:hidden}}
+html.ent-visto .ent{display:none}
+html.ent-a-carregar{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ent{display:none}}
+</style>
+<script>try{if(location.hash||sessionStorage.getItem("mcs-entrada")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("ent-visto");else{sessionStorage.setItem("mcs-entrada","1");document.documentElement.classList.add("ent-a-carregar")}}catch(e){}</script>
 </head>
 <body>
+<div class="ent" aria-hidden="true"><div class="ent__in">
+<div class="ent__logo"><svg viewBox="0 0 388 388"><circle cx="194" cy="194" r="185.5" pathLength="1"/></svg><span class="ent__mono"><i></i></span></div>
+<p class="ent__nome"><span style="--i:0"><em>Chefe</em></span> <span style="--i:1">Miguel</span> <span style="--i:2">Castro</span> <span style="--i:3">e</span> <span style="--i:4">Silva</span></p>
+<div class="ent__carga"><span class="ent__barra"><i></i></span><span class="ent__pct">0%</span></div>
+</div></div>
+<script>(function(){var h=document.documentElement;if(h.classList.contains("ent-visto"))return;try{if(/[?&]lang=en/.test(location.search)||(!/[?&]lang=pt/.test(location.search)&&localStorage.getItem("lang")==="en"))document.querySelector(".ent__nome em").textContent="Chef"}catch(e){}scrollTo(0,0);var b=document.querySelector(".ent__barra i"),p=document.querySelector(".ent__pct"),t0=performance.now();function f(){var m=getComputedStyle(b).transform,v=m&&m!=="none"?parseFloat(m.slice(7)):0;p.textContent=Math.round(v*100)+"%";if(performance.now()-t0<2900)requestAnimationFrame(f);else p.textContent="100%"}requestAnimationFrame(f);setTimeout(function(){h.classList.remove("ent-a-carregar")},2900);setTimeout(function(){h.classList.add("ent-feito")},3600)})()</script>
 <div id="root"></div>
 <script type="module" src="/src/main.jsx"></script>
 </body>

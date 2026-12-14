@@ -36,7 +36,7 @@ export default function HousePage({ id }) {
 
   return (
     <article className="hp">
-      <section className="hero hp__hero">
+      <section className="hero hp__hero" data-tone="dark">
         <img className="hero__img" src={h.hero || h.cover} srcSet={srcset(h.hero || h.cover, true)} sizes="100vw" fetchPriority="high" alt={h.name} />
         <p className="label">{[KIND[h.group], h.place, h.years].filter(Boolean).map(t).join(' · ')}</p>
         <h1>{h.name}</h1>
@@ -58,7 +58,7 @@ export default function HousePage({ id }) {
         )}
       </section>
 
-      <section className="hp__menu" id="pratos">
+      <section className="hp__menu" id="pratos" data-tone="dark">
         <h2>{t('Pratos')}</h2>
         <div className="hp__plates">
           {shown.map((d, i) => (
