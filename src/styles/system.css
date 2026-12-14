@@ -106,3 +106,62 @@ main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { 
 
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .hero :focus-visible { outline-color: #fff; }
+
+/* Selo MA Webs (marca nova): etiqueta rosa com o logo e o slogan, anima ao entrar na vista */
+@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/schibsted-grotesk-800.woff2") format("woff2"); }
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/geist-mono-500.woff2") format("woff2"); }
+.mwtag { --rosa: #d63985; --branco: #fcffff; --curva: cubic-bezier(.7, 0, .2, 1); --saida: cubic-bezier(.2, .7, .2, 1);
+  position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border-radius: 4px;
+  background: var(--rosa); color: var(--branco); text-decoration: none; transform: rotate(-1.5deg);
+  transition: transform .35s var(--saida), box-shadow .35s; }
+.mwtag::before { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(252, 255, 255, .6); border-radius: 2px; pointer-events: none; }
+.mwtag:hover { transform: rotate(0) translateY(-2px); box-shadow: 0 10px 24px -12px rgba(214, 57, 133, .6); }
+.mwtag:focus-visible { outline: 2px solid var(--fg, #111); outline-offset: 4px; }
+.mwtag__ma { flex: none; display: block; height: 26px; width: auto; overflow: visible; }
+.mwtag__fundo { fill: var(--branco); transform-box: fill-box; transform-origin: 0 50%; }
+.mwtag__letras { fill: var(--rosa); transform-box: fill-box; }
+.mwtag__txt { display: flex; flex-direction: column; gap: 3px; }
+.mwtag__slogan { font: 800 15px/1 "Schibsted Grotesk", system-ui, sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+.mwtag__slogan > span { display: inline-block; white-space: pre; }
+.mwtag__mostra b { position: relative; display: inline-block; isolation: isolate; padding: 0 .14em; margin-left: .04em; color: var(--rosa); font-weight: 800; }
+.mwtag__mostra b::before { content: ""; position: absolute; inset: -.04em 0 -.06em; z-index: -1; background: var(--branco); transform: skewX(-14deg); transform-origin: 0 50%; }
+.mwtag__local { font: 500 9px/1.2 "Geist Mono", ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+
+/* entrada: só quando há movimento e antes de aparecer */
+@media (prefers-reduced-motion: no-preference) {
+  .mwtag:not(.on) { opacity: 0; transform: rotate(-1.5deg) translateY(14px); }
+  .mwtag { transition: opacity .5s var(--saida), transform .5s var(--saida), box-shadow .35s; }
+  .mwtag:not(.on) .mwtag__fundo { transform: scaleX(0); }
+  .mwtag:not(.on) .mwtag__letras { transform: translateY(120%); }
+  .mwtag:not(.on) .mwtag__slogan > span { opacity: 0; transform: translateY(55%); }
+  .mwtag:not(.on) .mwtag__mostra b::before { transform: skewX(-14deg) scaleX(0); }
+  .mwtag:not(.on) .mwtag__local { opacity: 0; }
+  .mwtag.on .mwtag__fundo { transition: transform .7s var(--curva) .15s; }
+  .mwtag.on .mwtag__letras { transition: transform .7s var(--saida) .4s; }
+  .mwtag.on .mwtag__slogan > span { transition: opacity .5s var(--saida) calc(.6s + var(--i) * 80ms), transform .5s var(--saida) calc(.6s + var(--i) * 80ms); }
+  .mwtag.on .mwtag__mostra b::before { transition: transform .6s var(--curva) 1.25s; }
+  .mwtag.on .mwtag__local { transition: opacity .5s ease 1.4s; }
+}
+@media (max-width: 480px) {
+  .mwtag { gap: 11px; padding: 11px 14px 11px 12px; }
+  .mwtag__ma { height: 22px; }
+  .mwtag__slogan { font-size: 13px; }
+}
+
+/* Nada de fundos pretos: menus, visualizador de fotos e caixas de imagem em branco */
+.dd__menu { background: var(--bg); border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgba(17, 17, 16, .35); }
+.dd__menu a { color: var(--soft); }
+.dd__menu a:hover { color: var(--fg); background: var(--card); }
+.dd__menu small { color: var(--muted); }
+.mnav { background: var(--bg); color: var(--fg); }
+.mnav__top, .mnav__list > a, .mnav__sub > button, .mnav__sub div { border-color: var(--line); }
+.mnav__close, .mnav__list > a, .mnav__sub > button { color: var(--fg); }
+.mnav__sub div a { color: var(--soft); }
+.mnav__foot { color: var(--muted); }
+.mnav .bar__logo { box-shadow: none; }
+.lb { background: var(--bg); color: var(--fg); }
+.lb__x, .lb__p, .lb__n { color: var(--fg); }
+.lb__cap span { color: var(--muted); }
+.film__img, .wine__img { background: var(--card); }
+.house__img--logo { background: var(--bg); border: 1px solid var(--line); }
+.hero, .hero > .hero__video { background: var(--bg); }

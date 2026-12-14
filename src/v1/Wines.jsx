@@ -32,7 +32,7 @@ export default function Wines() {
           <a className="house" href={'#/' + p.id} key={p.id}>
             <div className={'house__img' + (p.logo ? ' house__img--logo' : '') + (p.coverFit ? ' house__img--fit' : '')}>
               {p.logo
-                ? <img src={p.logoLight} alt="" loading="lazy" />
+                ? <img src={p.logo} alt="" loading="lazy" />
                 : <img src={sm(p.cover)} alt="" loading="lazy" style={p.coverPos ? { objectPosition: p.coverPos } : undefined} />}
             </div>
             <h3>{t(p.name)}</h3>

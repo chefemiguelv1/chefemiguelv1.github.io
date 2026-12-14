@@ -4,6 +4,7 @@ import { IG_FEED as F } from '../data/instagram.js';
 import { HOUSES } from '../data/houses.js';
 import { INSTAGRAM } from '../data/content.js';
 import { useLang } from '../i18n.jsx';
+import MawebsTag from './MawebsTag.jsx';
 
 const out = { target: '_blank', rel: 'noopener' };
 const ICONS = {
@@ -138,9 +139,7 @@ export function Footer() {
       </div>
       <p className="sitefoot__copy">{t('© 2026 Miguel Castro e Silva. Todos os direitos reservados.')}<span className="sitefoot__credit">{t('Música do filme:')} “Dreams Become Real”, {t('de Kevin MacLeod')} (<a href="https://incompetech.com" {...out}>incompetech.com</a>), {t('licença')} <a href={en ? 'https://creativecommons.org/licenses/by/3.0/' : 'https://creativecommons.org/licenses/by/3.0/deed.pt'} {...out}>CC BY 3.0</a>.</span></p>
       <div className="sitefoot__badge">
-        <a className="etiqueta-mawebs" href="https://mawebs.com" {...out}>
-          <span className="etiqueta-mawebs__nome">MA WEBS</span><span className="etiqueta-mawebs__local">FEITO À MÃO EM MAFRA</span>
-        </a>
+        <MawebsTag />
       </div>
     </footer>
   );
