@@ -545,3 +545,7 @@ button.shelf__buy { background: none; border: 0; border-bottom: 1px solid curren
 /* Safari: os botões não herdam a letra; igualar aos links do menu */
 .bar__nav .dd__btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
 .sitefoot .etiqueta-mawebs__local { color: rgba(0,0,0,.72); }
+
+/* Botão de som da hero: só o ícone, redondo (14 dez) */
+.hero > .hero__sound { width: 48px; height: 48px; padding: 0; gap: 0; justify-content: center; }
+.hero__sound svg { width: 20px; height: 20px; }

@@ -69,7 +69,8 @@ export function Hero() {
         <source src={VIDEO + size + '.mp4'} type="video/mp4" />
       </video>
       <h1>{t('Cozinha portuguesa com alma.')}</h1>
-      <button type="button" className="hero__sound" aria-pressed={sound} onClick={toggleSound}>
+      <button type="button" className="hero__sound" aria-pressed={sound} onClick={toggleSound}
+        aria-label={t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som')} title={t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som')}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           {still && !sound
             ? <path className="spk" d="M8 5.5v13l10.5-6.5z" />
@@ -77,7 +78,6 @@ export function Hero() {
           {sound && <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />}
           {!sound && !still && <path d="M16 9.5l5 5M21 9.5l-5 5" />}
         </svg>
-        <span>{t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som')}</span>
       </button>
     </section>
   );
