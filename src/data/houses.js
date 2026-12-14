@@ -10,7 +10,7 @@ function dishes(dir, list) {
 
 export const HOUSES = [
   {
-    id: 'casario', group: 'now', name: 'Casario', place: 'Ribeira, Porto',
+    id: 'casario', group: 'now', name: 'Casario', place: 'Ribeira, Porto', logo: 'assets/img/logos/casario-preto.png',
     text: 'Desde 2018, a quatro mãos com José Guedes.',
     cover: 'assets/img/restaurantes/casario.webp',
     link: 'https://www.grancruzhouse.pt/restaurant',
@@ -42,7 +42,7 @@ export const HOUSES = [
     ])
   },
   {
-    id: 'gaia', group: 'now', name: 'deCastro Gaia', place: 'Vila Nova de Gaia',
+    id: 'gaia', group: 'now', name: 'deCastro Gaia', place: 'Vila Nova de Gaia', logo: 'assets/img/logos/decastro-preto.svg',
     text: 'No Espaço Porto Cruz, desde 2012.',
     cover: 'assets/img/restaurantes/decastro-gaia.jpg',
     link: 'https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia',
@@ -186,7 +186,7 @@ export const HOUSES = [
   },
   {
     // dez 2026: sai das casas anteriores (já está no Percurso). A página #/decastro continua a abrir.
-    id: 'decastro', group: 'out', name: 'deCastro', place: 'Lisboa', years: '2009 a 2014',
+    id: 'decastro', group: 'out', name: 'deCastro', place: 'Lisboa', logo: 'assets/img/logos/decastro-sem-gaia-preto.svg', years: '2009 a 2014',
     text: 'A cultura da mesa portuguesa, dos petiscos às sobremesas.',
     cover: C + 'decastro-lisboa/deCastro_03.jpg',
     dishes: dishes('decastro-lisboa', [

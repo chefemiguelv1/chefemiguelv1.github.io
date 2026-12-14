@@ -78,6 +78,7 @@ export default function HousePage({ id }) {
       <section className="hp__story">
         <img src={storyImg} srcSet={srcset(storyImg)} sizes="(max-width: 960px) 100vw, 45vw" alt={h.name} loading="lazy" />
         <div>
+          {h.logo && <img className="hp__brand" src={h.logo} alt={'Logótipo ' + h.name} loading="lazy" />}
           {p.lead && <h2>{p.lead}</h2>}
           {p.about.map((t) => <p key={t.slice(0, 24)}>{t}</p>)}
           {p.quote && <blockquote>“{p.quote}”<cite>Miguel Castro e Silva</cite></blockquote>}

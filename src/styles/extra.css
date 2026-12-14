@@ -539,3 +539,8 @@ button.shelf__buy { background: none; border: 0; border-bottom: 1px solid curren
   .prizes li.has-img { padding-right: 0; }
   .prizes li.has-img .prizes__img { position: static; width: 44px; height: 58px; margin-bottom: .4rem; }
 }
+
+/* Logo da casa no texto da página (Casario, deCastro) */
+.hp__story .hp__brand { display: block; width: auto; height: clamp(44px, 5vw, 64px); max-width: 240px; aspect-ratio: auto; object-fit: contain; margin: 0 0 1.6rem; }
+/* Safari: os botões não herdam a letra; igualar aos links do menu */
+.bar__nav .dd__btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
