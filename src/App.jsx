@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import Header from './v1/Header.jsx';
 import { startReveal } from './reveal.js';
-import { startTone } from './tone.js';
 import { Hero, Chef } from './v1/Intro.jsx';
 import Restaurants from './v1/Restaurants.jsx';
 import Wines from './v1/Wines.jsx';
@@ -47,9 +46,7 @@ function Site() {
   useEffect(() => {
     const target = !house && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView(); else scrollTo(0, 0);
-    const stopReveal = startReveal();
-    const stopTone = startTone();
-    return () => { stopReveal?.(); stopTone?.(); };
+    return startReveal();
   }, [house]);
   useEffect(() => {
     document.title = house ? t(pageName(house)) + ' · Miguel Castro e Silva' : t('Miguel Castro e Silva · Cozinheiro');

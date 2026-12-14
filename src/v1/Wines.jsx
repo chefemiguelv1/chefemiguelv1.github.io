@@ -21,7 +21,7 @@ export default function Wines() {
   };
 
   return (
-    <section className="wines" id="projetos" data-tone="dark">
+    <section className="wines" id="projetos">
       <div className="head">
         <div><p className="label">{t('Projetos e Eventos')}</p><h2 className="title">{t('Projetos')} <em>{t('e eventos')}</em></h2></div>
         <p className="head__aside">{t('Para lá dos restaurantes: projetos que continuam e os eventos onde leva a sua cozinha.')}</p>

@@ -125,7 +125,7 @@ export function Gallery() {
   const click = (i) => { if (drag.current.moved) { drag.current.moved = false; return; } open(items, i); };
 
   return (
-    <section className="gallery" id="galeria" data-tone="dark">
+    <section className="gallery" id="galeria">
       <div className="head">
         <div><h2 className="label gallery__label">{t('Galeria')}</h2></div>
       </div>

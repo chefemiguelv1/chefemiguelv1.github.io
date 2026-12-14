@@ -18,7 +18,7 @@ export default function ProjectPage({ id }) {
 
   return (
     <article className="hp hp--proj">
-      <section className={'hero hp__hero' + (p.logo ? ' hp__hero--logo' : '')} data-tone="dark">
+      <section className={'hero hp__hero' + (p.logo ? ' hp__hero--logo' : '')}>
         {!p.logo && <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} />}
         <p className="label">{t('Projeto')} · {t(p.line)}</p>
         <h1>{t(p.name)}</h1>
@@ -48,7 +48,7 @@ export default function ProjectPage({ id }) {
       )}
 
       {p.wines && (
-        <section className="hp__wines" data-tone="dark">
+        <section className="hp__wines">
           <h2>{t('Os vinhos')}</h2>
           <div className="hp__winelist">
             {p.wines.map((w) => (

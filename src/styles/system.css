@@ -1,50 +1,28 @@
 /* Sistema de design (dez 2026)
-   Uma página, duas luzes: "almoço" (louça, claro) e "jantar" (grafite, escuro).
-   Cada secção diz o seu tom (data-tone="dark", ou nada para claro) e tone.js muda o
-   tom da página inteira quando a secção chega ao meio do ecrã. As cores todas saem
-   destas variáveis, por isso o texto fica legível em qualquer momento da passagem.
+   Uma página só, toda em branco: o mesmo fundo do princípio ao fim, texto grafite e
+   cinzentos para o secundário. Os únicos escuros são as fotos e os vídeos.
    Este ficheiro vem por último e manda nas cores de v1.css e extra.css. */
 
-@property --bg { syntax: '<color>'; inherits: true; initial-value: #F4F4F2; }
-@property --fg { syntax: '<color>'; inherits: true; initial-value: #111110; }
-@property --soft { syntax: '<color>'; inherits: true; initial-value: #3A3A37; }
-@property --muted { syntax: '<color>'; inherits: true; initial-value: #6B6B67; }
-@property --em { syntax: '<color>'; inherits: true; initial-value: #8C8C87; }
-@property --line { syntax: '<color>'; inherits: true; initial-value: rgba(17, 17, 16, .14); }
-@property --card { syntax: '<color>'; inherits: true; initial-value: #E9E9E6; }
-
 :root {
-  --louca: #F4F4F2;
+  --branco: #FFFFFF;
   --grafite: #111110;
 
-  --bg: var(--louca);
+  --bg: var(--branco);
   --fg: var(--grafite);
   --soft: #3A3A37;
   --muted: #6B6B67;
   --em: #8C8C87;
   --line: rgba(17, 17, 16, .14);
-  --card: #E9E9E6;
+  --card: #F2F2F0;
 
-  /* os nomes antigos passam a seguir o tom */
+  /* os nomes antigos passam a usar estas cores */
   --ink: var(--fg);
   --paper: var(--bg);
   --paper-2: var(--card);
   --wine: var(--em);
   --sand: var(--em);
   --line-light: var(--line);
-
-  transition: --bg .9s ease, --fg .9s ease, --soft .9s ease, --muted .9s ease, --em .9s ease, --line .9s ease, --card .9s ease;
 }
-:root[data-tone="dark"] {
-  --bg: var(--grafite);
-  --fg: var(--louca);
-  --soft: rgba(244, 244, 242, .8);
-  --muted: rgba(244, 244, 242, .56);
-  --em: #A3A39E;
-  --line: rgba(244, 244, 242, .16);
-  --card: #1E1E1C;
-}
-@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
 
 html, body { background: var(--bg); color: var(--fg); }
 
@@ -113,13 +91,18 @@ main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { 
 .bar.solid .lang button.on { background: var(--fg); color: var(--bg); }
 .bar:not(.solid) .lang button.on { background: #fff; color: #111; }
 
-/* rodapé: sempre grafite, fecha a página como o jantar */
-.sitefoot { background: var(--grafite); color: var(--louca); border-top: 0; }
-.sitefoot__cols h3 { color: var(--louca); }
-.sitefoot__cols p, .sitefoot__cols a { color: rgba(244, 244, 242, .72); }
-.sitefoot__cols a:hover { color: #fff; }
-.sitefoot__copy { color: rgba(244, 244, 242, .5); border-top-color: rgba(244, 244, 242, .14); }
-.sitefoot__up { color: var(--louca); }
+/* rodapé: branco como o resto, separado por uma linha */
+.sitefoot { background: var(--bg); color: var(--fg); border-top: 1px solid var(--line); }
+.sitefoot__cols h3 { color: var(--fg); }
+.sitefoot__cols p, .sitefoot__cols a { color: var(--soft); }
+.sitefoot__cols a:hover { color: var(--fg); }
+.sitefoot__copy { color: var(--muted); border-top-color: var(--line); }
+.sitefoot__up { color: var(--fg); }
+
+/* perguntas frequentes: ao centro */
+.faq .head, .faq__list { max-width: 860px; margin-left: auto; margin-right: auto; }
+.faq .head { justify-content: center; text-align: center; }
+.faq .head > div { margin: 0 auto; }
 
 :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
-.hero :focus-visible, .sitefoot :focus-visible { outline-color: #fff; }
+.hero :focus-visible { outline-color: #fff; }
