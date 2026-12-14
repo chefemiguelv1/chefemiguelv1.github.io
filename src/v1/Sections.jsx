@@ -17,7 +17,13 @@ export function Path() {
       <div className="head"><div><p className="label">Percurso</p><h2 className="title">Do Porto para o <em>mundo</em></h2></div></div>
       <ul className={'path__list' + (open ? '' : ' is-short')}>
         {list.map((s) => (
-          <li key={s.y + s.t}><b>{s.y}</b><h3>{s.t}<small>{s.where}</small></h3><p>{s.p}</p>{s.img ? <img src={sm(s.img)} alt="" loading="lazy" /> : <span />}</li>
+          <li key={s.y + s.t}>
+            <b>{s.y}</b><h3>{s.t}<small>{s.where}</small></h3>
+            <ul className="path__items">{s.items.map((t) => <li key={t}>{t}</li>)}</ul>
+            {s.img
+              ? <img className={s.logo ? 'path__logo' : s.fit ? 'path__fit' : undefined} src={sm(s.img)} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
+              : <span />}
+          </li>
         ))}
       </ul>
       <div className="path__more">

@@ -89,12 +89,13 @@ export function Chef() {
       </figure>
       <div>
         <p className="label">O Chef</p>
-        <h2 className="statement">Chegou à cozinha depois da música, da biologia e da indústria têxtil. <em>Nunca mais saiu dela.</em></h2>
+        <h2 className="statement">Chegou à cozinha depois da música, do mar e da indústria têxtil. <em>Nunca mais saiu dela.</em></h2>
         <div className="chef__text">
-          <p>Miguel Castro e Silva nasceu no Porto em 1961. Antes de cozinhar tocou piano, depois baixo, e trabalhou alguns anos como técnico de som. Foi estudar Biologia para a Alemanha, curso que deixou a meio, e pagou as contas com turnos em restaurantes. De regresso ao Porto, passou pela indústria têxtil como diretor de produto.</p>
-          <p>Em 1992 mudou de vida e abriu o primeiro restaurante, numa quinta da Maia. Dois anos depois chegou à Foz com o Restaurante do Miguel e, em 1997, ao edifício da Bolsa, com o Bull &amp; Bear.</p>
-          <p>Foi dos primeiros a mexer no receituário português quando isso ainda soava a desrespeito, e dos primeiros no país a cozinhar a baixa temperatura. Deu aulas na escola Ferrandi, em Paris, tem três receitas no Larousse Gastronomique e cozinhou por Portugal na China, em França, na Bélgica, na Hungria e no Brasil.</p>
-          <p>Em 2009 mudou-se para Lisboa, onde abriu o deCastro e esteve à frente do Largo e do Less. Hoje a sua cozinha está no Casario, no deCastro Gaia e no Time Out Market.</p>
+          {/* Bio curta do CV novo (MCS_Bio_e_Percurso_v4, última página), com os países que a Melody juntou a 10 dez */}
+          <p>Miguel Castro e Silva nasceu no Porto em 1961. Antes da cozinha houve a música, primeiro o piano e depois o baixo, e a vela. Estudou na Alemanha, sem concluir, e foi nas cozinhas de Munique, depois de um curso de cozinha no Algarve, que aprendeu o rigor do ofício. De volta ao Porto, trabalhou cinco anos no setor têxtil.</p>
+          <p>Em 1992 abriu o primeiro restaurante, a Quinta do Vales, na Maia. Seguiram-se o Restaurante do Miguel, na Foz, em 1994, e o Bull &amp; Bear, no edifício da Bolsa do Porto, em 1997: 3 Sóis no guia Repsol, Garfo de Ouro do Expresso e um dos 25 melhores restaurantes da Europa para o Financial Times. Desde 2003 cria os seus próprios lotes de vinho, no Douro, no Dão e em Portalegre.</p>
+          <p>Em 2009 mudou-se para Lisboa e abriu o deCastro, cozinha de petiscos portugueses que deu origem a outras casas, em Gaia, na Praça das Flores e no Time Out Market, e ao LESS, no Príncipe Real. Em 2017 abriu o Lumni e, em 2018, o Casario, no Porto, com o chef José Guedes. Hoje a sua cozinha está no Casario, no deCastro Gaia e no Time Out Market, e em abril de 2027 abre o deCastro Funchal, com a Justino’s Madeira Wine Company.</p>
+          <p>Pioneiro do sous vide em Portugal, é consultor na restauração coletiva e hospitalar. Cozinheiro do Ano pela Academia Portuguesa de Gastronomia, recebeu o prémio de carreira David Lopes Ramos em 2017 e o Prémio Especial Cutipol da Mesa Marcada em 2021. Levou a cozinha portuguesa à Hungria, ao Brasil, à Bélgica, à China, ao Reino Unido, a Itália, a França, à Alemanha, a Espanha, a Doha, a Hong Kong e a Macau.</p>
         </div>
         <div className="facts">
           <div><b>1992</b><span>Primeiro restaurante</span></div>

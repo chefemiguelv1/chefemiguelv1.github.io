@@ -23,7 +23,7 @@ export const GALLERY = [
   { c: 'pratos', img: C + 'ideias-soltas/MCS_Ideias_Soltas_11_A.jpg', cap: 'Ideias Soltas' },
   { c: 'espacos', img: C + 'largo/Largo_001.jpg', cap: 'Largo · Chiado, Lisboa' },
   { c: 'pratos', img: C + 'casario/Casario_polvo_agriao.jpg', cap: 'Polvo com batata doce e agrião · Casario' },
-  { c: 'espacos', img: C + 'cantina-incomum/MCS_Cantina_002.jpg', cap: 'de Cantina Incomum' },
+  { c: 'espacos', img: C + 'cantina-incomum/MCS_Cantina_002.jpg', cap: 'Projeto Cantina' },
   { c: 'pratos', img: C + 'ideias-soltas/MCS_Ideias_Soltas_06.jpg', cap: 'Ideias Soltas' },
   { c: 'espacos', img: 'assets/img/restaurantes/bull-bear.jpg', cap: 'Bull & Bear · Porto' },
   { c: 'pratos', img: C + 'decastro-gaia/de_castro_camarao_alho.jpg', cap: 'Camarão com malagueta e alho · deCastro Gaia' },

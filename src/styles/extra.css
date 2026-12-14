@@ -175,7 +175,7 @@
 
 /* Percurso: lista curta com "ver percurso completo" */
 .path__list.is-short { position: relative; }
-.path__list.is-short li:last-child { opacity: .45; }
+.path__list.is-short > li:last-child { opacity: .45; }
 .path__more { display: flex; flex-direction: column; align-items: center; gap: .7rem; margin-top: 2.2rem; }
 .path__more button { font: 700 .72rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--ink); background: transparent; border: 1px solid var(--ink); padding: .95rem 1.8rem; cursor: pointer; transition: background .25s, color .25s; }
 .path__more button:hover { background: var(--ink); color: #fff; }
@@ -404,3 +404,64 @@ p { text-wrap: pretty; }
   .bar__nav { display: none; }
   .bar__burger { display: inline-flex; }
 }
+
+/* Projetos e Eventos (dez 2026) */
+.houses--proj { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.houses--proj .house img { aspect-ratio: 4/3; }
+.house__img--logo { display: grid; place-items: center; aspect-ratio: 4/3; background: #111; }
+.houses--proj .house__img--logo img { width: 42%; height: auto; aspect-ratio: auto; object-fit: contain; opacity: .9; }
+.house__img--fit { background: #fff; }
+.houses--proj .house__img--fit img { object-fit: contain; padding: 6%; opacity: 1; }
+.wines .path__more button { color: var(--paper); border-color: rgba(242,237,228,.5); }
+.wines .path__more button:hover { background: var(--paper); color: #000; }
+.events { margin-top: clamp(3rem, 5vw, 4.5rem); padding-top: 1.6rem; border-top: 1px solid var(--line-light); }
+.events__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem 1.25rem; margin-top: 1.4rem; }
+.events__grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .6s; }
+.events__grid .hp__zoom { overflow: hidden; }
+.events__grid .hp__zoom:hover img { transform: scale(1.03); }
+.events__grid figcaption { margin-top: .65rem; font-size: .82rem; line-height: 1.45; color: rgba(242,237,228,.72); }
+.films--events { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: clamp(2.5rem, 4vw, 3.5rem); }
+@media (max-width: 960px) {
+  .houses--proj { grid-template-columns: 1fr 1fr; }
+  .events__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) { .films--events { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) {
+  .events__grid { gap: 1.2rem .75rem; }
+  .events__grid figcaption { font-size: .75rem; }
+  .films--events { grid-template-columns: 1fr; }
+}
+
+/* Página de cada projeto */
+.hp .hp__hero--logo { min-height: 52vh; }
+.hp__logobox { display: grid; place-items: center; aspect-ratio: 4/3; background: var(--paper); border-radius: 20px; }
+.hp__logobox img { width: 42%; }
+.hp .hp__story > img.hp__story--fit { object-fit: contain; background: #fff; border: 1px solid var(--line); padding: 4%; }
+.hp__testimony { max-width: 72rem; margin: 0 auto; }
+.hp__kicker { font: 700 .66rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
+.hp__cols { columns: 2; column-gap: 3rem; margin-top: 1.6rem; }
+.hp__cols p { break-inside: avoid; margin-bottom: 1.1rem; font-size: 1.02rem; line-height: 1.7; color: #3B3530; }
+.hp__docs { margin-top: 1.4rem; }
+.hp__wines { background: #fff; }
+.hp__winelist { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem 1.5rem; margin-top: 2rem; }
+.hp__winelist img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.hp__winelist .wine__region { color: var(--muted); }
+.hp__winelist h3 { margin-top: .4rem; font: 700 1rem/1.3 var(--sans); }
+.hp__winetext { margin-top: .45rem; font-size: .85rem; line-height: 1.55; color: #3B3530; }
+.hp__strip--caps figure { text-align: left; }
+.hp__strip--caps figcaption { margin-top: .6rem; font-size: .85rem; line-height: 1.45; color: #3B3530; }
+.hp__back { text-align: center; padding-top: 0 !important; }
+@media (max-width: 1100px) { .hp__winelist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .hp__cols { columns: 1; }
+  .hp__winelist { grid-template-columns: 1fr 1fr; }
+}
+
+/* Percurso (dez 2026): várias atividades por ano, como no CV */
+.path__list > li { align-items: start; }
+.path__list > li > b, .path__list > li > h3 { padding-top: .15rem; }
+.path__items { display: grid; gap: .45rem; }
+.path__list .path__items li { display: block; padding: 0 0 0 1rem; border: 0; position: relative; font-size: .92rem; line-height: 1.55; color: #3B3530; }
+.path__items li::before { content: ""; position: absolute; left: 0; top: .7em; width: 5px; height: 1px; background: currentColor; opacity: .6; }
+.path__list img.path__fit { object-fit: contain; background: #fff; padding: 6px; }
+.path__list img.path__logo { object-fit: contain; background: #fff; padding: 6px 4px; filter: none; }

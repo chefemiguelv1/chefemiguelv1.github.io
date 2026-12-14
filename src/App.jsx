@@ -7,16 +7,24 @@ import Wines from './v1/Wines.jsx';
 import { Path, Books, Press, Gallery } from './v1/Sections.jsx';
 import { Instagram, Contact, Footer } from './v1/Closing.jsx';
 import HousePage from './v1/HousePage.jsx';
+import ProjectPage from './v1/ProjectPage.jsx';
 import { HOUSES } from './data/houses.js';
+import { PROJECTS } from './data/projects.js';
 import { LightboxProvider } from './lightbox.jsx';
 import './styles/v1.css';
 import './styles/extra.css';
 
-// "#/casario" opens that restaurant's page; any other hash is a section of the home page.
+// "#/casario" opens that restaurant's page, "#/vinho" a project page; any other hash is a
+// section of the home page. Old links from before dez 2026 still land in the right place.
+const OLD = { incomum: '#/cantina', ideias: '#eventos' };
 const houseFromHash = () => {
   const m = location.hash.match(/^#\/([\w-]+)/);
+  if (m && OLD[m[1]]) { history.replaceState(null, '', OLD[m[1]]); return houseFromHash(); }
+  if (m && PROJECTS.some((p) => p.id === m[1])) return m[1];
   return m && HOUSES.some((h) => h.id === m[1] && h.group !== 'soon') ? m[1] : null;
 };
+const isProject = (id) => PROJECTS.some((p) => p.id === id);
+const pageName = (id) => (PROJECTS.find((p) => p.id === id) || HOUSES.find((h) => h.id === id)).name;
 
 export default function App() {
   const [house, setHouse] = useState(houseFromHash);
@@ -31,7 +39,7 @@ export default function App() {
   useEffect(() => {
     const target = !house && location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView(); else scrollTo(0, 0);
-    document.title = house ? HOUSES.find((h) => h.id === house).name + ' · Miguel Castro e Silva' : 'Miguel Castro e Silva · Cozinheiro';
+    document.title = house ? pageName(house) + ' · Miguel Castro e Silva' : 'Miguel Castro e Silva · Cozinheiro';
     return startReveal();
   }, [house]);
 
@@ -39,7 +47,7 @@ export default function App() {
     <LightboxProvider>
       <Header />
       <main id="top">
-        {house ? <HousePage key={house} id={house} /> : (
+        {house ? (isProject(house) ? <ProjectPage key={house} id={house} /> : <HousePage key={house} id={house} />) : (
           <>
             <Hero />
             <Chef />

@@ -1,34 +1,72 @@
-import { sm, srcset } from '../img.js';
-import { WINES, WINES_INTRO } from '../data/wines.js';
+import { useState } from 'react';
+import { sm } from '../img.js';
 import { useLightbox } from '../lightbox.jsx';
 import { COLLAB } from '../data/content.js';
+import { PROJECTS, EVENTS, EVENT_FILMS } from '../data/projects.js';
 
-// Projetos e Eventos (dez 2026, replaces the Vinhos section). For now: the wine, his first
-// continuous project, and the collaborations moved here from Restaurants. Canteen, Ventozelo,
-// Noster, Tomate Coração de Boi and the events come in next (plan point 5).
+// Projetos e Eventos (dez 2026, replaces the Vinhos section): the continuous projects, each
+// with its own page (#/id), then the events with Melody's captions, the event videos and
+// the collaborations.
 export default function Wines() {
   const open = useLightbox();
-  const items = WINES.map((w) => ({ img: w.img, title: w.name, place: w.region }));
+  const [all, setAll] = useState(false);
+  const FIRST = 8;
+  const shown = all ? EVENTS : EVENTS.slice(0, FIRST);
+  const items = EVENTS.map((e) => ({ img: e.img, title: e.cap }));
+  const toggle = () => {
+    if (all) document.getElementById('eventos')?.scrollIntoView({ behavior: 'smooth' });
+    setAll(!all);
+  };
+
   return (
     <section className="wines" id="projetos">
       <div className="head">
-        <div><p className="label">Projetos e Eventos</p><h2 className="title">Lotes com a <em>sua assinatura</em></h2></div>
+        <div><p className="label">Projetos e Eventos</p><h2 className="title">Projetos <em>e eventos</em></h2></div>
+        <p className="head__aside">Para lá dos restaurantes: projetos que continuam e os eventos onde leva a sua cozinha.</p>
       </div>
-      <div className="wines__top">
-        <img src={WINES_INTRO.img} srcSet={srcset(WINES_INTRO.img)} sizes="(max-width: 900px) 100vw, 50vw" alt="Os vinhos de Miguel Castro e Silva" loading="lazy" />
-        <blockquote className="wines__quote">“{WINES_INTRO.quote}”<cite>Miguel Castro e Silva</cite></blockquote>
-      </div>
-      <div className="wines__list">
-        {WINES.map((w, i) => (
-          <article className="wine" key={w.name}>
-            <button type="button" className="wine__img" onClick={() => open(items, i)} aria-label={w.name}>
-              <img src={sm(w.img)} alt="" loading="lazy" />
-            </button>
-            <p className="wine__region">{w.region}</p>
-            <h3>{w.name}</h3>
-            <p className="wine__text">{w.text}</p>
-          </article>
+
+      <div className="houses houses--proj">
+        {PROJECTS.map((p) => (
+          <a className="house" href={'#/' + p.id} key={p.id}>
+            <div className={'house__img' + (p.logo ? ' house__img--logo' : '') + (p.coverFit ? ' house__img--fit' : '')}>
+              {p.logo
+                ? <img src={p.logoLight} alt="" loading="lazy" />
+                : <img src={sm(p.cover)} alt="" loading="lazy" style={p.coverPos ? { objectPosition: p.coverPos } : undefined} />}
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.line}</p>
+            <small>{p.text}</small>
+            <span className="house__go">Ver projeto →</span>
+          </a>
         ))}
+      </div>
+
+      <div className="events" id="eventos">
+        <p className="label">Eventos</p>
+        <div className="events__grid">
+          {shown.map((e, i) => (
+            <figure key={e.img}>
+              <button type="button" className="hp__zoom" onClick={() => open(items, i)} aria-label={'Ampliar: ' + e.cap}>
+                <img src={sm(e.img)} alt="" loading="lazy" />
+              </button>
+              <figcaption>{e.cap}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="path__more">
+          <button type="button" onClick={toggle} aria-expanded={all}>
+            {all ? 'Mostrar menos' : 'Ver todos os eventos (' + EVENTS.length + ')'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+          </button>
+        </div>
+
+        <div className="films films--events">
+          {EVENT_FILMS.map((v) => (
+            <button key={v.id} type="button" className="film" onClick={() => open([{ video: v.id, title: v.title }], 0)}>
+              <span className="film__img"><img src={sm(v.thumb)} alt="" loading="lazy" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
+              <span className="film__t">{v.title}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="collab">

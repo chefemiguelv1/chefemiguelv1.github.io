@@ -125,52 +125,6 @@ export const HOUSES = [
     dishes: []
   },
   {
-    // dez 2026: sai dos restaurantes, passa a projeto (Projetos e Eventos)
-    id: 'ventozelo', group: 'project', name: 'Cantina de Ventozelo', place: 'Douro',
-    text: 'A cozinha da região, na Quinta de Ventozelo.',
-    cover: 'assets/img/restaurantes/cantina-ventozelo.jpg',
-    link: 'https://hotel.quintadeventozelo.pt/cantina',
-    hero: 'assets/img/hero-casas/ventozelo.webp',
-    info: 'Quinta de Ventozelo, Ervedosa do Douro · +351 254 249 670',
-    dishes: dishes('cantina-ventozelo', [
-      ['Cantina_Ventozelo_Almoco_Alcatra-Barosa-Arroz-Tomate', 'Alcatra barrosã com arroz de tomate'],
-      ['Cantina_de_Ventozelo_01', 'Ensopada de bacalhau com grão · Beringelada'],
-      ['Cantina_de_Ventozelo_03'], ['Cantina_de_Ventozelo_10']
-    ])
-  },
-  {
-    id: 'incomum', group: 'project', name: 'de Cantina Incomum', place: 'Cantina da Worten',
-    text: 'Uma cantina de empresa pensada para provar que comida de cantina pode ser boa.',
-    cover: C + 'cantina-incomum/MCS_Cantina_002.jpg',
-    dishes: dishes('cantina-incomum', [
-      ['MCS_Cantina_005'], ['MCS_Cantina_006'], ['MCS_Cantina_007'], ['MCS_Cantina_004'], ['MCS_Cantina_008'], ['MCS_Cantina_009'],
-      ['MCS_Cantina_1'], ['MCS_Cantina_3'], ['MCS_Cantina_001'], ['MCS_Cantina_002'], ['MCS_Cantina_003'], ['MCS_Cantina_8'], ['MCS_Cantina_15']
-    ])
-  },
-  {
-    id: 'ideias', group: 'project', name: 'Ideias Soltas', place: 'Consultoria e eventos',
-    text: 'Criações fora dos restaurantes: jantares, programas e festivais.',
-    cover: C + 'ideias-soltas/MCS_Ideias_Soltas_03.jpg',
-    dishes: dishes('ideias-soltas', [
-      ['MCS_Ideias_Soltas_01', 'Rodovalho com arroz de lingueirão'],
-      ['MCS_Ideias_Soltas_02', 'Lula recheada com toucinho alentejano'],
-      ['MCS_Ideias_Soltas_03', 'Linguado e vieira com molho de alho-francês'],
-      ['MCS_Ideias_Soltas_04', 'Bife do lombo com espinafres e queijo da serra'],
-      ['MCS_Ideias_Soltas_05', 'Risotto de rúcula com berbigão'],
-      ['MCS_Ideias_Soltas_06', 'Borrego em duas texturas com ensopado alentejano'],
-      ['MCS_Ideias_Soltas_07', 'Mousse de chocolate com pralinê de avelã'],
-      ['MCS_Ideias_Soltas_08', 'Jantar Essência'],
-      ['MCS_Ideias_Soltas_09', 'Jantar Essência'],
-      ['MCS_Ideias_Soltas_10_A', 'Patanisca com enguia assada e mel · Última Ceia, Canal História'],
-      ['MCS_Ideias_Soltas_10_B', 'Truta salmonada com laranja e funcho · Última Ceia, Canal História'],
-      ['MCS_Ideias_Soltas_10_C', 'Codorniz recheada · Última Ceia, Canal História'],
-      ['MCS_Ideias_Soltas_10_D', 'Sericaia com chutney de figo e noz · Última Ceia, Canal História'],
-      ['MCS_Ideias_Soltas_11_A', 'Polvo com migas de broa · 10’ Fest'],
-      ['MCS_Ideias_Soltas_11_B', 'Lombo açoriano de batata doce e espinafres · 10’ Fest'],
-      ['MCS_Ideias_Soltas_11_C', 'Pudim de mel de ananás com curcuma · 10’ Fest']
-    ])
-  },
-  {
     id: 'bullbear', group: 'archive', name: 'Bull & Bear', place: 'Porto', years: '1997 a 2008',
     text: 'Garfo de Ouro, três Sóis Repsol e um dos 25 melhores da Europa para o Financial Times.',
     cover: 'assets/img/restaurantes/bull-bear.jpg',

@@ -50,45 +50,6 @@ export const HOUSE_PAGES = {
     ],
     spaces: [C + 'time-out-market/MCS_Mercado_TO_2025_01.jpg', C + 'time-out-market/MerRib_10.jpg', C + 'time-out-market/MerRib_11.jpg']
   },
-  ventozelo: {
-    theme: '#5B6B3A',
-    lead: 'O Douro numa quinta.',
-    quote: 'Quem vai passar uns dias numa quinta tão rica como Ventozelo deve levar consigo um pouco da história gastronómica do Douro.',
-    about: [
-      'O restaurante do Ventozelo Hotel & Quinta ocupa o lugar onde antigamente comiam os trabalhadores de uma das maiores e mais antigas quintas do Douro.',
-      'Durante mais de um ano, Miguel recolheu receituários do Douro e de Trás-os-Montes, em livros antigos e a falar com as pessoas. Ao almoço, pratos de forno e de tacho como se servia na lavoura; ao jantar, um serviço clássico, à francesa.',
-      'A cozinha é de quilómetro zero: produtos das hortas da quinta, raças autóctones como a maronesa e o bísaro, e fornecedores vizinhos.'
-    ],
-    facts: [
-      ['Morada', 'Quinta de Ventozelo, Ervedosa do Douro, S. João da Pesqueira'],
-      ['Telefone', '+351 254 249 670'],
-      ['Email', 'cantina@quintadeventozelo.pt'],
-      ['Horário', 'Todos os dias · Almoço, 12h30 às 15h · Jantar, 19h às 22h · Reserva com 24h de antecedência']
-    ],
-    spaces: ['02', '04', '05', '06', '07'].map((n) => C + 'cantina-ventozelo/Cantina_de_Ventozelo_' + n + '.jpg')
-      .concat([C + 'cantina-ventozelo/Cantina_de_Ventozelo_08_2560_sup.jpg', C + 'cantina-ventozelo/Cantina_de_Ventozelo_09_2560_inf.jpg'])
-  },
-  incomum: {
-    theme: '#3C3A37',
-    lead: 'Comida de cantina pode ser boa.',
-    about: [
-      'A cantina nasce de um desafio da Worten, na mudança para o novo escritório: um espaço de conforto, longe da ideia tradicional de refeitório, com comida que faz vontade de ficar.',
-      'Uma cozinha muito funcional num espaço pequeno, propostas diárias variadas, 12 a 15 pratos à carta, wraps, sandes e quiches, e um pequeno almoço com panquecas, granola e bolos à fatia.',
-      'Em vez da linha de self-service, um atendimento mais próximo e personalizado.'
-    ],
-    facts: [['Onde', 'Escritórios da Worten']],
-    spaces: []
-  },
-  ideias: {
-    theme: '#7A7167',
-    lead: 'Criações fora dos restaurantes.',
-    about: [
-      'Não sendo um restaurante, é o lugar das outras criações do chefe ao longo do percurso: jantares, programas de televisão e festivais.',
-      'Do Jantar Essência à Última Ceia, no Canal História, e ao 10’ Fest.'
-    ],
-    facts: [],
-    spaces: []
-  },
   bullbear: {
     theme: '#2F4A3A',
     lead: 'Um marco na carreira, no edifício da Bolsa.',

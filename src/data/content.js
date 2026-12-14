@@ -3,23 +3,33 @@ const A = 'assets/img/';
 const P = 'assets/imprensa/';
 const q = (s) => 'https://www.google.com/search?q=' + encodeURIComponent(s);
 
+// Percurso: cronologia do CV novo (MCS_Bio_e_Percurso_v4, dez 2026), várias atividades por ano.
+// Imagens por ano segundo o email da Melody de 9 dez; os anos sem imagem ficam só com texto.
+const PJ = A + 'projetos/';
 export const TIMELINE = [
-  { y: '1992', t: 'Quinta dos Vales', where: 'Maia', p: 'O primeiro restaurante, numa quinta rústica nos arredores do Porto.', img: A + 'MCS_restaurantes_01-0x0.jpg' },
-  { y: '1994', t: 'Restaurante do Miguel', where: 'Foz do Porto', p: 'Um dos 12 melhores restaurantes do país para a revista Exame. Começam os jantares vínicos com Dirk Niepoort, Luís Pato e Ricardo Nicolau de Almeida.', img: A + 'MCS_site_livro_na_cozinha_1200x700-0x0.jpg' },
-  { y: '1997', t: 'Bull & Bear', where: 'Porto · até 2008', p: 'No edifício da Bolsa. Garfo de Ouro, três Sóis Repsol e um dos 25 melhores da Europa para o Financial Times. Abre também o Café-Concerto do Teatro Rivoli.', img: A + 'restaurantes/bull-bear.jpg' },
-  { y: '2001', t: 'Cozinheiro do Ano', where: 'Porto · Paris', p: 'Cozinheiro do Ano 2000 pela Academia Portuguesa de Gastronomia. Publica “Uma Cozinha de Aromas” e dá aulas na escola Ferrandi, em Paris.' },
-  { y: '2004', t: 'Xangai e IWWC', where: 'China · Portugal', p: 'Prepara em Xangai o jantar oferecido pela Presidência da República. Primeiro lugar entre os dez chefs de referência em Portugal no International Who’s Who of Chefs.' },
-  { y: '2005', t: 'Serralves e Romaneira', where: 'Porto · Douro', p: 'Consultor na Fundação de Serralves e na abertura da Quinta da Romaneira, até 2007.', img: A + 'MCS_Ideias_Soltas_2560x1400_01-1980x1083.jpg' },
-  { y: '2007', t: 'Larousse e bbGourmet', where: 'Porto', p: 'Três receitas no Larousse Gastronomique. Abre o bbGourmet, dedicado aos petiscos portugueses.' },
-  { y: '2009', t: 'deCastro', where: 'Lisboa · até 2014', p: 'Muda-se para Lisboa e abre o deCastro, nas Avenidas Novas, dedicado aos petiscos.', img: A + 'deCastro_01-1980x1083.jpg' },
-  { y: '2010', t: 'Largo', where: 'Chiado, Lisboa · até 2015', p: 'Chef do Largo, nos antigos claustros do Convento da Igreja dos Mártires.', img: A + 'casas/largo/Largo_001.jpg' },
-  { y: '2012', t: 'deCastro Gaia', where: 'Vila Nova de Gaia', p: 'A convite de Jorge Dias, da Gran Cruz, abre o deCastro Gaia no Espaço Porto Cruz.', img: A + 'restaurantes/decastro-gaia.jpg' },
-  { y: '2014', t: 'Time Out Market', where: 'Lisboa', p: 'Abre o espaço com o seu nome no Mercado da Ribeira e, em dezembro, o deCastro Flores.', img: A + 'casas/time-out-market/MCS_Mercado_TO_2025_01.jpg' },
-  { y: '2015', t: 'Less', where: 'Príncipe Real, Lisboa · até 2019', p: 'Cozinha elaborada q.b., em ambiente informal, na Embaixada. Consultor na Fundação Gulbenkian.', img: A + 'casas/less/MCS_LESS_05.jpg' },
-  { y: '2016', t: 'Na Cozinha de Miguel Castro e Silva', where: 'Livro', p: '48 ingredientes da cozinha portuguesa revisitados, com Augusto Freitas de Sousa.' },
-  { y: '2017', t: 'Prémio David Lopes Ramos', where: 'Revista de Vinhos', p: 'Prémio de gastronomia na 20.ª edição de “Os Melhores do Ano”.' },
-  { y: '2018', t: 'Casario', where: 'Ribeira, Porto', p: 'Abre o Casario, na Gran Cruz House, a quatro mãos com José Guedes.', img: A + 'restaurantes/casario.webp' },
-  { y: '2019', t: 'Cantina de Ventozelo', where: 'Douro', p: 'Na Quinta de Ventozelo, recupera a cozinha tradicional da região, de proximidade e sustentável.', img: A + 'restaurantes/cantina-ventozelo.jpg' }
+  { y: '1992', t: 'Quinta do Vales', where: 'Maia', items: ['Abre a Quinta do Vales, na Maia, o seu primeiro restaurante.'] },
+  { y: '1994', t: 'Restaurante do Miguel', where: 'Foz do Porto', items: ['Abre o Restaurante do Miguel, na Foz, um dos 12 melhores do país para a revista Exame.'] },
+  { y: '1997', t: 'Bull & Bear', where: 'Porto', items: ['Abre o Bull & Bear na Bolsa do Porto: 3 Sóis Repsol, Garfo de Ouro do Expresso e Centurião Amex.', 'Restaurante e Café-Concerto do Rivoli, até 2002.'], img: A + 'restaurantes/bull-bear.jpg' },
+  { y: '2001', t: 'Cozinheiro do Ano', where: 'Porto · Paris', items: ['Cozinheiro do Ano 2000 pela Academia Portuguesa de Gastronomia.', 'Publica Uma Cozinha de Aromas.', 'Professor convidado na Grégoire Ferrandi, em Paris.'], img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', fit: true },
+  { y: '2003', t: 'Sous vide e vinho', where: 'Porto · Douro', items: ['Organiza um curso de sous vide com Bruno Goussault (CREA, Paris). Desde então dá o mesmo curso a chefs, formadores e à indústria alimentar em Portugal.', 'Começa a fazer os seus lotes de vinho, primeiro no Douro e depois também no Dão e em Portalegre.'], img: PJ + 'vinho/vinho-chef.jpg' },
+  { y: '2004', t: 'Financial Times', where: 'Bull & Bear', items: ['O Bull & Bear fica entre os 25 melhores restaurantes da Europa para o Financial Times.', 'Entra no International Who’s Who of Chefs.'] },
+  { y: '2005', t: 'Xangai', where: 'China · Porto · Londres', items: ['Jantar oficial da Presidência da República em Xangai.', '1.º lugar entre os 10 chefs de referência, para o 24 Horas.', 'Consultor da Fundação de Serralves, até 2007, e do Tugga, em Londres.', 'Colabora na remodelação da Quinta da Romaneira.'] },
+  { y: '2006', t: 'Vista Alegre', where: 'Louça para restauração', items: ['Linha de louça para restauração com a Vista Alegre.', 'Começa a desenvolver refeições em vácuo a baixa temperatura.'], img: PJ + 'vista-alegre/vista-alegre-prato.jpg' },
+  { y: '2007', t: 'Larousse e bbGourmet', where: 'Porto · Londres', items: ['Publica The Food & Cooking of Portugal (Anness).', 'Três receitas no Larousse Gastronomique.', 'Abre o bbGourmet, na antiga Confeitaria Maiorca.', 'Professor convidado na Faculdade de Economia do Porto, até 2009.'], img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', fit: true },
+  { y: '2009', t: 'deCastro', where: 'Lisboa', items: ['Sai do Bull & Bear e do bbGourmet.', 'Abre o deCastro Elias, em Lisboa.', 'Registo europeu da marca deCastro.'], img: A + 'logos/decastro-sem-gaia-preto.svg', logo: true },
+  { y: '2010', t: 'Largo e NOSTERessencia', where: 'Chiado, Lisboa', items: ['Abre o LARGO, no Chiado, até 2015.', 'Série Chefs, na RTP 1.', 'Cria a marca NOSTERessencia, uma gama de produtos criada por chef.'], img: A + 'logos/noster.svg', logo: true },
+  { y: '2011', t: 'Continente', where: 'Sonae MC', items: ['Consultoria alimentar ao Continente (Sonae MC).', 'Cavaleiro da Confraria do Vinho do Porto.'] },
+  { y: '2012', t: 'deCastro Gaia', where: 'Vila Nova de Gaia', items: ['Abre o deCastro Gaia, no Espaço Porto Cruz.'], img: A + 'casas/decastro-gaia/gaia-edificio-1.jpg' },
+  { y: '2013', t: 'deCastro Flores', where: 'Lisboa', items: ['Abre o deCastro na Praça das Flores.', 'Consultor do Itaú na área hospitalar.'], img: A + 'percurso/flores-desenho-3.jpg' },
+  { y: '2014', t: 'Time Out Market', where: 'Lisboa', items: ['Abre o seu espaço no Mercado Time Out, em Lisboa.'], img: A + 'restaurantes/time-out-market-2025.jpg' },
+  { y: '2015', t: 'Less e Ventozelo', where: 'Lisboa · Douro', items: ['Abre o LESS, no Príncipe Real.', 'Começa a colaborar com a Quinta de Ventozelo, distinguida em 2021 pela National Geographic pela cozinha de proximidade e sustentável.'], img: A + 'casas/less/less-sala.jpg' },
+  { y: '2016', t: 'Na Cozinha de Miguel Castro e Silva', where: 'Livro · Lisboa', items: ['Publica Na Cozinha de Miguel Castro e Silva.', 'Colaboração com a Fundação Calouste Gulbenkian, até 2019.'], img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', fit: true },
+  { y: '2017', t: 'Lumni', where: 'Prémio David Lopes Ramos', items: ['Prémio de carreira David Lopes Ramos, da Revista de Vinhos.', 'Abre o restaurante Lumni.'] },
+  { y: '2018', t: 'Casario', where: 'Ribeira, Porto', items: ['Abre o restaurante Casario, no Porto, a quatro mãos com o chef José Guedes.'], img: A + 'restaurantes/casario.webp' },
+  { y: '2021', t: 'Prémio Cutipol', where: 'Mesa Marcada · National Geographic', items: ['Prémio Especial Cutipol da Mesa Marcada, votado por um painel de 22 chefs.', 'A Quinta de Ventozelo é distinguida pela National Geographic Traveller.'], img: PJ + 'ventozelo/vz-national-geographic.jpg', fit: true },
+  { y: '2022', t: 'Cantina Incomum', where: 'Com Pedro Sá', items: ['Cria com Pedro Sá a Cantina Incomum, uma forma diferente de fazer um refeitório de empresa. O modelo ganha adeptos e tem sido replicado.'], img: PJ + 'cantina/cantina-worten.jpg' },
+  { y: '2026', t: 'À Mesa do Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.'], img: PJ + 'eventos/cport-lancamento-1.jpg' },
+  { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'] }
 ];
 
 export const BOOKS = [
@@ -54,10 +64,9 @@ export const CLIPS = [
 
 export const COLLAB = [
   { b: 'Fundação de Serralves', s: 'Consultor, 2005 a 2007' },
-  { b: 'Fundação Gulbenkian', s: 'Consultor' },
-  { b: 'Sonae e Itaú', s: 'Consultoria industrial e hospitalar' },
-  { b: 'Vista Alegre', s: 'Coleção de pratos desenhada em parceria' },
-  { b: 'Larousse Gastronomique', s: 'Três receitas publicadas' }
+  { b: 'Fundação Gulbenkian', s: 'Colaboração, 2016 a 2019' },
+  { b: 'Sonae e Itaú', s: 'Consultoria alimentar e hospitalar, desde 2011' },
+  { b: 'Larousse Gastronomique', s: 'Três receitas publicadas, 2007' }
 ];
 
 export const INSTAGRAM = 'https://www.instagram.com/chef_castrosilvamiguel/';
