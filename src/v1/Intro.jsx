@@ -7,11 +7,14 @@ import AutoFilm from './AutoFilm.jsx';
 // Hero and the chef's biography.
 
 const VIDEO = 'assets/video/hero-';
-// Phones held upright get the vertical cut of the film (9:16, each shot reframed so the chef and the
-// dishes stay whole). It fills the screen under the bar, with the title in one line at the bottom,
+// Phones held upright get the vertical cut of the film (9:16, each shot reframed so the chef stays
+// centred, as in the wide film). It fills the whole screen under the bar, with the title over it,
 // so the chef's section only appears after scrolling. Elsewhere the file is chosen by the real
 // pixel width: 720p is enough up to ~1300 device pixels, then 1080p; "save data" always gets 720p.
 const portrait = () => matchMedia('(max-aspect-ratio: 4/5)').matches;
+// Two places for the title over the phone film, to compare: ?hero=meio (middle) or ?hero=baixo
+// (about four fifths down, the default).
+const titleSpot = () => new URLSearchParams(location.search).get('hero') === 'meio' ? ' hero--mid' : ' hero--low';
 const videoSize = () => {
   if (portrait()) return 'vert';
   if (navigator.connection?.saveData) return '720';
@@ -27,6 +30,7 @@ export function Hero() {
   const video = useRef(null);
   const [size] = useState(videoSize);
   const [fit] = useState(portrait);
+  const [spot] = useState(titleSpot);
   const [still] = useState(stillMotion);
   const [sound, setSound] = useState(false);
   const want = useRef(!still); // should it be playing when the hero is on screen
@@ -66,7 +70,7 @@ export function Hero() {
 
   const label = t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som');
   return (
-    <section className={'hero hero--video' + (fit ? ' hero--fit' : '')}>
+    <section className={'hero hero--video' + (fit ? ' hero--fit' + spot : '')}>
       <div className="hero__frame">
         <video
           ref={video}

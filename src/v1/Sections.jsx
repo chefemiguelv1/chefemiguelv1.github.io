@@ -41,7 +41,7 @@ export function Path() {
 }
 
 // Each book: the cover opens a preview (cover, jacket, pages, launch), as the line above the shelf
-// says; the "Onde encontrar" button searches for it on Google.
+// says; the underlined title searches for the book on Google.
 export function Books() {
   const open = useLightbox();
   const { t } = useLang();
@@ -56,8 +56,7 @@ export function Books() {
               <img src={sm(b.img)} alt={b.title} loading="lazy" />
               <span className="shelf__peek" aria-hidden="true">{t('Folhear')}</span>
             </button>
-            <p className="y">{b.year}</p><h3>{b.title}</h3><p className="shelf__note">{t(b.note)}</p>
-            <a className="shelf__find" href={b.buy} target="_blank" rel="noopener">{t('Onde encontrar')}</a>
+            <p className="y">{b.year}</p><h3><a className="shelf__title" href={b.buy} target="_blank" rel="noopener">{b.title}</a></h3><p className="shelf__note">{t(b.note)}</p>
           </figure>
         ))}
       </div>

@@ -15,7 +15,6 @@ export default function Restaurants() {
       <h3>{h.name}</h3>
       <p>{t(line(h))}</p>
       <small>{t(h.text)}</small>
-      <span className="house__go">{t('Ver restaurante')}</span>
     </a>
   );
   const Soon = ({ h }) => (
