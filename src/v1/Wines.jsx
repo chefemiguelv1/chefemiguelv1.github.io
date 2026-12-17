@@ -38,7 +38,7 @@ export default function Wines() {
             <h3>{t(p.name)}</h3>
             <p>{t(p.line)}</p>
             <small>{t(p.text)}</small>
-            <span className="house__go">{t('Ver projeto →')}</span>
+            <span className="house__go">{t('Ver projeto')}</span>
           </a>
         ))}
       </div>
@@ -57,7 +57,7 @@ export default function Wines() {
         </div>
         <div className="path__more">
           <button type="button" onClick={toggle} aria-expanded={all}>
-            {all ? t('Mostrar menos') : t('Ver todos os eventos') + ' (' + EVENTS.length + ')'} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+            {all ? t('Mostrar menos') : t('Ver todos os eventos') + ' (' + EVENTS.length + ')'}
           </button>
         </div>
 

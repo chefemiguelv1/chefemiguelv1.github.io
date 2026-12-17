@@ -7,11 +7,13 @@ import AutoFilm from './AutoFilm.jsx';
 // Hero and the chef's biography.
 
 const VIDEO = 'assets/video/hero-';
-// Phones held upright show the whole film (16:9) at the top, with the title under it, instead of
-// a narrow cut where the dishes could not be seen. The file is chosen by the real pixel width:
-// 720p is enough up to ~1300 device pixels, then 1080p; "save data" always gets 720p.
+// Phones held upright get the vertical cut of the film (9:16, each shot reframed so the chef and the
+// dishes stay whole). It fills the screen under the bar, with the title in one line at the bottom,
+// so the chef's section only appears after scrolling. Elsewhere the file is chosen by the real
+// pixel width: 720p is enough up to ~1300 device pixels, then 1080p; "save data" always gets 720p.
 const portrait = () => matchMedia('(max-aspect-ratio: 4/5)').matches;
 const videoSize = () => {
+  if (portrait()) return 'vert';
   if (navigator.connection?.saveData) return '720';
   const px = innerWidth * (devicePixelRatio || 1);
   return px > 1300 ? '1080' : '720';
@@ -69,7 +71,7 @@ export function Hero() {
         <video
           ref={video}
           className="hero__video"
-          poster={VIDEO + 'poster.jpg'}
+          poster={VIDEO + (size === 'vert' ? 'vert-poster.jpg' : 'poster.jpg')}
           autoPlay={!still}
           muted
           loop
@@ -95,13 +97,15 @@ export function Chef() {
   const { t, en } = useLang();
   return (
     <section className="chef" id="chef">
+      <div className="chef__head">
+        <p className="label">{t('O Chef')}</p>
+        <h2 className="statement">{t('Chegou à cozinha depois da música, do mar e da indústria têxtil.')} <em>{t('Nunca mais saiu dela.')}</em></h2>
+      </div>
       <figure className="chef__photo chef__photo--film">
         <AutoFilm src="assets/video/biografia.mp4" title="Biografia" poster="assets/img/yt_bio.jpg" />
         <figcaption>{t('Biografia, em filme')}</figcaption>
       </figure>
-      <div>
-        <p className="label">{t('O Chef')}</p>
-        <h2 className="statement">{t('Chegou à cozinha depois da música, do mar e da indústria têxtil.')} <em>{t('Nunca mais saiu dela.')}</em></h2>
+      <div className="chef__body">
         <div className="chef__text">
           {/* Bio curta do CV novo (PT v4 e EN v3, última página), com os países que a Melody juntou a 10 dez */}
           {en

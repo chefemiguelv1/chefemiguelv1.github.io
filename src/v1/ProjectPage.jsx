@@ -22,7 +22,7 @@ export default function ProjectPage({ id }) {
         {!p.logo && <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} />}
         <p className="label">{t('Projeto')} · {t(p.line)}</p>
         <h1>{t(p.name)}</h1>
-        {p.link && <div className="hp__btns"><a className="hpb hpb--light" href={p.link} target="_blank" rel="noopener">{t(p.linkText)} ↗</a></div>}
+        {p.link && <div className="hp__btns"><a className="hpb hpb--ghost" href={p.link} target="_blank" rel="noopener">{t(p.linkText)}</a></div>}
       </section>
 
       <section className="hp__story">
@@ -42,7 +42,7 @@ export default function ProjectPage({ id }) {
           <h2>{t(p.testimony.title)}</h2>
           <div className="hp__cols">{p.testimony.text.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}</div>
           <div className="hp__btns hp__docs">
-            {p.docs.map(([label, url]) => <a key={url} className="hpb hpb--dark" href={url} target="_blank" rel="noopener">{t(label)} (PDF) ↗</a>)}
+            {p.docs.map(([label, url]) => <a key={url} className="hpb hpb--dark" href={url} target="_blank" rel="noopener">{t(label)} (PDF)</a>)}
           </div>
         </section>
       )}
@@ -85,7 +85,7 @@ export default function ProjectPage({ id }) {
       )}
 
       <section className="hp__back">
-        <a className="hpb" href="#projetos">{t('← Todos os projetos e eventos')}</a>
+        <a className="hpb" href="#projetos">{t('Todos os projetos e eventos')}</a>
       </section>
     </article>
   );

@@ -98,14 +98,13 @@ export function Contact() {
     <section className="contact" id="contactos">
       <div>
         <h2 className="title">{t('Contactos')}</h2>
-        <p className="contact__note">{t('Eventos, consultoria, imprensa ou outro assunto: deixe uma mensagem.')}</p>
+        <p className="contact__note">{t('Para reservar mesa, fale diretamente com o restaurante. Para eventos, consultoria, imprensa ou outro assunto, use o formulário de contacto.')}</p>
         <h3 className="contact__sub">{t('Reservas')}</h3>
-        <p className="contact__how">{t('Para reservar mesa, escolha o restaurante:')}</p>
         <ul className="contact__res">
           {now.map((h) => (
-            <li key={h.id}><a href={h.link} {...out}>{h.name}<small>{t(h.place)}</small><span aria-hidden="true">↗</span></a></li>
+            <li key={h.id}><a href={h.link} {...out}>{h.name}</a><small>{t(h.place)}</small></li>
           ))}
-          <li><a href="https://www.hotel.quintadeventozelo.pt/m/hotel-overview.html" {...out}>Quinta de Ventozelo<small>Douro</small><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.hotel.quintadeventozelo.pt/m/hotel-overview.html" {...out}>Quinta de Ventozelo</a><small>Douro</small></li>
         </ul>
         <p className="contact__social">
           <a href={INSTAGRAM} {...out}><svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>Instagram</a>
@@ -113,8 +112,8 @@ export function Contact() {
       </div>
       <form className="cform" onSubmit={submit} noValidate>
         <div className="cform__head">
-          <h3>{t('Envie uma mensagem')}</h3>
-          <p>{t('Preencha os campos e respondemos por email.')}</p>
+          <h3 className="contact__sub">{t('Formulário de contacto')}</h3>
+          <p>{t('Preencha os campos e respondemos por email, normalmente em dois dias úteis.')}</p>
         </div>
         <div className="cform__row">
           <label className="field flabel">{t('Nome')}<input type="text" name="nome" autoComplete="name" placeholder={t('O seu nome')} required /></label>
@@ -123,7 +122,7 @@ export function Contact() {
         <label className="field flabel">{t('Telefone (opcional)')}<input type="tel" name="telefone" autoComplete="tel" placeholder="+351" /></label>
         <label className="field flabel">{t('Mensagem')}<textarea name="mensagem" rows="4" placeholder={t('Conte-nos o que tem em mente')} required /></label>
         <label className="consent"><input type="checkbox" name="rgpd" required /><span>{t('Li a')} <a href="privacidade.html" target="_blank">{t('política de privacidade')}</a> {t('e aceito que os meus dados sejam usados apenas para responder a esta mensagem.')}</span></label>
-        <button className="send" type="submit">{t('Enviar mensagem')} <span aria-hidden="true">→</span></button>
+        <button className="send" type="submit">{t('Enviar mensagem')}</button>
         {sent && <p className="sent">{t('Obrigado. Respondemos em breve.')}</p>}
       </form>
     </section>

@@ -13,7 +13,6 @@ export const EN = {
   'Galeria': 'Gallery',
   'Contactos': 'Contact',
   'Fechar': 'Close',
-  'Fechar ✕': 'Close ✕',
   'Abrir menu': 'Open menu',
   'Menu': 'Menu',
   'Língua': 'Language',
@@ -25,8 +24,8 @@ export const EN = {
   'Projeto': 'Project',
   'Casa anterior': 'Former restaurant',
   'Em breve': 'Coming soon',
-  'Ver restaurante →': 'See restaurant →',
-  'Ver projeto →': 'See project →',
+  'Ver restaurante': 'See restaurant',
+  'Ver projeto': 'See project',
   'Reservar mesa': 'Book a table',
   'Visitar site': 'Visit website',
   'Como chegar': 'Directions',
@@ -40,7 +39,7 @@ export const EN = {
   'Fotografias': 'Photographs',
   'Ver todas as fotografias': 'See all photographs',
   'Os vinhos': 'The wines',
-  '← Todos os projetos e eventos': '← All projects and events',
+  'Todos os projetos e eventos': 'All projects and events',
   'Testemunho de Miguel Castro e Silva no livro dos 10 anos': 'Miguel Castro e Silva’s testimony in the 10th anniversary book',
   'Logótipo': 'Logo',
 
@@ -436,7 +435,7 @@ export const EN = {
   'Lançamento do livro, com Jorge Dias': 'Book launch, with Jorge Dias',
   'Ver o lançamento': 'See the launch',
   'Ver o lançamento de': 'See the launch of',
-  'Onde encontrar ↗': 'Where to find it ↗',
+  'Onde encontrar': 'Where to find it',
 
   // ── press ──
   'Distinções': 'Awards',
@@ -445,7 +444,7 @@ export const EN = {
   'Miguel Castro e Silva fala da sua cozinha, do Porto e do caminho até aqui.': 'Miguel Castro e Silva talks about his cooking, Porto and the road so far.',
   'Prémios': 'Awards',
   'Na imprensa': 'In the press',
-  'Ler artigo ↗': 'Read article ↗',
+  'Ler artigo': 'Read article',
   'Artigo': 'Article',
   'Ver mais artigos': 'See more articles',
   'Ver': 'See',
@@ -556,5 +555,11 @@ export const EN = {
   'Sobrecapa completa': 'Full dust jacket',
   'Fotografias de Jorge Simão': 'Photographs by Jorge Simão',
   'Capa completa': 'Full cover',
-  'O lançamento na Mesa Marcada': 'The launch, in Mesa Marcada'
+  'O lançamento na Mesa Marcada': 'The launch, in Mesa Marcada',
+  'Folhear': 'Look inside',
+  'Toque numa capa para folhear o livro.': 'Tap a cover to look inside the book.',
+  'Clique numa capa para folhear o livro.': 'Click a cover to look inside the book.',
+  'Formulário de contacto': 'Contact form',
+  'Preencha os campos e respondemos por email, normalmente em dois dias úteis.': 'Fill in the fields and we will reply by email, usually within two working days.',
+  'Para reservar mesa, fale diretamente com o restaurante. Para eventos, consultoria, imprensa ou outro assunto, use o formulário de contacto.': 'To book a table, contact the restaurant directly. For events, consulting, press or anything else, use the contact form.'
 };

@@ -32,7 +32,7 @@ export function Path() {
       </ul>
       <div className="path__more">
         <button type="button" onClick={toggle} aria-expanded={open}>
-          {t(open ? 'Mostrar menos' : 'Ver percurso completo')} <span aria-hidden="true">{open ? '↑' : '↓'}</span>
+          {t(open ? 'Mostrar menos' : 'Ver percurso completo')}
         </button>
         {!open && <small>{en ? (TIMELINE.length - FIRST) + ' more milestones, from ' + TIMELINE[FIRST].y + ' to ' : 'Mais ' + (TIMELINE.length - FIRST) + ' momentos, de ' + TIMELINE[FIRST].y + ' a '}{TIMELINE[TIMELINE.length - 1].y}</small>}
       </div>
@@ -40,26 +40,24 @@ export function Path() {
   );
 }
 
-// Each book: the cover opens a preview (cover, jacket, pages, launch); "Ver mais" does the same;
-// "Onde encontrar" searches for it on Google.
+// Each book: the cover opens a preview (cover, jacket, pages, launch), as the line above the shelf
+// says; the "Onde encontrar" button searches for it on Google.
 export function Books() {
   const open = useLightbox();
   const { t } = useLang();
   return (
     <section className="books" id="livros">
       <div className="head"><div><p className="label">{t('Livros')}</p><h2 className="title">{t('A cozinha,')} <em>{t('por escrito')}</em></h2></div></div>
+      <p className="shelf__hint"><span className="shelf__hint--touch">{t('Toque numa capa para folhear o livro.')}</span><span className="shelf__hint--mouse">{t('Clique numa capa para folhear o livro.')}</span></p>
       <div className="shelf">
         {BOOKS.map((b) => (
           <figure id={b.id} key={b.id}>
-            <button type="button" className="shelf__open" onClick={() => open(b.preview, 0)} aria-label={t('Ver mais de') + ' ' + b.title}>
+            <button type="button" className="shelf__open" onClick={() => open(b.preview, 0)} aria-label={t('Folhear') + ': ' + b.title}>
               <img src={sm(b.img)} alt={b.title} loading="lazy" />
-              <span className="shelf__peek" aria-hidden="true">{t('Ver mais')} · {b.preview.length}</span>
+              <span className="shelf__peek" aria-hidden="true">{t('Folhear')}</span>
             </button>
             <p className="y">{b.year}</p><h3>{b.title}</h3><p className="shelf__note">{t(b.note)}</p>
-            <div className="shelf__acts">
-              <button type="button" className="shelf__buy" onClick={() => open(b.preview, 0)}>{t('Ver mais')}</button>
-              <a className="shelf__buy" href={b.buy} target="_blank" rel="noopener">{t('Onde encontrar ↗')}</a>
-            </div>
+            <a className="shelf__find" href={b.buy} target="_blank" rel="noopener">{t('Onde encontrar')}</a>
           </figure>
         ))}
       </div>
@@ -93,12 +91,12 @@ export function Press() {
       <h3 className="subhead">{t('Na imprensa')}</h3>
       <div className={'clips' + (all ? ' clips--all' : '')}>
         {clips.map((c) => (
-          <a key={c.name} href={c.url} target="_blank" rel="noopener"><figure><img src={sm(c.img)} alt={t('Artigo') + ': ' + c.name} loading="lazy" /><figcaption><b>{c.name.split(' · ')[0]}</b><small>{c.name.split(' · ')[1]}</small><span>{t('Ler artigo ↗')}</span></figcaption></figure></a>
+          <a key={c.name} href={c.url} target="_blank" rel="noopener"><figure><img src={sm(c.img)} alt={t('Artigo') + ': ' + c.name} loading="lazy" /><figcaption><b>{c.name.split(' · ')[0]}</b><small>{c.name.split(' · ')[1]}</small><span>{t('Ler artigo')}</span></figcaption></figure></a>
         ))}
       </div>
       <div className="path__more">
         <button type="button" onClick={() => { if (all) document.getElementById('imprensa')?.scrollIntoView({ behavior: 'smooth' }); setAll(!all); }} aria-expanded={all}>
-          {t(all ? 'Mostrar menos' : 'Ver mais artigos')} <span aria-hidden="true">{all ? '↑' : '↓'}</span>
+          {t(all ? 'Mostrar menos' : 'Ver mais artigos')}
         </button>
       </div>
     </section>
@@ -147,7 +145,7 @@ export function Gallery() {
       {photos.length > FIRST && (
         <div className="path__more">
           <button type="button" onClick={toggle} aria-expanded={more}>
-            {more ? t('Mostrar menos') : t('Ver todas as fotos') + ' (' + photos.length + ')'} <span aria-hidden="true">{more ? '↑' : '↓'}</span>
+            {more ? t('Mostrar menos') : t('Ver todas as fotos') + ' (' + photos.length + ')'}
           </button>
         </div>
       )}

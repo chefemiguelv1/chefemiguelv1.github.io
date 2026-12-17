@@ -41,7 +41,7 @@ export default function HousePage({ id }) {
         <p className="label">{[KIND[h.group], h.place, h.years].filter(Boolean).map(t).join(' · ')}</p>
         <h1>{h.name}</h1>
         <div className="hp__btns">
-          {h.link && <a className="hpb hpb--light" href={h.link} target="_blank" rel="noopener">{t(now ? 'Reservar mesa' : 'Visitar site')} ↗</a>}
+          {h.link && <a className="hpb hpb--ghost" href={h.link} target="_blank" rel="noopener">{t(now ? 'Reservar mesa' : 'Visitar site')}</a>}
           <button className="hpb hpb--ghost" onClick={toDishes}>{t('Ver pratos')}</button>
         </div>
       </section>
@@ -52,8 +52,8 @@ export default function HousePage({ id }) {
         </dl>
         {(h.link || address) && (
           <div className="hp__btns">
-            {h.link && <a className="hpb hpb--dark" href={h.link} target="_blank" rel="noopener">{t(now ? 'Reservar mesa' : 'Visitar site')} ↗</a>}
-            {address && <a className="hpb" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)} target="_blank" rel="noopener">{t('Como chegar')} ↗</a>}
+            {h.link && <a className="hpb" href={h.link} target="_blank" rel="noopener">{t(now ? 'Reservar mesa' : 'Visitar site')}</a>}
+            {address && <a className="hpb" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)} target="_blank" rel="noopener">{t('Como chegar')}</a>}
           </div>
         )}
       </section>
