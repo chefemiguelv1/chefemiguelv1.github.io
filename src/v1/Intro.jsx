@@ -12,9 +12,6 @@ const VIDEO = 'assets/video/hero-';
 // so the chef's section only appears after scrolling. Elsewhere the file is chosen by the real
 // pixel width: 720p is enough up to ~1300 device pixels, then 1080p; "save data" always gets 720p.
 const portrait = () => matchMedia('(max-aspect-ratio: 4/5)').matches;
-// Two places for the title over the phone film, to compare: ?hero=meio (middle) or ?hero=baixo
-// (about four fifths down, the default).
-const titleSpot = () => new URLSearchParams(location.search).get('hero') === 'meio' ? ' hero--mid' : ' hero--low';
 const videoSize = () => {
   if (portrait()) return 'vert';
   if (navigator.connection?.saveData) return '720';
@@ -30,11 +27,9 @@ export function Hero() {
   const video = useRef(null);
   const [size] = useState(videoSize);
   const [fit] = useState(portrait);
-  const [spot] = useState(titleSpot);
   const [still] = useState(stillMotion);
   const [sound, setSound] = useState(false);
   const want = useRef(!still); // should it be playing when the hero is on screen
-  const heard = useRef(false); // the first time the sound is turned on, start from the beginning
 
   useEffect(() => {
     const v = video.current;
@@ -57,7 +52,6 @@ export function Hero() {
   const toggleSound = () => {
     const v = video.current;
     if (v.muted) {
-      if (!heard.current) { heard.current = true; v.currentTime = 0; }
       v.muted = false;
       want.current = true;
       claimSound('hero');
@@ -70,7 +64,7 @@ export function Hero() {
 
   const label = t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som');
   return (
-    <section className={'hero hero--video' + (fit ? ' hero--fit' + spot : '')}>
+    <section className={'hero hero--video' + (fit ? ' hero--fit' : '')}>
       <div className="hero__frame">
         <video
           ref={video}
