@@ -1,0 +1,136 @@
+/* Secções revistas a 17 dez: filmes que tocam sozinhos, títulos de subsecção, galeria do claro
+   para o escuro, livros com pré-visualização e contactos mais claros. Vem depois de system.css. */
+
+/* Botões redondos sobre os filmes (som e ecrã inteiro): vidro fosco, ícone branco */
+.sbtn { position: absolute; z-index: 3; display: grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4); backdrop-filter: blur(10px) saturate(1.4); color: #fff; cursor: pointer;
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45); transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.sbtn:hover, .sbtn[aria-pressed="true"] { background: #fff; border-color: #fff; color: #111110; }
+.sbtn:hover { transform: scale(1.06); }
+.sbtn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.sbtn .sico, .hero__sound .sico { width: 22px; height: 22px; fill: none; stroke: none; }
+.sico__spk, .sico__bars rect { fill: currentColor; }
+.sico__x, .sico__line { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.sico__bars rect { transform-box: fill-box; transform-origin: 50% 50%; animation: sicoBar .9s ease-in-out infinite alternate; }
+.sico__bars rect:nth-child(2) { animation-delay: -.3s; }
+.sico__bars rect:nth-child(3) { animation-delay: -.6s; }
+@keyframes sicoBar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .sico__bars rect { animation: none; } }
+
+/* Topo: o filme numa moldura; o botão do som no canto inferior esquerdo */
+.hero.hero--video::before { display: none; }
+.hero > .hero__frame { position: absolute; inset: 0; z-index: 0; }
+.hero__frame::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0, 0, 0, .62), rgba(0, 0, 0, .24) 28%, rgba(0, 0, 0, 0) 52%); }
+.hero__frame .hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; background: var(--bg); }
+.hero__frame .hero__sound { position: absolute; left: var(--gut); right: auto; bottom: clamp(1.5rem, 3vw, 2.25rem); top: auto; transform: none; margin: 0; z-index: 3; }
+.hero__frame .hero__sound:hover { transform: scale(1.06); }
+
+/* Telemóvel ao alto: o filme inteiro em 16:9 por baixo da barra, e o título por baixo dele */
+.hero.hero--fit { height: auto; min-height: 0; display: block; padding: 64px 0 0; background: var(--bg); color: var(--fg); text-align: center; }
+.hero.hero--fit > .hero__frame { position: relative; inset: auto; aspect-ratio: 16 / 9; }
+.hero--fit .hero__frame::after { display: none; }
+.hero.hero--fit h1 { margin: 1.5rem auto 0; padding: 0 var(--gut); max-width: 13ch; white-space: normal; color: var(--fg); text-shadow: none; font-size: clamp(2rem, 8.6vw, 2.7rem); line-height: 1.02; }
+.hero--fit .hero__frame .hero__sound { left: 12px; bottom: 12px; width: 42px; height: 42px; }
+.hero--fit .hero__sound .sico { width: 20px; height: 20px; }
+
+/* Filme que toca sozinho (O Chef e Entrevista) */
+.afilm { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); cursor: pointer; }
+.afilm video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.afilm__sound { left: 14px; bottom: 14px; }
+.afilm__full { right: 14px; bottom: 14px; }
+.afilm.is-full { width: 100vw; height: 100vh; aspect-ratio: auto; background: var(--bg); }
+.afilm.is-full video { object-fit: contain; }
+
+.chef { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); }
+.chef__photo--film figcaption { margin-top: .8rem; }
+
+/* Títulos de subsecção: espaço grande antes, sem linhas */
+.subhead { margin: clamp(5rem, 9vw, 7.5rem) 0 clamp(1.5rem, 2.6vw, 2.2rem); font: 500 clamp(2rem, 3.3vw, 2.9rem)/1.05 var(--serif); letter-spacing: -.01em; color: var(--fg); }
+.subhead--first { margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+/* Projetos e Eventos */
+.wines .events { margin-top: 0; padding-top: 0; border-top: 0; }
+.wines .events__grid { margin-top: 0; }
+.wines .films--events { margin-top: 0; }
+.wines .collab { display: block; margin-top: 0; padding-top: 0; border-top: 0; }
+.wines .collab ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Restaurante em breve: o logo, o ano em contorno por trás e a etiqueta */
+.house--soon .house__img.soon { position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+.house--soon .soon .soon__year { position: absolute; left: 0; right: 0; bottom: -.14em; padding: 0; border: 0; border-radius: 0; text-align: center;
+  font: 500 clamp(6rem, 12vw, 11rem)/1 var(--serif); letter-spacing: -.02em; text-transform: none; color: transparent; -webkit-text-stroke: 1px rgba(17, 17, 16, .16); }
+.house--soon .soon .soon__mid, .house--soon .soon .soon__word { padding: 0; border: 0; border-radius: 0; background: none; text-transform: none; }
+.house--soon .soon .soon__mid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; width: 100%; margin-bottom: 14%; }
+.house--soon .soon .soon__word { font: 500 clamp(2.6rem, 3.6vw, 3.6rem)/1 var(--serif); color: var(--fg); letter-spacing: -.01em; }
+.house--soon .soon .soon__logo { position: relative; width: 66%; max-width: 230px; aspect-ratio: auto; object-fit: contain; opacity: .9; }
+.house--soon .soon .soon__tag { position: absolute; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: .55rem; padding: .6rem .95rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 600 .62rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--fg); }
+.house--soon .soon .soon__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); animation: soonPulse 1.8s ease-in-out infinite; }
+@keyframes soonPulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .house--soon .soon .soon__tag::before { animation: none; } }
+.house--soon:hover .soon .soon__logo { transform: none; }
+
+/* Livros: a capa abre a pré-visualização */
+.shelf__open { position: relative; }
+.shelf__open img { transition: transform .4s; }
+.shelf__open:hover img { transform: translateY(-6px); }
+.shelf__peek { position: absolute; left: 50%; bottom: 14px; transform: translate(-50%, 6px); opacity: 0; padding: .55rem .95rem; border-radius: 999px;
+  background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35);
+  font: 700 .62rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: #111110; white-space: nowrap; transition: opacity .3s, transform .3s; pointer-events: none; }
+.shelf__open:hover .shelf__peek, .shelf__open:focus-visible .shelf__peek { opacity: 1; transform: translate(-50%, 0); }
+.shelf__acts { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem 1.3rem; }
+button.shelf__buy { padding: 0 0 .2rem; border: 0; border-bottom: 1px solid currentColor; background: none; cursor: pointer; }
+
+/* Imprensa: entrevista, prémios e recortes em três partes */
+.press .press__film { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: end; margin: 0; }
+.press__filmtxt { margin: 0; color: var(--fg); }
+.press .prizes { margin-bottom: 0; }
+.press .clips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.5rem, 2.6vw, 2.2rem) clamp(1rem, 2.2vw, 1.8rem); margin-top: 0; }
+.press .clips img { box-shadow: 0 22px 34px -22px rgba(0, 0, 0, .45); }
+.press .clips figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; margin-top: 1rem; text-transform: none; letter-spacing: 0; }
+.press .clips figcaption b { font: 500 1.35rem/1.1 var(--serif); color: var(--fg); }
+.press .clips figcaption small { font-size: .8rem; color: var(--muted); }
+.press .clips figcaption span { flex-basis: 100%; margin-top: .4rem; font: 700 .62rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
+
+/* Galeria: fotos inteiras em filas da mesma altura, do claro para o escuro */
+.gallery .gbar { align-items: flex-end; margin-bottom: clamp(1.4rem, 2.5vw, 2rem); }
+.gallery .gbar .subhead { margin: 0; }
+.gwall { display: flex; flex-wrap: wrap; gap: 10px; }
+.gwall::after { content: ""; flex-grow: 999; }
+.gwall__shot { --h: clamp(150px, 18vw, 250px); flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--h)); aspect-ratio: var(--r); padding: 0; border: 0; background: var(--card); overflow: hidden; cursor: zoom-in; }
+.gwall__shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
+.gwall__shot:hover img { transform: scale(1.04); }
+.gallery .films { margin-top: 0; }
+
+/* Contactos: o formulário num cartão, campos em caixa */
+.contact { align-items: start; }
+.contact__how { margin: 0 0 .6rem; color: var(--soft); font-size: .95rem; }
+.contact .cform { padding: clamp(1.5rem, 3.4vw, 2.6rem); border: 1px solid var(--line); background: var(--bg); box-shadow: 0 30px 60px -44px rgba(17, 17, 16, .35); }
+.cform__head { margin-bottom: 1.7rem; }
+.cform__head h3 { font: 500 clamp(1.8rem, 2.6vw, 2.3rem)/1.05 var(--serif); color: var(--fg); }
+.cform__head p { margin-top: .5rem; color: var(--soft); font-size: .95rem; }
+.cform__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.contact .cform .field { margin-bottom: 1.15rem; }
+.contact .cform .field input, .contact .cform .field textarea { margin-top: .5rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 2px; background: var(--bg); font: 400 1rem/1.4 var(--sans); transition: border-color .2s, box-shadow .2s; }
+.contact .cform .field input:focus, .contact .cform .field textarea:focus { outline: none; border-color: var(--fg); box-shadow: 0 0 0 3px rgba(17, 17, 16, .08); }
+.contact .cform .send { display: flex; justify-content: center; align-items: center; gap: .6rem; width: 100%; margin-top: .2rem; padding: 1.1rem 1.5rem; }
+.contact .cform .send span { transition: transform .25s; }
+.contact .cform .send:hover span { transform: translateX(4px); }
+
+@media (max-width: 900px) {
+  .chef { grid-template-columns: 1fr; }
+  .press .press__film { grid-template-columns: 1fr; }
+  .press .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wines .collab ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .gwall { gap: 6px; }
+  .gwall__shot { --h: 104px; }
+  .cform__row { grid-template-columns: 1fr; }
+  .wines .collab ul { grid-template-columns: 1fr; }
+  .afilm__sound { left: 10px; bottom: 10px; }
+  .afilm__full { right: 10px; bottom: 10px; }
+  .afilm .sbtn { width: 40px; height: 40px; }
+}

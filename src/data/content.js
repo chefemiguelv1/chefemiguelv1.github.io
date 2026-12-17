@@ -32,14 +32,34 @@ export const TIMELINE = [
   { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'] }
 ];
 
+// Each book opens a preview (cover, jacket and pages); "Onde encontrar" searches for it on Google.
+const L = A + 'livros/';
 export const BOOKS = [
-  { id: 'l-aromas', title: 'Uma Cozinha de Aromas', year: '2001', img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', note: 'Com José Nogueira Gil. Editora Civilização. Esgotado.', buy: q('Uma Cozinha de Aromas Miguel Castro e Silva livro') },
-  { id: 'l-food', title: 'The Food & Cooking of Portugal', year: '2007', img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', note: '65 receitas de norte a sul. Lorenz Books, Londres.', buy: q('Recipes from My Portuguese Kitchen Miguel Castro e Silva 9781908991072') },
-  { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro') },
-  // Club Portuense: não está à venda (edição para os sócios). Ao clicar mostra o lançamento.
-  { id: 'l-club', title: 'À Mesa do Club Portuense', year: '2026', img: A + 'livros/club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.',
-    launch: [
-      { img: A + 'livros/club-portuense-capa.jpg', title: 'À Mesa do Club Portuense', place: '2026' },
+  { id: 'l-aromas', title: 'Uma Cozinha de Aromas', year: '2001', img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', note: 'Com José Nogueira Gil. Editora Civilização. Esgotado.', buy: q('Uma Cozinha de Aromas Miguel Castro e Silva livro'),
+    preview: [
+      { img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', title: 'Uma Cozinha de Aromas', place: '2001' },
+      { img: L + 'aromas-1.jpg', title: 'Uma Cozinha de Aromas', place: 'Abertura' },
+      { img: L + 'aromas-3.jpg', title: 'Uma Cozinha de Aromas', place: 'Receitas' },
+      { img: L + 'aromas-2.jpg', title: 'Uma Cozinha de Aromas', place: 'Páginas interiores' }
+    ] },
+  { id: 'l-food', title: 'The Food & Cooking of Portugal', year: '2007', img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', note: '65 receitas de norte a sul. Lorenz Books, Londres.', buy: q('Recipes from My Portuguese Kitchen Miguel Castro e Silva 9781908991072'),
+    preview: [
+      { img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', title: 'The Food & Cooking of Portugal', place: '2007' },
+      { img: L + 'food-1.jpg', title: 'The Food & Cooking of Portugal', place: 'Capa e contracapa' },
+      { img: L + 'food-capa-completa.jpg', title: 'The Food & Cooking of Portugal', place: 'Sobrecapa completa' }
+    ] },
+  { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro'),
+    preview: [
+      { img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: '2016' },
+      { img: L + 'cozinha-1.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
+      { img: L + 'cozinha-2.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
+      { img: L + 'cozinha-capa-completa.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Capa completa' },
+      { img: L + 'cozinha-mesa-marcada.jpg', title: 'O lançamento na Mesa Marcada', place: '2016' }
+    ] },
+  // Club Portuense: não está à venda (edição para os sócios); a pesquisa mostra o que há sobre ele.
+  { id: 'l-club', title: 'À Mesa do Club Portuense', year: '2026', img: L + 'club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.', buy: q('À Mesa do Club Portuense livro Miguel Castro e Silva'),
+    preview: [
+      { img: L + 'club-portuense-capa.jpg', title: 'À Mesa do Club Portuense', place: '2026' },
       { img: A + 'projetos/eventos/cport-lancamento-1.jpg', title: 'Lançamento do livro', place: 'Club Portuense' },
       { img: A + 'projetos/eventos/cport-lancamento-2.jpg', title: 'Lançamento do livro, com Jorge Dias', place: 'Club Portuense' }
     ] }

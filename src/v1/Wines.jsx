@@ -44,7 +44,7 @@ export default function Wines() {
       </div>
 
       <div className="events" id="eventos">
-        <p className="label">{t('Eventos')}</p>
+        <h3 className="subhead">{t('Eventos')}</h3>
         <div className="events__grid">
           {shown.map((e, i) => (
             <figure key={e.img}>
@@ -61,6 +61,10 @@ export default function Wines() {
           </button>
         </div>
 
+      </div>
+
+      <div className="events-films">
+        <h3 className="subhead">{t('Vídeos')}</h3>
         <div className="films films--events">
           {EVENT_FILMS.map((v) => (
             <button key={v.id} type="button" className="film" onClick={() => open([{ video: v.id, title: v.title }], 0)}>
@@ -72,7 +76,7 @@ export default function Wines() {
       </div>
 
       <div className="collab">
-        <p className="label">{t('Colaborações')}</p>
+        <h3 className="subhead">{t('Colaborações')}</h3>
         <ul>{COLLAB.map((c) => <li key={c.b}><b>{t(c.b)}</b><span>{t(c.s)}</span></li>)}</ul>
       </div>
     </section>

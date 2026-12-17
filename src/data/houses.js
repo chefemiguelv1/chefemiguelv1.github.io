@@ -120,7 +120,7 @@ export const HOUSES = [
   },
   {
     // Madeira: ainda sem fotos nem página, só a caixa "Em breve" (Melody, R0 e R1; data e parceiro no CV)
-    id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira',
+    id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira', logo: 'assets/img/logos/decastro-sem-gaia-preto.svg',
     text: 'Abertura prevista para abril de 2027, com a Justino’s Madeira Wine Company.',
     dishes: []
   },

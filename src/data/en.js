@@ -536,5 +536,25 @@ export const EN = {
   'Música do filme:': 'Music in the film:',
   'de Kevin MacLeod': 'by Kevin MacLeod',
   'licença': 'licence',
-  'Miguel Castro e Silva · Cozinheiro': 'Miguel Castro e Silva · Chef'
+  'Miguel Castro e Silva · Cozinheiro': 'Miguel Castro e Silva · Chef',
+  // ── dez 2026, segunda volta: filmes, livros, galeria, contactos ──
+  'Ver em ecrã inteiro': 'Watch full screen',
+  'Sair do ecrã inteiro': 'Exit full screen',
+  'Biografia, em filme': 'Biography, on film',
+  'Abril 2027': 'April 2027',
+  'Ver mais': 'See more',
+  'Ver mais de': 'See more of',
+  'Fotos': 'Photos',
+  'Ver todas as fotos': 'See all photos',
+  'Para reservar mesa, escolha o restaurante:': 'To book a table, choose the restaurant:',
+  'Envie uma mensagem': 'Send a message',
+  'Preencha os campos e respondemos por email.': 'Fill in the fields and we will reply by email.',
+  'Abertura': 'Opening pages',
+  'Receitas': 'Recipes',
+  'Páginas interiores': 'Inside pages',
+  'Capa e contracapa': 'Front and back cover',
+  'Sobrecapa completa': 'Full dust jacket',
+  'Fotografias de Jorge Simão': 'Photographs by Jorge Simão',
+  'Capa completa': 'Full cover',
+  'O lançamento na Mesa Marcada': 'The launch, in Mesa Marcada'
 };

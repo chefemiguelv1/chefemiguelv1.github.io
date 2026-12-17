@@ -15,6 +15,7 @@ import { LangProvider, useLang } from './i18n.jsx';
 import './styles/v1.css';
 import './styles/extra.css';
 import './styles/system.css';
+import './styles/sections.css';
 
 // "#/casario" opens that restaurant's page, "#/vinho" a project page; any other hash is a
 // section of the home page. Old links from before dez 2026 still land in the right place.

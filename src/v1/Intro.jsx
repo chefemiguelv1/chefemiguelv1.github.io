@@ -1,24 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
-import { srcset } from '../img.js';
-import { useLightbox } from '../lightbox.jsx';
 import { useLang } from '../i18n.jsx';
+import { claimSound } from '../sound.js';
+import { SoundIcon } from './icons.jsx';
+import AutoFilm from './AutoFilm.jsx';
 
 // Hero and the chef's biography.
 
 const VIDEO = 'assets/video/hero-';
-// portrait screens (phones) get the vertical cut; small or "save data" screens 720p; everyone else 1080p
+// Phones held upright show the whole film (16:9) at the top, with the title under it, instead of
+// a narrow cut where the dishes could not be seen. The file is chosen by the real pixel width:
+// 720p is enough up to ~1300 device pixels, then 1080p; "save data" always gets 720p.
+const portrait = () => matchMedia('(max-aspect-ratio: 4/5)').matches;
 const videoSize = () => {
-  if (matchMedia('(max-aspect-ratio: 4/5)').matches) return 'vert';
-  return matchMedia('(max-width: 900px)').matches || navigator.connection?.saveData ? '720' : '1080';
+  if (navigator.connection?.saveData) return '720';
+  const px = innerWidth * (devicePixelRatio || 1);
+  return px > 1300 ? '1080' : '720';
 };
 const stillMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Browsers only autoplay without sound, so the film starts muted and the button turns the sound on.
-// With "reduce motion" it does not start by itself: the button plays it with sound.
+// Browsers only autoplay without sound, so the film starts muted and the button (bottom left)
+// turns the sound on. With "reduce motion" it does not start by itself: the button plays it.
 export function Hero() {
   const { t } = useLang();
   const video = useRef(null);
   const [size] = useState(videoSize);
+  const [fit] = useState(portrait);
   const [still] = useState(stillMotion);
   const [sound, setSound] = useState(false);
   const want = useRef(!still); // should it be playing when the hero is on screen
@@ -36,7 +42,10 @@ export function Hero() {
       else if (!e.isIntersecting) v.pause();
     }, { threshold: 0.2 });
     io.observe(v);
-    return () => { io.disconnect(); v.removeEventListener('volumechange', sync); };
+    // another film took the sound
+    const quiet = (e) => { if (e.detail !== 'hero') v.muted = true; };
+    addEventListener('mcs-sound', quiet);
+    return () => { io.disconnect(); v.removeEventListener('volumechange', sync); removeEventListener('mcs-sound', quiet); };
   }, []);
 
   const toggleSound = () => {
@@ -45,6 +54,7 @@ export function Hero() {
       if (!heard.current) { heard.current = true; v.currentTime = 0; }
       v.muted = false;
       want.current = true;
+      claimSound('hero');
       v.play().catch(() => { v.muted = true; });
     } else {
       v.muted = true;
@@ -52,50 +62,42 @@ export function Hero() {
     }
   };
 
+  const label = t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som');
   return (
-    <section className="hero hero--video">
-      <video
-        ref={video}
-        className="hero__video"
-        poster={VIDEO + (size === 'vert' ? 'vert-poster.jpg' : 'poster.jpg')}
-        autoPlay={!still}
-        muted
-        loop
-        playsInline
-        preload={still ? 'none' : 'auto'}
-        aria-label={t('Filme sobre Miguel Castro e Silva: a cozinha, os pratos e os restaurantes')}
-      >
-        <source src={VIDEO + size + '.webm'} type='video/webm; codecs="av01.0.08M.08, opus"' />
-        <source src={VIDEO + size + '.mp4'} type="video/mp4" />
-      </video>
-      <h1>{t('Cozinha portuguesa com alma.')}</h1>
-      <button type="button" className="hero__sound" aria-pressed={sound} onClick={toggleSound}
-        aria-label={t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som')} title={t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som')}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
+    <section className={'hero hero--video' + (fit ? ' hero--fit' : '')}>
+      <div className="hero__frame">
+        <video
+          ref={video}
+          className="hero__video"
+          poster={VIDEO + 'poster.jpg'}
+          autoPlay={!still}
+          muted
+          loop
+          playsInline
+          preload={still ? 'none' : 'auto'}
+          aria-label={t('Filme sobre Miguel Castro e Silva: a cozinha, os pratos e os restaurantes')}
+        >
+          <source src={VIDEO + size + '.webm'} type='video/webm; codecs="av01.0.08M.08, opus"' />
+          <source src={VIDEO + size + '.mp4'} type="video/mp4" />
+        </video>
+        <button type="button" className="sbtn hero__sound" aria-pressed={sound} onClick={toggleSound} aria-label={label} title={label}>
           {still && !sound
-            ? <path className="spk" d="M8 5.5v13l10.5-6.5z" />
-            : <path className="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />}
-          {sound && <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" />}
-          {!sound && !still && <path d="M16 9.5l5 5M21 9.5l-5 5" />}
-        </svg>
-      </button>
+            ? <svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path className="sico__spk" d="M8 5.5v13l10.5-6.5z" /></svg>
+            : <SoundIcon on={sound} />}
+        </button>
+      </div>
+      <h1>{t('Cozinha portuguesa com alma.')}</h1>
     </section>
   );
 }
 
 export function Chef() {
-  const open = useLightbox();
   const { t, en } = useLang();
   return (
     <section className="chef" id="chef">
-      <figure className="chef__photo">
-        <span className="chef__media">
-          <img src="assets/img/hero_miguel_frigideira.jpg" srcSet={srcset("assets/img/hero_miguel_frigideira.jpg")} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" alt={t('Miguel Castro e Silva a cozinhar no Casario')} />
-        <button type="button" className="chef__play" onClick={() => open([{ video: 'OEja3sMxw6c', title: 'Biografia' }], 0)}>
-          <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i>{t('Ver o filme')}
-          </button>
-        </span>
-        <figcaption>{t('Na cozinha do Casario, Porto')}</figcaption>
+      <figure className="chef__photo chef__photo--film">
+        <AutoFilm src="assets/video/biografia.mp4" title="Biografia" poster="assets/img/yt_bio.jpg" />
+        <figcaption>{t('Biografia, em filme')}</figcaption>
       </figure>
       <div>
         <p className="label">{t('O Chef')}</p>

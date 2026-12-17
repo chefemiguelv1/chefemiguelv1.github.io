@@ -20,7 +20,14 @@ export default function Restaurants() {
   );
   const Soon = ({ h }) => (
     <div className="house house--soon">
-      <div className="house__img"><span>{t('Em breve')}</span></div>
+      <div className="house__img soon" aria-hidden="true">
+        <span className="soon__year">2027</span>
+        <span className="soon__mid">
+          <span className="soon__word">{t('Em breve')}</span>
+          {h.logo && <img className="soon__logo" src={h.logo} alt="" loading="lazy" />}
+        </span>
+        <span className="soon__tag">{t('Abril 2027')}</span>
+      </div>
       <h3>{h.name}</h3>
       <p>{t(line(h))}</p>
       <small>{t(h.text)}</small>

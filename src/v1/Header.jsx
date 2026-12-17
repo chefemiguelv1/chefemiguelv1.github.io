@@ -36,7 +36,8 @@ export default function Header() {
 
   useEffect(() => {
     // the page can change (home or a restaurant), so look for its hero each time
-    const onScroll = () => { const hero = document.querySelector('.hero'); setSolid(!hero || scrollY > hero.offsetHeight - 90); };
+    // on an upright phone the home film sits under a white bar, so the bar is solid from the start
+    const onScroll = () => { const hero = document.querySelector('.hero'); setSolid(!hero || hero.classList.contains('hero--fit') || scrollY > hero.offsetHeight - 90); };
     addEventListener('scroll', onScroll, { passive: true }); addEventListener('hashchange', onScroll); onScroll();
     return () => { removeEventListener('scroll', onScroll); removeEventListener('hashchange', onScroll); };
   }, []);
