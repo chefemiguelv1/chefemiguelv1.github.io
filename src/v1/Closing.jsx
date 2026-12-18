@@ -1,5 +1,5 @@
 import { sm } from '../img.js';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IG_FEED as F } from '../data/instagram.js';
 import { HOUSES } from '../data/houses.js';
 import { INSTAGRAM } from '../data/content.js';
@@ -84,15 +84,33 @@ export function Faq() {
   );
 }
 
-// Simple form, no request types (as agreed in the meeting). Not sent anywhere yet.
+// Simple form, no request types (as agreed in the meeting).
+// Sent by contacto.php on the final hosting. Where PHP is not available (the
+// preview on GitHub Pages) it opens the visitor's email app with the message filled in.
+const FORM_TO = 'cook@decastro.pt';
 export function Contact() {
   const { t, en } = useLang();
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState('idle');
+  const opened = useRef(0);
+  useEffect(() => { opened.current = Date.now(); }, []);
   const now = HOUSES.filter((h) => h.group === 'now');
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    if (!e.currentTarget.checkValidity()) { e.currentTarget.reportValidity(); return; }
-    setSent(true); e.currentTarget.reset();
+    const form = e.currentTarget;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const data = new FormData(form);
+    data.set('t', String(Date.now() - opened.current));
+    setState('sending');
+    let res = null;
+    try { res = await fetch('contacto.php', { method: 'POST', body: data }); } catch { res = null; }
+    if (res && res.ok) { setState('sent'); form.reset(); return; }
+    if (res && res.status === 429) { setState('limit'); return; }
+    if (!res || res.status === 404 || res.status === 405) {
+      const body = data.get('mensagem') + '\n\n' + data.get('nome') + (data.get('telefone') ? '\n' + data.get('telefone') : '');
+      window.location.href = 'mailto:' + FORM_TO + '?subject=' + encodeURIComponent(t('Mensagem do site')) + '&body=' + encodeURIComponent(body);
+      setState('mail'); return;
+    }
+    setState('error');
   };
   return (
     <section className="contact" id="contactos">
@@ -121,9 +139,14 @@ export function Contact() {
         </div>
         <label className="field flabel">{t('Telefone (opcional)')}<input type="tel" name="telefone" autoComplete="tel" placeholder="+351" /></label>
         <label className="field flabel">{t('Mensagem')}<textarea name="mensagem" rows="4" placeholder={t('Conte-nos o que tem em mente')} required /></label>
+        <label className="cform__trap" aria-hidden="true">Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label>
         <label className="consent"><input type="checkbox" name="rgpd" required /><span>{t('Li a')} <a href="privacidade.html" target="_blank">{t('política de privacidade')}</a> {t('e aceito que os meus dados sejam usados apenas para responder a esta mensagem.')}</span></label>
-        <button className="send" type="submit">{t('Enviar mensagem')}</button>
-        {sent && <p className="sent">{t('Obrigado. Respondemos em breve.')}</p>}
+        <button className="send" type="submit" disabled={state === 'sending'}>{state === 'sending' ? t('A enviar') : t('Enviar mensagem')}</button>
+        <p className="sent" role="status">
+          {state === 'sent' && t('Obrigado. Respondemos em breve.')}
+          {state === 'mail' && t('Abrimos o seu programa de email com a mensagem. Basta enviar.')}
+          {(state === 'error' || state === 'limit') && <>{t(state === 'limit' ? 'Já enviou várias mensagens. Tente mais tarde ou escreva para' : 'Não foi possível enviar. Escreva para')} <a href={'mailto:' + FORM_TO}>{FORM_TO}</a>.</>}
+        </p>
       </form>
     </section>
   );

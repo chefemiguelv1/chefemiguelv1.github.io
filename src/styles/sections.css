@@ -181,3 +181,9 @@ main > section.insta { padding-top: clamp(2.5rem, 4.5vw, 4rem); }
 .houses--proj .house { align-self: stretch; height: 100%; }
 .houses--proj .house__go { margin-top: auto; padding-top: .9rem; }
 .houses--proj .house__img--fit { border: 1px solid var(--line); }
+
+/* Contact form: hidden field that only bots fill in */
+.contact .cform .cform__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact .cform .sent:empty { display: none; }
+.contact .cform .sent a { text-decoration: underline; text-underline-offset: .2em; }
+.contact .cform .send:disabled { opacity: .6; cursor: progress; }
