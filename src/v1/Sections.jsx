@@ -81,8 +81,9 @@ export function Press() {
       <h3 className="subhead">{t('Prémios')}</h3>
       <ul className="prizes">
         {AWARDS.map((a) => (
-          <li key={a.y + a.t} className={a.img ? "has-img" : undefined}>
-            {a.img && <button type="button" className="prizes__img" onClick={() => open(shown, shown.findIndex((x) => x.img === a.img))} aria-label={t('Ver') + ' ' + t(a.t)}><img src={sm(a.img)} alt="" loading="lazy" /></button>}
+          <li key={a.y + a.t} className={a.img || a.logo ? 'has-img' : undefined}>
+            {a.img && <button type="button" className={'prizes__img' + (a.photo ? ' prizes__img--photo' : '')} onClick={() => open(shown, shown.findIndex((x) => x.img === a.img))} aria-label={t('Ver') + ' ' + t(a.t)}><img src={sm(a.img)} alt="" loading="lazy" /></button>}
+            {a.logo && <span className="prizes__img prizes__img--logo"><img src={a.logo} alt="" loading="lazy" /></span>}
             <b>{t(a.y)}</b><span>{t(a.t)}</span><small>{t(a.s)}</small>
           </li>
         ))}

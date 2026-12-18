@@ -65,17 +65,20 @@ export const BOOKS = [
     ] }
 ];
 
+// Each award shows a picture beside it: the logo of who gave it (logo), or a photo
+// or certificate that opens in the lightbox (img; photo: true crops it to fill the square).
+const PR = A + 'premios/';
 export const AWARDS = [
-  { y: '2001', t: 'Cozinheiro do Ano 2000', s: 'Academia Portuguesa de Gastronomia' },
-  { y: '2003', t: 'Garfo de Ouro', s: 'Expresso · Bull & Bear' },
-  { y: '2004', t: 'Três Sóis Repsol', s: 'Bull & Bear' },
-  { y: '2004', t: '25 melhores restaurantes da Europa', s: 'Financial Times · Bull & Bear' },
-  { y: '2004', t: 'Entra no International Who’s Who of Chefs', s: 'International Who’s Who of Chefs' },
-  { y: '2005', t: '1.º lugar entre os 10 chefs de referência em Portugal', s: '24 Horas' },
-  { y: '2011', t: 'Cavaleiro da Confraria do Vinho do Porto', s: 'Confraria do Vinho do Porto' },
-  { y: '2017', t: 'Prémio de gastronomia David Lopes Ramos', s: 'Revista de Vinhos' },
+  { y: '2001', t: 'Cozinheiro do Ano 2000', s: 'Academia Portuguesa de Gastronomia', img: A + 'hero_retrato_pb.jpg', photo: true },
+  { y: '2003', t: 'Garfo de Ouro', s: 'Expresso · Bull & Bear', logo: PR + 'expresso.jpg' },
+  { y: '2004', t: 'Três Sóis Repsol', s: 'Bull & Bear', logo: PR + 'repsol.jpg' },
+  { y: '2004', t: '25 melhores restaurantes da Europa', s: 'Financial Times · Bull & Bear', logo: PR + 'ft.jpg' },
+  { y: '2004', t: 'Entra no International Who’s Who of Chefs', s: 'International Who’s Who of Chefs', img: A + 'BB_1280_01.jpg', photo: true },
+  { y: '2005', t: '1.º lugar entre os 10 chefs de referência em Portugal', s: '24 Horas', img: A + 'hero_miguel_frigideira.jpg', photo: true },
+  { y: '2011', t: 'Cavaleiro da Confraria do Vinho do Porto', s: 'Confraria do Vinho do Porto', logo: PR + 'confraria.jpg' },
+  { y: '2017', t: 'Prémio de gastronomia David Lopes Ramos', s: 'Revista de Vinhos', logo: PR + 'revista-vinhos.jpg' },
   { y: '2021', t: 'Top 3 Gourmet Getaway, Quinta de Ventozelo', s: 'National Geographic Traveller Hotel Awards', img: A + 'projetos/ventozelo/vz-national-geographic.jpg' },
-  { y: '2021', t: 'Prémio Especial Cutipol', s: 'Mesa Marcada' },
+  { y: '2021', t: 'Prémio Especial Cutipol', s: 'Mesa Marcada', logo: PR + 'cutipol.jpg' },
   { y: '2023 a 2025', t: 'Estatuto PME Líder', s: 'Turismo de Portugal e IAPMEI', img: A + 'PME_lider_2023.jpg' }
 ];
 
@@ -94,10 +97,10 @@ export const CLIPS = [
 ];
 
 export const COLLAB = [
-  { b: 'Fundação de Serralves', s: 'Consultor, 2005 a 2007' },
-  { b: 'Fundação Gulbenkian', s: 'Colaboração, 2016 a 2019' },
-  { b: 'Sonae e Itaú', s: 'Consultoria alimentar e hospitalar, desde 2011' },
-  { b: 'Larousse Gastronomique', s: 'Três receitas publicadas, 2007' }
+  { b: 'Fundação de Serralves', s: 'Consultor, 2005 a 2007', logo: PR + 'serralves.jpg' },
+  { b: 'Fundação Gulbenkian', s: 'Colaboração, 2016 a 2019', logo: PR + 'gulbenkian.jpg' },
+  { b: 'Sonae e Itaú', s: 'Consultoria alimentar e hospitalar, desde 2011', logo: PR + 'sonae-itau.jpg' },
+  { b: 'Larousse Gastronomique', s: 'Três receitas publicadas, 2007', logo: PR + 'larousse.jpg' }
 ];
 
 export const INSTAGRAM = 'https://www.instagram.com/chef_castrosilvamiguel/';

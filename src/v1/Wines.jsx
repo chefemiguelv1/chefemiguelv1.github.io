@@ -77,7 +77,7 @@ export default function Wines() {
 
       <div className="collab">
         <h3 className="subhead">{t('Colaborações')}</h3>
-        <ul>{COLLAB.map((c) => <li key={c.b}><b>{t(c.b)}</b><span>{t(c.s)}</span></li>)}</ul>
+        <ul>{COLLAB.map((c) => <li key={c.b}>{c.logo && <img className="collab__logo" src={c.logo} alt="" loading="lazy" />}<div><b>{t(c.b)}</b><span>{t(c.s)}</span></div></li>)}</ul>
       </div>
     </section>
   );
