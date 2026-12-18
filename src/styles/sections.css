@@ -210,3 +210,8 @@ main > section.insta { padding-top: clamp(2.5rem, 4.5vw, 4rem); }
   .wines .collab li { grid-template-columns: 60px 1fr; }
   .wines .collab__logo { width: 60px; height: 60px; }
 }
+
+/* Projects: every card the same size, with title, line and link at the same height. */
+.houses--proj { grid-auto-rows: 1fr; }
+@media (max-width: 1200px) { .houses--proj .house h3 { min-height: 2.2em; } }
+.houses--proj .house p { min-height: 2.6em; }
