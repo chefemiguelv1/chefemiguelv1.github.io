@@ -111,7 +111,7 @@ main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { 
 @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 800; font-display: swap; src: url("/assets/fonts/schibsted-grotesk-800.woff2") format("woff2"); }
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/geist-mono-500.woff2") format("woff2"); }
 .mwtag { --rosa: #d63985; --branco: #fcffff; --curva: cubic-bezier(.7, 0, .2, 1); --saida: cubic-bezier(.2, .7, .2, 1);
-  position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px 12px 14px; border-radius: 4px;
+  position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 12px 18px; border-radius: 4px;
   background: var(--rosa); color: var(--branco); text-decoration: none; transform: rotate(-1.5deg);
   transition: transform .35s var(--saida), box-shadow .35s; }
 .mwtag::before { content: ""; position: absolute; inset: 4px; border: 1px dashed rgba(252, 255, 255, .6); border-radius: 2px; pointer-events: none; }
@@ -143,7 +143,7 @@ main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { 
   .mwtag.on .mwtag__local { transition: opacity .5s ease 1.4s; }
 }
 @media (max-width: 480px) {
-  .mwtag { gap: 11px; padding: 11px 14px 11px 12px; }
+  .mwtag { gap: 11px; padding: 11px 14px; }
   .mwtag__ma { height: 22px; }
   .mwtag__slogan { font-size: 13px; }
 }

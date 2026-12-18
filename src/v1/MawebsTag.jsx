@@ -29,7 +29,6 @@ export default function MawebsTag() {
           {WORDS.map((w, i) => <span key={w} style={{ '--i': i }}>{w} </span>)}
           <span className="mwtag__mostra" style={{ '--i': WORDS.length }}><b>Mostra.</b></span>
         </span>
-        <span className="mwtag__local">Feito à mão em Mafra</span>
       </span>
     </a>
   );
