@@ -17,10 +17,10 @@ export const PROJECTS = [
       'São cantinas privadas, só para quem lá trabalha, e por isso não estão abertas ao público.',
       'Em vez da linha de self-service, um atendimento próximo: propostas diárias variadas, pratos à carta, wraps, sandes e quiches, e um pequeno-almoço com panquecas, granola e bolos à fatia.'
     ],
-    story: C + 'cantina-incomum/MCS_Cantina_15.jpg',
+    story: C + 'cantina-incomum/MCS_Cantina_002.jpg', // Cantina Sonae, Maia (Melody 21 dez)
     photos: [
       { img: P + 'cantina/cantina-worten.jpg', cap: 'Cantina Worten' },
-      ...pics(C + 'cantina-incomum/', [['MCS_Cantina_002', 'Cantina Sonae, Maia'], ['MCS_Cantina_8', 'Cantina Sonae, Maia'], ['MCS_Cantina_003', 'Cantina Sonae, Maia']]),
+      ...pics(C + 'cantina-incomum/', [['MCS_Cantina_002', 'Cantina Sonae, Maia'], ['MCS_Cantina_8', 'Cantina Worten'], ['MCS_Cantina_003', 'Copa da Cantina Worten']]),
       ...pics(C + 'cantina-incomum/', [['MCS_Cantina_001'], ['MCS_Cantina_005'], ['MCS_Cantina_006'], ['MCS_Cantina_007'], ['MCS_Cantina_004'], ['MCS_Cantina_009'], ['MCS_Cantina_1'], ['MCS_Cantina_3'], ['MCS_Cantina_008']])
     ]
   },
@@ -44,11 +44,11 @@ export const PROJECTS = [
   },
   {
     id: 'noster', name: 'NOSTERessencia', line: 'Marca própria, desde 2010',
-    text: 'Uma gama de produtos criada por um chef, que vai chegar ao take-away.',
+    text: 'Uma gama de produtos criada pelo chef, que vai chegar ao take-away.',
     logo: 'assets/img/logos/noster.svg', logoLight: 'assets/img/logos/noster-branco.svg',
     lead: 'Uma marca com a assinatura do chef.',
     about: [
-      'Em 2010 Miguel Castro e Silva criou e registou a marca NOSTERessencia, uma gama de produtos criada por chef.',
+      'Em 2010 Miguel Castro e Silva criou e registou a marca NOSTERessencia, uma gama de produtos criada pelo chef.',
       'A marca vai agora crescer para o take-away: refeições cozinhadas e embaladas, para levar para casa.'
     ],
     photos: []
@@ -63,9 +63,9 @@ export const PROJECTS = [
       'Em provas e jantares, junta os vinhos à cozinha portuguesa e à sua história.'
     ],
     quote: WINES_INTRO.quote,
-    story: P + 'vinho/vinho-alijo.jpg',
+    story: P + 'vinho/vinho-alijo.jpg', storyPos: '50% 18%', // a cara do Miguel e o rótulo da barrica
     wines: WINES,
-    photos: pics(P + 'vinho/', [['vinho-chef', 'Miguel e o seu vinho'], ['vinho-prova-js1', 'Prova de vinhos no estúdio de Jorge Simão'], ['vinho-prova-js5', 'Prova de vinhos no estúdio de Jorge Simão']])
+    photos: pics(P + 'vinho/', [['vinho-chef', 'Miguel e o seu vinho'], ['vinho-prova-js1', 'Prova de vinhos no Simon Says Studio'], ['vinho-prova-js5', 'Prova de vinhos no Simon Says Studio']])
   },
   {
     id: 'tomate', name: 'Tomate Coração de Boi', line: 'Douro, 11 anos de festival',
@@ -88,19 +88,20 @@ export const PROJECTS = [
       ]
     },
     docs: [['Ler o testemunho no livro', 'assets/projetos/tcb-testemunho.pdf'], ['Ver as quatro receitas', 'assets/projetos/tcb-receitas.pdf']],
-    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-almoco-pacheca', 'Almoço do concurso na Quinta da Pacheca'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
+    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
   },
   {
     id: 'vista-alegre', name: 'Vista Alegre', line: 'Louça para restauração, 2006',
-    text: 'O modelo Gourmet, desenhado em parceria com a equipa de design da Vista Alegre.',
-    cover: P + 'vista-alegre/vista-alegre-prato.jpg', hero: P + 'vista-alegre/vista-alegre-montra.jpg',
-    lead: 'O modelo Gourmet.',
+    text: 'A linha Gourmet, desenhada em parceria com a equipa de design da Vista Alegre.',
+    cover: P + 'vista-alegre/vista-alegre-prato.jpg', hero: P + 'vista-alegre/vista-alegre-prato.jpg',
+    lead: 'A linha Gourmet.',
     about: [
-      'Em 2006 Miguel Castro e Silva desenhou com a equipa de design da Vista Alegre uma linha de louça para restauração, o modelo Gourmet.',
+      'Em 2006 Miguel Castro e Silva desenhou com a equipa de design da Vista Alegre uma linha de louça para restauração, o Gourmet.',
       'Formas contemporâneas, pensadas para servir bem cada prato e para a apresentação da cozinha à mesa.'
     ],
-    story: P + 'vista-alegre/vista-alegre-prato.jpg',
-    photos: [{ img: P + 'vista-alegre/vista-alegre-montra.jpg', cap: 'Montra Vista Alegre, modelo Gourmet' }]
+    // a montra inteira, em grande, por cima do texto (Melody 21 dez: ver a foto toda)
+    story: P + 'vista-alegre/vista-alegre-montra-full.jpg', storyWide: true,
+    photos: []
   }
 ];
 
@@ -112,10 +113,10 @@ export const EVENTS = [
   ...pics(E, [
     ['cport-lancamento-1', 'Lançamento do livro À Mesa do Club Portuense'],
     ['cport-lancamento-2', 'Lançamento de À Mesa do Club Portuense, com Jorge Dias'],
-    ['ev-selo-de-mar', 'Encontro de Gerações, Selo de Mar no deCastro Gaia'],
+    ['ev-selo-de-mar-c', 'Encontro de Gerações, Selo de Mar no deCastro Gaia'],
     ['ev-almoco-setecentista', 'Um Almoço Setecentista, no deCastro Gaia'],
     ['ev-arrebita', 'No Arrebita, com Jorge Simões'],
-    ['ev-rock-in-rio', 'Chefs Stage Continente, no Rock in Rio'],
+    ['ev-rock-in-rio', 'Chefs Stage, no Rock in Rio'],
     ['ev-prova-gaia', 'Prova de vinhos no deCastro Gaia, com Jorge Dias e José Manuel Sousa Soares'],
     ['ev-pacheca', 'Evento na Quinta da Pacheca'],
     ['ev-seixo', 'Evento na Quinta do Seixo'],
@@ -123,7 +124,6 @@ export const EVENTS = [
     ['ev-jantar-ventozelo', 'Jantar especial na Quinta de Ventozelo'],
     ['ev-trofeu-portugal', 'Júri do Troféu Portugal'],
     ['ev-ferrugem', 'No Ferrugem, com Renato Cunha'],
-    ['ev-tarde-casario', 'Uma tarde no Casario'],
     ['ev-casario-pb', 'No Casario']
   ]),
   ...pics(I, [
@@ -133,9 +133,9 @@ export const EVENTS = [
     ['MCS_Ideias_Soltas_10_B', 'Truta salmonada com laranja e funcho, Última Ceia, Canal História'],
     ['MCS_Ideias_Soltas_10_C', 'Codorniz recheada, Última Ceia, Canal História'],
     ['MCS_Ideias_Soltas_10_D', 'Sericaia com chutney de figo e noz, Última Ceia, Canal História'],
-    ['MCS_Ideias_Soltas_11_A', 'Polvo com migas de broa, 10’ Fest'],
-    ['MCS_Ideias_Soltas_11_B', 'Lombo açoriano de batata-doce e espinafres, 10’ Fest'],
-    ['MCS_Ideias_Soltas_11_C', 'Pudim de mel de ananás com curcuma, 10’ Fest'],
+    ['MCS_Ideias_Soltas_11_A', 'Polvo com migas de broa, 10’ Fest - Açores'],
+    ['MCS_Ideias_Soltas_11_B', 'Lombo açoriano, batata-doce e espinafres, 10’ Fest - Açores'],
+    ['MCS_Ideias_Soltas_11_C', 'Pudim de mel de ananás com curcuma, 10’ Fest - Açores'],
     ['MCS_Ideias_Soltas_01', 'Rodovalho com arroz de lingueirão'],
     ['MCS_Ideias_Soltas_02', 'Lula recheada com toucinho alentejano'],
     ['MCS_Ideias_Soltas_03', 'Linguado e vieira com molho de alho-francês'],
@@ -143,11 +143,12 @@ export const EVENTS = [
     ['MCS_Ideias_Soltas_05', 'Risotto de rúcula com berbigão'],
     ['MCS_Ideias_Soltas_06', 'Borrego em duas texturas com ensopado alentejano'],
     ['MCS_Ideias_Soltas_07', 'Mousse de chocolate com pralinê de avelã']
-  ])
+  ]),
+  // sai dos pratos do deCastro Gaia: é um prato de eventos (Melody 21 dez)
+  { img: C + 'decastro-gaia/gaia-2015-maca.jpg', cap: 'Maçã com sabayon' }
 ];
 
-// Vídeos de eventos (também ficam na Galeria)
+// O vídeo de eventos fica junto das fotos (Melody 21 dez); o "Cozinha no campo" continua na Galeria.
 export const EVENT_FILMS = [
-  { id: 'uLcBi9lGy9I', title: 'Showcooking no Peixe em Lisboa 2013', thumb: 'assets/img/videos/uLcBi9lGy9I.jpg' },
-  { id: 'RU4MEFackg4', title: 'Cozinha no campo: robalo marinado com ervas frescas', thumb: 'assets/img/videos/RU4MEFackg4.jpg' }
+  { id: 'uLcBi9lGy9I', title: 'Showcooking no Peixe em Lisboa 2013', thumb: 'assets/img/videos/uLcBi9lGy9I.jpg' }
 ];

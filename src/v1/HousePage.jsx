@@ -77,7 +77,7 @@ export default function HousePage({ id }) {
         )}
       </section>
 
-      <section className="hp__story">
+      {!h.noStory && <section className="hp__story">
         <img src={storyImg} srcSet={srcset(storyImg)} sizes="(max-width: 960px) 100vw, 45vw" alt={h.name} loading="lazy" />
         <div>
           {h.logo && <img className="hp__brand" src={h.logo} alt={t('Logótipo') + ' ' + h.name} loading="lazy" />}
@@ -85,7 +85,7 @@ export default function HousePage({ id }) {
           {p.about.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}
           {p.quote && <blockquote>“{t(p.quote)}”<cite>Miguel Castro e Silva</cite></blockquote>}
         </div>
-      </section>
+      </section>}
 
       {spaces.length > 1 && (
         <section className="hp__space">

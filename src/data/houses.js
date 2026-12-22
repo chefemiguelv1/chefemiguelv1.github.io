@@ -38,7 +38,7 @@ export const HOUSES = [
       ['Casario_leite_creme', 'Leite-creme de anis e laranja, amêndoa e figo'],
       ['Casario_tartelete_choco', 'Tartelete de chocolate com frutos tropicais'],
       ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate'],
-      ['Casario_06']
+      ['Casario_06_prato']
     ])
   },
   {
@@ -56,12 +56,10 @@ export const HOUSES = [
       ['gaia-pudim-mel', 'Pudim de mel, requeijão e compota de abóbora'],
       ['gaia-gratinado-maca', 'Gratinado de maçã com molho de baunilha'],
       ['gaia-tarte-tatin', 'Tarte tatin de figo'],
-      ['gaia-tarte-maca', 'Tarte de maçã'],
       ['gaia-toucinho', 'Toucinho do céu'],
       ['gaia-2015-ourico', 'Ouriço do mar e ovo'],
       ['gaia-2015-bacalhau', 'Bacalhau com mão de vitela e compota de Porto'],
       ['gaia-2015-risotto', 'Risotto de cogumelos'],
-      ['gaia-2015-maca', 'Maçã com sabayon'],
       ['de_castro_arroz_marisco', 'Arroz de marisco'],
       ['de_castro_camarao_alho', 'Camarão com malagueta e alho'],
       ['de_castro_bacalhau_bras', 'Bacalhau à Brás'],
@@ -114,8 +112,7 @@ export const HOUSES = [
       ['MerRib_18', 'Coxa de pato no forno com feijão branco'],
       ['Mercado_Ribeira_05', 'Costela mendinha de vitela maronesa com arroz de forno'],
       ['Mercado_Ribeira_04'],
-      ['MerRib_12', 'Bolo de chocolate sem farinha'],
-      ['Mercado_Ribeira_09']
+      ['MerRib_12', 'Bolo de chocolate sem farinha']
     ])
   },
   {
@@ -132,7 +129,7 @@ export const HOUSES = [
       ['BB_002', 'Filetes de sardinha marinados · Salada tépida de lulas · Tártaro de carapau'],
       ['BB_003', 'Arroz de robalo e amêijoas · Terrina de polvo · Robalo marinado'],
       ['BB_004', 'Risotto de rúcula e berbigão · Bacalhau assado e migas de poejo · Garoupa com uvas'],
-      ['BB_005', 'Pudim, mel, requeijão e compota de abóbora · Gratinado de maçã com molho de baunilha']
+      ['BB_005_pratos', 'Pudim, mel, requeijão e compota de abóbora · Gratinado de maçã com molho de baunilha']
     ])
   },
   {
@@ -147,13 +144,13 @@ export const HOUSES = [
       ['Largo_006', 'Risotto de bacalhau'],
       ['Largo_007', 'Risotto de cepes e morilles'],
       ['Largo_008', 'Magret e risotto de espargos verdes'],
-      ['Largo_009', 'Mousse de chocolate']
+      ['Largo_009_mousse', 'Mousse de chocolate']
     ])
   },
   {
     id: 'less', group: 'archive', name: 'Less', place: 'Príncipe Real, Lisboa', years: '2015 a 2019',
     text: 'Fine dining descontraído, no palacete da Embaixada.',
-    cover: C + 'less/MCS_LESS_05.jpg',
+    cover: C + 'less/less-sala.jpg',
     dishes: dishes('less', [
       ['less-cevada-camarao', 'Cevada com camarão'],
       ['less-gyoza', 'Gyoza de bochecha'],
@@ -172,6 +169,7 @@ export const HOUSES = [
     // Lumni (2017, CV). Só pratos: a Melody não tem fotos do espaço (R2 3:52).
     id: 'lumni', group: 'archive', name: 'Lumni', place: '', years: '2017',
     text: 'Restaurante aberto em 2017.',
+    noStory: true, // Melody 21 dez: sai a última coluna (prato com o texto)
     cover: C + 'lumni/lumni-vieiras.jpg',
     dishes: dishes('lumni', [
       ['lumni-vieiras', 'Vieiras com açafrão'],

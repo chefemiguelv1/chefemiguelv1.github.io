@@ -36,8 +36,7 @@ export default function Restaurants() {
   return (
     <section className="projects" id="restaurantes">
       <div className="head">
-        <div><p className="label">{t('Restaurantes')}</p><h2 className="title">{t('Encontre a cozinha do Miguel')} <em>{t('em cada restaurante')}</em></h2></div>
-        <p className="head__aside">{t('Escolha uma casa para conhecer o espaço, a história e os pratos.')}</p>
+        <div><p className="label">{t('Restaurantes')}</p><h2 className="title">{t('Encontre a cozinha do Miguel em…')}</h2></div>
       </div>
       <div className="houses">
         {HOUSES.filter((h) => h.group === 'now').map((h) => <Card key={h.id} h={h} />)}

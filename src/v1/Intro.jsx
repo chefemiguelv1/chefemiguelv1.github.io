@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { claimSound } from '../sound.js';
 import { SoundIcon } from './icons.jsx';
-import AutoFilm from './AutoFilm.jsx';
+import { srcset } from '../img.js';
 
 // Hero and the chef's biography.
 
@@ -99,9 +99,9 @@ export function Chef() {
         <p className="label">{t('O Chef')}</p>
         <h2 className="statement">{t('Chegou à cozinha depois da música, do mar e da indústria têxtil.')} <em>{t('Nunca mais saiu dela.')}</em></h2>
       </div>
-      <figure className="chef__photo chef__photo--film">
-        <AutoFilm src="assets/video/biografia.mp4" title="Biografia" poster="assets/img/yt_bio.jpg" />
-        <figcaption>{t('Biografia, em filme')}</figcaption>
+      {/* Melody (21 dez): a foto do Miguel de jaleca, como antes; o filme da biografia está na Galeria */}
+      <figure className="chef__photo">
+        <img src="assets/img/hero_miguel_frigideira.jpg" srcSet={srcset('assets/img/hero_miguel_frigideira.jpg')} sizes="(max-width: 900px) 100vw, 45vw" loading="lazy" alt={t('Miguel Castro e Silva a cozinhar no Casario')} />
       </figure>
       <div className="chef__body">
         <div className="chef__text">

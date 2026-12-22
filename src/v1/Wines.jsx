@@ -1,20 +1,20 @@
 import { useState } from 'react';
 import { sm } from '../img.js';
 import { useLightbox } from '../lightbox.jsx';
-import { COLLAB } from '../data/content.js';
 import { PROJECTS, EVENTS, EVENT_FILMS } from '../data/projects.js';
 import { useLang } from '../i18n.jsx';
 
 // Projetos e Eventos (dez 2026, replaces the Vinhos section): the continuous projects, each
-// with its own page (#/id), then the events with Melody's captions, the event videos and
-// the collaborations.
+// with its own page (#/id), then the events with Melody's captions. The event film sits with
+// the photos (Melody, 21 dez); the collaborations came out.
 export default function Wines() {
   const open = useLightbox();
   const { t } = useLang();
   const [all, setAll] = useState(false);
   const FIRST = 8;
-  const shown = all ? EVENTS : EVENTS.slice(0, FIRST);
-  const items = EVENTS.map((e) => ({ img: e.img, title: e.cap }));
+  const LIST = [...EVENT_FILMS.map((v) => ({ img: v.thumb, cap: v.title, video: v.id })), ...EVENTS];
+  const shown = all ? LIST : LIST.slice(0, FIRST);
+  const items = LIST.map((e) => (e.video ? { video: e.video, title: e.cap } : { img: e.img, title: e.cap }));
   const toggle = () => {
     if (all) document.getElementById('eventos')?.scrollIntoView({ behavior: 'smooth' });
     setAll(!all);
@@ -48,8 +48,9 @@ export default function Wines() {
         <div className="events__grid">
           {shown.map((e, i) => (
             <figure key={e.img}>
-              <button type="button" className="hp__zoom" onClick={() => open(items, i)} aria-label={t('Ampliar') + ': ' + t(e.cap)}>
+              <button type="button" className={'hp__zoom' + (e.video ? ' events__film' : '')} onClick={() => open(items, i)} aria-label={t(e.video ? 'Ver o filme' : 'Ampliar') + ': ' + t(e.cap)}>
                 <img src={sm(e.img)} alt="" loading="lazy" />
+                {e.video && <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i>}
               </button>
               <figcaption>{t(e.cap)}</figcaption>
             </figure>
@@ -57,28 +58,12 @@ export default function Wines() {
         </div>
         <div className="path__more">
           <button type="button" onClick={toggle} aria-expanded={all}>
-            {all ? t('Mostrar menos') : t('Ver todos os eventos') + ' (' + EVENTS.length + ')'}
+            {all ? t('Mostrar menos') : t('Ver todos os eventos') + ' (' + LIST.length + ')'}
           </button>
         </div>
 
       </div>
 
-      <div className="events-films">
-        <h3 className="subhead">{t('Vídeos')}</h3>
-        <div className="films films--events">
-          {EVENT_FILMS.map((v) => (
-            <button key={v.id} type="button" className="film" onClick={() => open([{ video: v.id, title: v.title }], 0)}>
-              <span className="film__img"><img src={sm(v.thumb)} alt="" loading="lazy" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
-              <span className="film__t">{t(v.title)}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="collab">
-        <h3 className="subhead">{t('Colaborações')}</h3>
-        <ul>{COLLAB.map((c) => <li key={c.b}>{c.logo && <img className="collab__logo" src={c.logo} alt="" loading="lazy" />}<div><b>{t(c.b)}</b><span>{t(c.s)}</span></div></li>)}</ul>
-      </div>
     </section>
   );
 }

@@ -1,56 +1,55 @@
-// Gallery: the signature dishes first, then dishes and spaces from the houses, plus the films.
-// c: 'pratos' (Gastronomia), 'espacos' (Espaços) or 'chef' (only under Todos).
-const C = 'assets/img/casas/';
+// Gallery (Melody, 21 dez 2026): only food, no people and no spaces, with every dish photo
+// on the site: the signature dishes, the dishes of each restaurant, Ventozelo and the event dishes.
+import { HOUSES } from './houses.js';
+import { EVENTS } from './projects.js';
+
 const A = 'assets/img/';
 const S = A + 'pratos/assinatura/';
 const PJ = A + 'projetos/';
+const C = A + 'casas/';
 
-export const GALLERY = [
-  { c: 'pratos', img: S + 'robalo-marinado.jpg', cap: 'Robalo marinado · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'arroz-robalo-ameijoas.jpg', cap: 'Arroz de robalo com amêijoas · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'bacalhau-migas-poejo.jpg', cap: 'Bacalhau assado com migas de poejo · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'filetes-sardinha.jpg', cap: 'Filetes de sardinha marinados · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'garoupa-uvas.jpg', cap: 'Garoupa com uvas e molho de peixe · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'risotto-rucula-berbigao.jpg', cap: 'Risotto de rúcula com berbigão · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'salada-lulas.jpg', cap: 'Salada tépida de lulas · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'sardinhas.jpg', cap: 'Sardinhas · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'tartaro-carapau.jpg', cap: 'Tártaro de carapau · Pratos de assinatura' },
-  { c: 'pratos', img: S + 'terrina-polvo.jpg', cap: 'Terrina de polvo · Pratos de assinatura' },
-  { c: 'espacos', img: C + 'casario/Casario_01.jpg', cap: 'Casario · Ribeira, Porto' },
-  { c: 'pratos', img: C + 'casario/Casario_vieira_acafrao.jpg', cap: 'Vieira com açafrão · Casario' },
-  { c: 'espacos', img: C + 'decastro-gaia/gaia-edificio-1.jpg', cap: 'deCastro Gaia · Vila Nova de Gaia' },
-  { c: 'pratos', img: C + 'decastro-gaia/de_castro_arroz_marisco.jpg', cap: 'Arroz de marisco · deCastro Gaia' },
-  { c: 'espacos', img: C + 'time-out-market/tom-balcao-2025.jpg', cap: 'Time Out Market · Lisboa' },
-  { c: 'pratos', img: C + 'time-out-market/2025_MCS_Mercado_Bacalhau_bras_peq.jpg', cap: 'Bacalhau à Brás · Time Out Market' },
-  { c: 'espacos', img: PJ + 'ventozelo/vz-quinta.jpg', cap: 'Quinta de Ventozelo · Douro' },
-  { c: 'pratos', img: C + 'cantina-ventozelo/Cantina_Ventozelo_Almoco_Alcatra-Barosa-Arroz-Tomate.jpg', cap: 'Alcatra barrosã · Cantina de Ventozelo' },
-  { c: 'chef', img: A + 'MCS_projetos-0x0.jpg', cap: 'Na cozinha' },
-  { c: 'espacos', img: PJ + 'cantina/cantina-worten.jpg', cap: 'Projeto Cantina' },
-  { c: 'pratos', img: C + 'lumni/lumni-eat-art.jpg', cap: 'Lumni' },
-  { c: 'espacos', img: C + 'less/less-sala.jpg', cap: 'Less · Lisboa' },
-  { c: 'pratos', img: C + 'casario/Casario_polvo_agriao.jpg', cap: 'Polvo com batata doce e agrião · Casario' },
-  { c: 'espacos', img: C + 'cantina-ventozelo/Cantina_de_Ventozelo_05.jpg', cap: 'Cantina de Ventozelo · Douro' },
-  { c: 'pratos', img: C + 'decastro-gaia/de_castro_camarao_alho.jpg', cap: 'Camarão com malagueta e alho · deCastro Gaia' },
-  { c: 'espacos', img: C + 'decastro-gaia/gaia-edificio-2.jpg', cap: 'deCastro Gaia · Vila Nova de Gaia' },
-  { c: 'pratos', img: C + 'largo/Largo_002.jpg', cap: 'Largo · Lisboa' },
-  { c: 'espacos', img: C + 'largo/Largo_001.jpg', cap: 'Largo · Chiado, Lisboa' },
-  { c: 'chef', img: A + 'MCS_imprensa-0x0.jpg', cap: 'Ao fogão' },
-  { c: 'pratos', img: C + 'less/MCS_LESS_04.jpg', cap: 'Less · Lisboa' },
-  { c: 'espacos', img: C + 'decastro-gaia/de_castro_espa_01.jpg', cap: 'Esplanada do deCastro Gaia' },
-  { c: 'pratos', img: C + 'decastro-lisboa/deCastro_08.jpg', cap: 'deCastro · Lisboa' },
-  { c: 'espacos', img: C + 'time-out-market/MerRib_10.jpg', cap: 'Time Out Market · Lisboa' },
-  { c: 'pratos', img: C + 'ideias-soltas/MCS_Ideias_Soltas_05.jpg', cap: 'Ideias Soltas' },
-  { c: 'espacos', img: A + 'restaurantes/bull-bear.jpg', cap: 'Bull & Bear · Porto' },
-  { c: 'pratos', img: C + 'ideias-soltas/MCS_Ideias_Soltas_11_A.jpg', cap: 'Ideias Soltas' },
-  { c: 'espacos', img: C + 'cantina-ventozelo/Cantina_de_Ventozelo_02.jpg', cap: 'Cantina de Ventozelo' },
-  { c: 'pratos', img: C + 'ideias-soltas/MCS_Ideias_Soltas_06.jpg', cap: 'Ideias Soltas' },
-  { c: 'chef', img: A + 'MCS_bio_003.jpg', cap: 'Miguel Castro e Silva' }
-];
+const SIGNATURE = [
+  ['robalo-marinado', 'Robalo marinado'],
+  ['arroz-robalo-ameijoas', 'Arroz de robalo com amêijoas'],
+  ['bacalhau-migas-poejo', 'Bacalhau assado com migas de poejo'],
+  ['filetes-sardinha', 'Filetes de sardinha marinados'],
+  ['garoupa-uvas', 'Garoupa com uvas e molho de peixe'],
+  ['risotto-rucula-berbigao', 'Risotto de rúcula com berbigão'],
+  ['salada-lulas', 'Salada tépida de lulas'],
+  ['sardinhas', 'Sardinhas'],
+  ['tartaro-carapau', 'Tártaro de carapau'],
+  ['terrina-polvo', 'Terrina de polvo']
+].map(([f, name]) => ({ img: S + f + '.jpg', title: name, place: 'Pratos de assinatura' }));
 
-// Films (YouTube). The interview now opens the Imprensa section.
+// the restaurants open today first, then the former houses
+const ORDER = ['now', 'archive', 'out'];
+const HOUSE_DISHES = HOUSES
+  .filter((h) => ORDER.includes(h.group))
+  .sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group))
+  .flatMap((h) => h.dishes.map((d) => ({ img: d.img, title: d.name || h.name, place: d.name ? h.name : '' })));
+
+const VENTOZELO = [
+  [PJ + 'ventozelo/vz-pickles.jpg', 'Pickles feitos com os legumes da horta'],
+  [PJ + 'ventozelo/vz-alcatra.jpg', 'Alcatra barrosã com arroz de tomate'],
+  [PJ + 'ventozelo/vz-assado-vitela.jpg', 'Assado de vitela'],
+  [PJ + 'ventozelo/vz-cabrito.jpg', 'Cabrito com arroz de forno'],
+  [C + 'cantina-ventozelo/Cantina_de_Ventozelo_01.jpg', 'Ensopada de bacalhau com grão e beringelada'],
+  [C + 'cantina-ventozelo/Cantina_Ventozelo_Almoco_Alcatra-Barosa-Arroz-Tomate.jpg', 'Alcatra barrosã']
+].map(([img, name]) => ({ img, title: name, place: 'Quinta de Ventozelo' }));
+
+// event dishes: the Ideias Soltas photos and the dishes moved from the restaurants
+const EVENT_DISHES = EVENTS
+  .filter((e) => /ideias-soltas\/MCS_Ideias_Soltas_(0[1-7]|1[01]_)|gaia-2015-maca/.test(e.img))
+  .map((e) => ({ img: e.img, title: e.cap, place: '' }));
+
+const seen = new Set();
+export const GALLERY = [...SIGNATURE, ...HOUSE_DISHES, ...VENTOZELO, ...EVENT_DISHES]
+  .filter((g) => !seen.has(g.img) && seen.add(g.img));
+
+// Films. The biography (cut, without the photo at 1:20) plays from the site; the others are on
+// YouTube. "Peixe em Lisboa" is with the event photos. The interview opens the Imprensa section.
 export const FILMS = [
-  { id: 'OEja3sMxw6c', title: 'Biografia', thumb: 'assets/img/yt_bio.jpg' },
-  { id: 'uLcBi9lGy9I', title: 'Peixe em Lisboa 2013', thumb: 'assets/img/videos/uLcBi9lGy9I.jpg' },
+  { file: 'assets/video/biografia-v2.mp4', title: 'Biografia', thumb: 'assets/img/yt_bio.jpg' },
   { id: 'RU4MEFackg4', title: 'Robalo marinado com ervas frescas', thumb: 'assets/img/videos/RU4MEFackg4.jpg' },
   { id: '8MUEAVa2fOs', title: 'Bacalhau 80º', thumb: 'assets/img/videos/8MUEAVa2fOs.jpg' },
   { id: '89fNmKyPJpc', title: 'Ensopado de grão', thumb: 'assets/img/videos/89fNmKyPJpc.jpg' }

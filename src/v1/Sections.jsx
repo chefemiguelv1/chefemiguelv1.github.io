@@ -7,8 +7,11 @@ import { useLang } from '../i18n.jsx';
 import AutoFilm from './AutoFilm.jsx';
 import { LIGHT } from '../data/galleryLight.js';
 
+// Melody (21 dez): bigger pictures, shown on phones too, and each one opens in the lightbox.
 export function Path() {
   const { t, en } = useLang();
+  const zoom = useLightbox();
+  const pics = TIMELINE.filter((s) => s.img).map((s) => ({ img: s.img, title: s.y + ' · ' + t(s.t), place: t(s.where) }));
   const [open, setOpen] = useState(false);
   const FIRST = 6;
   const list = open ? TIMELINE : TIMELINE.slice(0, FIRST);
@@ -25,8 +28,10 @@ export function Path() {
             <b>{s.y}</b><h3>{t(s.t)}<small>{t(s.where)}</small></h3>
             <ul className="path__items">{s.items.map((x) => <li key={x}>{t(x)}</li>)}</ul>
             {s.img
-              ? <img className={s.logo ? 'path__logo' : s.fit ? 'path__fit' : undefined} src={sm(s.img)} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
-              : <span />}
+              ? <button type="button" className="path__pic" onClick={() => zoom(pics, pics.findIndex((x) => x.img === s.img))} aria-label={t('Ampliar') + ': ' + s.y + ', ' + t(s.t)}>
+                  <img className={s.logo ? 'path__logo' : s.fit ? 'path__fit' : undefined} src={sm(s.img)} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
+                </button>
+              : <span className="path__nopic" />}
           </li>
         ))}
       </ul>
@@ -69,7 +74,8 @@ export function Press() {
   const open = useLightbox();
   const { t } = useLang();
   const clips = all ? CLIPS : CLIPS.slice(0, 8);
-  const shown = AWARDS.filter((a) => a.img).map((a) => ({ img: a.img, title: a.t, place: t(a.s) + ', ' + t(a.y) }));
+  // every award picture opens in the lightbox, logos too (Melody, 21 dez: bigger, and open in large)
+  const shown = AWARDS.filter((a) => a.img || a.logo).map((a) => ({ img: a.img || a.logo, title: a.t, place: t(a.s) + ', ' + t(a.y) }));
   return (
     <section className="press" id="imprensa">
       <div className="head"><div><p className="label">{t('Imprensa')}</p><h2 className="title">{t('Distinções')} <em>{t('e media')}</em></h2></div></div>
@@ -82,8 +88,7 @@ export function Press() {
       <ul className="prizes">
         {AWARDS.map((a) => (
           <li key={a.y + a.t} className={a.img || a.logo ? 'has-img' : undefined}>
-            {a.img && <button type="button" className={'prizes__img' + (a.photo ? ' prizes__img--photo' : '')} onClick={() => open(shown, shown.findIndex((x) => x.img === a.img))} aria-label={t('Ver') + ' ' + t(a.t)}><img src={sm(a.img)} alt="" loading="lazy" /></button>}
-            {a.logo && <span className="prizes__img prizes__img--logo"><img src={a.logo} alt="" loading="lazy" /></span>}
+            {(a.img || a.logo) && <button type="button" className={'prizes__img' + (a.photo ? ' prizes__img--photo' : '') + (a.logo ? ' prizes__img--logo' : '')} onClick={() => open(shown, shown.findIndex((x) => x.img === (a.img || a.logo)))} aria-label={t('Ver') + ' ' + t(a.t)}><img src={a.logo || sm(a.img)} alt="" loading="lazy" /></button>}
             <b>{t(a.y)}</b><span>{t(a.t)}</span><small>{t(a.s)}</small>
           </li>
         ))}
@@ -103,22 +108,19 @@ export function Press() {
   );
 }
 
-const TABS = [['all', 'Todos'], ['pratos', 'Gastronomia'], ['espacos', 'Espaços']];
 const light = (g) => (LIGHT[g.img] ? LIGHT[g.img][0] : -1);
 const ratio = (g) => (LIGHT[g.img] ? LIGHT[g.img][1] : 1);
 
-// Gallery: "Fotos", a wall of whole photos (rows of the same height) that goes from the lightest
-// photo to the darkest, with the filters; then "Vídeos".
+// Gallery: "Fotos", a wall of whole dish photos (rows of the same height) that goes from the
+// lightest photo to the darkest; then "Vídeos", one under the other (Melody, 21 dez).
 export function Gallery() {
-  const [f, setF] = useState('all');
   const [more, setMore] = useState(false);
   const open = useLightbox();
   const { t } = useLang();
   const FIRST = 14;
-  const photos = GALLERY.filter((g) => f === 'all' || g.c === f).sort((a, b) => light(b) - light(a));
+  const photos = [...GALLERY].sort((a, b) => light(b) - light(a));
   const shown = more ? photos : photos.slice(0, FIRST);
-  const items = photos.map((g) => ({ img: g.img, title: g.cap.split(' · ')[0], place: g.cap.split(' · ')[1] || '' }));
-  const pick = (k) => { setF(k); setMore(false); };
+  const items = photos.map((g) => ({ img: g.img, title: g.title, place: g.place }));
   const toggle = () => {
     if (more) document.getElementById('galeria')?.scrollIntoView({ behavior: 'smooth' });
     setMore(!more);
@@ -131,13 +133,10 @@ export function Gallery() {
       </div>
       <div className="gbar">
         <h3 className="subhead subhead--first">{t('Fotos')}</h3>
-        <div className="tabs">
-          {TABS.map(([k, label]) => <button key={k} type="button" className={f === k ? 'on' : ''} onClick={() => pick(k)}>{t(label)}</button>)}
-        </div>
       </div>
       <div className="gwall">
         {shown.map((g, i) => (
-          <button type="button" key={g.img} className="gwall__shot" style={{ '--r': ratio(g) }} onClick={() => open(items, i)} aria-label={t(g.cap)}>
+          <button type="button" key={g.img} className="gwall__shot" style={{ '--r': ratio(g) }} onClick={() => open(items, i)} aria-label={t(g.title)}>
             <img src={sm(g.img)} alt="" loading="lazy" />
           </button>
         ))}
@@ -151,9 +150,9 @@ export function Gallery() {
       )}
 
       <h3 className="subhead">{t('Vídeos')}</h3>
-      <div className="films">
+      <div className="films films--stack">
         {FILMS.map((v) => (
-          <button key={v.id} type="button" className="film" onClick={() => open([{ video: v.id, title: v.title }], 0)}>
+          <button key={v.id || v.file} type="button" className="film" onClick={() => open([{ video: v.id, file: v.file, title: v.title }], 0)}>
             <span className="film__img"><img src={sm(v.thumb)} alt="" loading="lazy" /><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i></span>
             <span className="film__t">{t(v.title)}</span>
           </button>

@@ -15,10 +15,10 @@ export const HOUSE_PAGES = {
     facts: [
       ['Morada', 'Praça da Ribeira, Viela do Buraco 19, Porto'],
       ['Telefone', '+351 227 662 270'],
-      ['Horário', 'Quarta a sexta, 18h às 23h · Sábado, 12h30 às 23h · Domingo, 12h30 às 18h']
+      ['Horário', 'Terça a sexta, 17h às 22h30 · Sábado, 12h30 às 22h30 · Domingo, 12h30 às 19h']
     ],
     story: C + 'casario/cas-chefs-1.jpg', // Miguel e José Guedes (pasta da Melody)
-    spaces: [C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/cas-chefs-2.jpg', C + 'casario/cas-equipa.jpg', C + 'casario/Casario_02.jpg']
+    spaces: ['assets/img/projetos/eventos/ev-tarde-casario.jpg', C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/cas-chefs-2.jpg', C + 'casario/cas-equipa.jpg', C + 'casario/Casario_02.jpg']
   },
   gaia: {
     theme: '#A4532C',
@@ -46,9 +46,9 @@ export const HOUSE_PAGES = {
     ],
     facts: [
       ['Morada', 'Mercado da Ribeira, loja 10, Av. 24 de Julho 49, Lisboa'],
-      ['Horário', 'Todos os dias, 10h às 23h']
+      ['Horário', 'Todos os dias, 10h às 24h']
     ],
-    spaces: [C + 'time-out-market/MCS_Mercado_TO_2025_01.jpg', C + 'time-out-market/MerRib_10.jpg', C + 'time-out-market/MerRib_11.jpg']
+    spaces: []
   },
   bullbear: {
     theme: '#2F4A3A',
@@ -58,6 +58,7 @@ export const HOUSE_PAGES = {
       'Palco de muitos jantares vínicos, foi um dos marcos na consolidação da carreira de Miguel Castro e Silva.'
     ],
     facts: [['Anos', '1997 a 2008'], ['Onde', 'Edifício da Bolsa, Porto']],
+    story: C + 'bull-bear/BB_sala.jpg', // a sala, tirada da 4.ª foto de pratos
     spaces: [C + 'bull-bear/BB_001.jpg']
   },
   largo: {
@@ -68,6 +69,7 @@ export const HOUSE_PAGES = {
       'Uma cozinha tradicional com inspiração em sabores de outras cozinhas do mundo. Foi um projeto de grande sucesso em Lisboa.'
     ],
     facts: [['Anos', '2010 a 2015'], ['Onde', 'Largo de S. Carlos, Chiado, Lisboa']],
+    story: C + 'largo/Largo_sala.jpg', // a sala, separada da foto da mousse
     spaces: [C + 'largo/Largo_001.jpg']
   },
   less: {

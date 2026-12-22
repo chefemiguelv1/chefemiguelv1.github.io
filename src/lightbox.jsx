@@ -31,7 +31,9 @@ export function LightboxProvider({ children }) {
       <div className={'lb' + (state ? ' open' : '')} aria-hidden={!state} onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
         <button className="lb__x" type="button" onClick={close}>{t('Fechar')}</button>
         {state && state.items.length > 1 && <button className="lb__p" type="button" aria-label={t('Anterior')} onClick={() => step(-1)}><svg className="lb__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg></button>}
-        {it && (it.video
+        {it && (it.file
+          ? <div className="lb__film"><video src={it.file} controls autoPlay playsInline /></div>
+          : it.video
           ? <div className="lb__film"><iframe src={'https://www.youtube-nocookie.com/embed/' + it.video + '?autoplay=1&rel=0'} title={t(it.title)} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen /></div>
           : <img src={it.img} alt={t(it.title) || ''} />)}
         {state && state.items.length > 1 && <button className="lb__n" type="button" aria-label={t('Seguinte')} onClick={() => step(1)}><svg className="lb__chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg></button>}

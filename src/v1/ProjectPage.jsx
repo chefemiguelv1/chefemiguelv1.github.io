@@ -25,10 +25,10 @@ export default function ProjectPage({ id }) {
         {p.link && <div className="hp__btns"><a className="hpb hpb--ghost" href={p.link} target="_blank" rel="noopener">{t(p.linkText)}</a></div>}
       </section>
 
-      <section className="hp__story">
+      <section className={'hp__story' + (p.storyWide ? ' hp__story--wide' : '')}>
         {p.logo
           ? <div className="hp__logobox"><img src={p.logo} alt={t(p.name)} /></div>
-          : <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes="(max-width: 960px) 100vw, 45vw" alt={t(p.name)} loading="lazy" />}
+          : <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes={p.storyWide ? '100vw' : '(max-width: 960px) 100vw, 45vw'} alt={t(p.name)} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />}
         <div>
           <h2>{t(p.lead)}</h2>
           {p.about.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}

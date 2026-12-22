@@ -11,13 +11,13 @@ export const TIMELINE = [
   { y: '1994', t: 'Restaurante do Miguel', where: 'Foz do Porto', items: ['Abre o Restaurante do Miguel, na Foz, um dos 12 melhores do país para a revista Exame.'] },
   { y: '1997', t: 'Bull & Bear', where: 'Porto', items: ['Abre o Bull & Bear na Bolsa do Porto: 3 Sóis Repsol, Garfo de Ouro do Expresso e Centurião Amex.', 'Restaurante e Café-Concerto do Rivoli, até 2002.'], img: A + 'restaurantes/bull-bear.jpg' },
   { y: '2001', t: 'Cozinheiro do Ano', where: 'Porto · Paris', items: ['Cozinheiro do Ano 2000 pela Academia Portuguesa de Gastronomia.', 'Publica Uma Cozinha de Aromas.', 'Professor convidado na Grégoire Ferrandi, em Paris.'], img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', fit: true },
-  { y: '2003', t: 'Sous vide e vinho', where: 'Porto · Douro', items: ['Organiza um curso de sous vide com Bruno Goussault (CREA, Paris). Desde então dá o mesmo curso a chefs, formadores e à indústria alimentar em Portugal.', 'Começa a fazer os seus lotes de vinho, primeiro no Douro e depois também no Dão e em Portalegre.'], img: PJ + 'vinho/vinho-chef.jpg' },
+  { y: '2003', t: 'Sous vide e vinho', where: 'Porto · Douro', items: ['Organiza um curso de sous vide com Bruno Goussault (CREA, Paris). Desde então faz formação a chefes, formadores e à indústria alimentar.', 'Começa a fazer os seus lotes de vinho, primeiro no Douro e depois também no Dão e em Portalegre.'], img: PJ + 'vinho/vinho-chef.jpg' },
   { y: '2004', t: 'Financial Times', where: 'Bull & Bear', items: ['O Bull & Bear fica entre os 25 melhores restaurantes da Europa para o Financial Times.', 'Entra no International Who’s Who of Chefs.'] },
   { y: '2005', t: 'Xangai', where: 'China · Porto · Londres', items: ['Jantar oficial da Presidência da República em Xangai.', '1.º lugar entre os 10 chefs de referência, para o 24 Horas.', 'Consultor da Fundação de Serralves, até 2007, e do Tugga, em Londres.', 'Colabora na remodelação da Quinta da Romaneira.'] },
   { y: '2006', t: 'Vista Alegre', where: 'Louça para restauração', items: ['Linha de louça para restauração com a Vista Alegre.', 'Começa a desenvolver refeições em vácuo a baixa temperatura.'], img: PJ + 'vista-alegre/vista-alegre-prato.jpg' },
   { y: '2007', t: 'Larousse e bbGourmet', where: 'Porto · Londres', items: ['Publica The Food & Cooking of Portugal (Anness).', 'Três receitas no Larousse Gastronomique.', 'Abre o bbGourmet, na antiga Confeitaria Maiorca.', 'Professor convidado na Faculdade de Economia do Porto, até 2009.'], img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', fit: true },
-  { y: '2009', t: 'deCastro', where: 'Lisboa', items: ['Sai do Bull & Bear e do bbGourmet.', 'Abre o deCastro Elias, em Lisboa.', 'Registo europeu da marca deCastro.'], img: A + 'logos/decastro-sem-gaia-preto.svg', logo: true },
-  { y: '2010', t: 'Largo e NOSTERessencia', where: 'Chiado, Lisboa', items: ['Abre o LARGO, no Chiado, até 2015.', 'Série Chefs, na RTP 1.', 'Cria a marca NOSTERessencia, uma gama de produtos criada por chef.'], img: A + 'logos/noster.svg', logo: true },
+  { y: '2009', t: 'deCastro', where: 'Lisboa', items: ['Sai do Bull & Bear e do bbGourmet.', 'Abre o deCastro Elias, em Lisboa.', 'Registo europeu da marca deCastro.'], img: A + 'logos/decastro-2009.svg', logo: true },
+  { y: '2010', t: 'Largo e NOSTERessencia', where: 'Chiado, Lisboa', items: ['Abre o LARGO, no Chiado, até 2015.', 'Série Chefs, na RTP 1.', 'Cria a marca NOSTERessencia, uma gama de produtos criada pelo chef.'], img: A + 'logos/noster.svg', logo: true },
   { y: '2011', t: 'Continente', where: 'Sonae MC', items: ['Consultoria alimentar ao Continente (Sonae MC).', 'Cavaleiro da Confraria do Vinho do Porto.'] },
   { y: '2012', t: 'deCastro Gaia', where: 'Vila Nova de Gaia', items: ['Abre o deCastro Gaia, no Espaço Porto Cruz.'], img: A + 'casas/decastro-gaia/gaia-edificio-1.jpg' },
   { y: '2013', t: 'deCastro Flores', where: 'Lisboa', items: ['Abre o deCastro na Praça das Flores.', 'Consultor do Itaú na área hospitalar.'], img: A + 'percurso/flores-desenho-3.jpg' },
@@ -60,8 +60,8 @@ export const BOOKS = [
   { id: 'l-club', title: 'À Mesa do Club Portuense', year: '2026', img: L + 'club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.', buy: q('À Mesa do Club Portuense livro Miguel Castro e Silva'),
     preview: [
       { img: L + 'club-portuense-capa.jpg', title: 'À Mesa do Club Portuense', place: '2026' },
-      { img: A + 'projetos/eventos/cport-lancamento-1.jpg', title: 'Lançamento do livro', place: 'Club Portuense' },
-      { img: A + 'projetos/eventos/cport-lancamento-2.jpg', title: 'Lançamento do livro, com Jorge Dias', place: 'Club Portuense' }
+      { img: L + 'club-portuense-introducao.jpg', title: 'Introdução, por Miguel Castro e Silva', place: 'Página 22' },
+      { img: A + 'projetos/eventos/cport-lancamento-1.jpg', title: 'Sessão de autógrafos no lançamento', place: 'Club Portuense' }
     ] }
 ];
 
@@ -93,7 +93,7 @@ export const CLIPS = [
   { img: A + 'imprensa_fugas_ventozelo.jpg', name: 'Fugas · 2020', url: P + 'Fugas-20200215.pdf' },
   { img: A + 'imprensa_attitude_93_ventozelo.jpg', name: 'Attitude · 2020', url: P + 'ATTITUDE-93_176_novo-4_Ventozelo.pdf' },
   { img: A + 'imprensa_fugas_casario.jpg', name: 'Fugas · 2023', url: P + 'Casario_Fugas.pdf' },
-  { img: A + 'imprensa_time_out_casario.jpg', name: 'Time Out · Casario', url: q('Time Out Casario Miguel Castro e Silva') }
+  { img: A + 'imprensa_time_out_casario.jpg', name: 'Time Out · Casario', url: 'https://www.timeout.pt/porto/pt/restaurantes/casario' }
 ];
 
 export const COLLAB = [
