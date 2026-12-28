@@ -311,3 +311,11 @@ main.is-sub > section { display: none !important; }
   .hp .hp__top { padding-top: 6.6rem; }
 }
 .hp .hp__top + .hp__story { padding-top: clamp(2.4rem, 6vw, 5rem); }
+
+/* Projetos no telemóvel: as duas colunas sempre iguais. "NOSTERessencia" é uma palavra só e alargava
+   a coluna da esquerda; o título encolhe com o ecrã para caber sempre na sua metade. */
+@media (max-width: 960px) {
+  .houses--proj { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .houses--proj .house__img { aspect-ratio: 4/3; }
+}
+@media (max-width: 600px) { .houses--proj .house h3 { font-size: clamp(.9rem, calc(5.6vw - 3.4px), 1.4rem); } }
