@@ -505,7 +505,7 @@ export const EN = {
   'o chef': 'the chef',
   'Instagram de Miguel Castro e Silva': 'Miguel Castro e Silva on Instagram',
   'Seguir': 'Follow',
-  'Enviar mensagem': 'Message',
+  'Enviar mensagem': 'Send message',
   'Mensagem': 'Message',
   'Perfil': 'Profile',
   'Publicações': 'Posts',
