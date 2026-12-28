@@ -39,7 +39,6 @@ export const BOOKS = [
     preview: [
       { img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', title: 'Uma Cozinha de Aromas', place: '2001' },
       { img: L + 'aromas-1.jpg', title: 'Uma Cozinha de Aromas', place: 'Abertura' },
-      { img: L + 'aromas-3.jpg', title: 'Uma Cozinha de Aromas', place: 'Receitas' },
       { img: L + 'aromas-2.jpg', title: 'Uma Cozinha de Aromas', place: 'Páginas interiores' }
     ] },
   { id: 'l-food', title: 'The Food & Cooking of Portugal', year: '2007', img: A + 'Livro_The_Food_and_cooking_Portugal_CAPA.jpg', note: '65 receitas de norte a sul. Lorenz Books, Londres.', buy: q('Recipes from My Portuguese Kitchen Miguel Castro e Silva 9781908991072'),
@@ -51,6 +50,7 @@ export const BOOKS = [
   { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro'),
     preview: [
       { img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: '2016' },
+      { img: L + 'cozinha-1.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
       { img: L + 'cozinha-2.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
       { img: L + 'cozinha-capa-completa.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Capa completa' },
       { img: L + 'cozinha-mesa-marcada.jpg', title: 'O lançamento na Mesa Marcada', place: '2016' }

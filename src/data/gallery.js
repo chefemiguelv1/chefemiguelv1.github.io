@@ -64,7 +64,11 @@ const EXTRA = [
   [C + 'time-out-market/Mercado_Ribeira_08.jpg', 'Bacalhau à Brás', 'Time Out Market'],
   [G + 'essencia-carne.jpg', 'Jantar Essência'],
   [G + 'essencia-sobremesa.jpg', 'Jantar Essência'],
-  // from the 2016 book (the picture that came out of its preview, without the person)
+  // from the 2016 book, without the person
+  // from the picture that was in the 2001 book by mistake: it is the cover photo of the 2007 one (Melody, 21 dez)
+  [G + 'food-cogumelos.jpg', 'The Food & Cooking of Portugal'],
+  [G + 'food-lulas.jpg', ''],
+  [G + 'food-biscoitos.jpg', ''],
   [G + 'livro-raia.jpg', 'Na Cozinha de Miguel Castro e Silva', 'Fotografias de Jorge Simão'],
   [G + 'livro-enchido.jpg', 'Na Cozinha de Miguel Castro e Silva', 'Fotografias de Jorge Simão'],
   ...['001', '004', '005', '006', '007', '008', '009', '1', '3'].map((n) => [C + 'cantina-incomum/MCS_Cantina_' + n + '.jpg', 'Projeto Cantina'])

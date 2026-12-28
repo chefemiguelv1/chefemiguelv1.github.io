@@ -79,7 +79,7 @@ export default function HousePage({ id }) {
       </section>
 
       {!h.noStory && <section className="hp__story">
-        <img src={storyImg} srcSet={srcset(storyImg)} sizes="(max-width: 960px) 100vw, 45vw" alt={h.name} loading="lazy" />
+        <img src={storyImg} srcSet={srcset(storyImg)} sizes="(max-width: 960px) 100vw, 45vw" alt={h.name} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />
         <div>
           {h.logo && <img className="hp__brand" src={h.logo} alt={t('Logótipo') + ' ' + h.name} loading="lazy" />}
           {p.lead && <h2>{t(p.lead)}</h2>}

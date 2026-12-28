@@ -50,6 +50,7 @@ export const HOUSE_PAGES = {
       ['Morada', 'Mercado da Ribeira, loja 10, Av. 24 de Julho 49, Lisboa'],
       ['Horário', 'Todos os dias, 10h às 24h']
     ],
+    story: C + 'time-out-market/MCS_Mercado_TO_2025_01.jpg', storyPos: '64% 50%', // o Miguel ao balcão novo: fica em cima; as três do fundo saíram (Melody 21 dez)
     spaces: []
   },
   bullbear: {
