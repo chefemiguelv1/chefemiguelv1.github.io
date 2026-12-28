@@ -128,7 +128,7 @@ export const EN = {
   'Com Pedro Sá': 'With Pedro Sá',
   'Cria com Pedro Sá a Cantina Incomum, uma forma diferente de fazer um refeitório de empresa. O modelo ganha adeptos e tem sido replicado.': 'Founds Cantina Incomum with Pedro Sá, a new approach to the company canteen. The model has won a following and has since been replicated.',
   'Livro · Porto': 'Book · Porto',
-  'Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.': 'Curator of À Mesa do Club Portuense, on Porto’s bourgeois cooking.',
+  'Curador do livro À Mesa no Club Portuense, sobre a cozinha burguesa do Porto.': 'Curator of À Mesa no Club Portuense, on Porto’s bourgeois cooking.',
   'Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.': 'deCastro Funchal, with the Justino’s Madeira Wine Company, scheduled to open in April.',
 
   // ── restaurants (home) ──
@@ -331,8 +331,8 @@ export const EN = {
   'Sonae e Itaú': 'Sonae and Itaú',
   'Consultoria alimentar e hospitalar, desde 2011': 'Food and hospital catering consultancy, since 2011',
   'Três receitas publicadas, 2007': 'Three recipes published, 2007',
-  'Lançamento do livro À Mesa do Club Portuense': 'Launch of the book À Mesa do Club Portuense',
-  'Lançamento de À Mesa do Club Portuense, com Jorge Dias': 'Launch of À Mesa do Club Portuense, with Jorge Dias',
+  'Lançamento do livro À Mesa no Club Portuense': 'Launch of the book À Mesa no Club Portuense',
+  'Lançamento de À Mesa no Club Portuense, com Jorge Dias': 'Launch of À Mesa no Club Portuense, with Jorge Dias',
   'Encontro de Gerações, Selo de Mar no deCastro Gaia': 'Encontro de Gerações, Selo de Mar at deCastro Gaia',
   'Um Almoço Setecentista, no deCastro Gaia': 'An eighteenth-century lunch at deCastro Gaia',
   'No Arrebita, com Jorge Simões': 'At Arrebita, with Jorge Simões',

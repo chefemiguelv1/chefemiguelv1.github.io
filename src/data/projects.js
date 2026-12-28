@@ -111,8 +111,8 @@ const E = P + 'eventos/';
 const I = C + 'ideias-soltas/';
 export const EVENTS = [
   ...pics(E, [
-    ['cport-lancamento-1', 'Lançamento do livro À Mesa do Club Portuense'],
-    ['cport-lancamento-2', 'Lançamento de À Mesa do Club Portuense, com Jorge Dias'],
+    ['cport-lancamento-1', 'Lançamento do livro À Mesa no Club Portuense'],
+    ['cport-lancamento-2', 'Lançamento de À Mesa no Club Portuense, com Jorge Dias'],
     ['ev-selo-de-mar-c', 'Encontro de Gerações, Selo de Mar no deCastro Gaia'],
     ['ev-almoco-setecentista', 'Um Almoço Setecentista, no deCastro Gaia'],
     ['ev-arrebita', 'No Arrebita, com Jorge Simões'],

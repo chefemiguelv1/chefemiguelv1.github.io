@@ -28,7 +28,7 @@ export const TIMELINE = [
   { y: '2018', t: 'Casario', where: 'Ribeira, Porto', items: ['Abre o restaurante Casario, no Porto, a quatro mãos com o chef José Guedes.'], img: A + 'casas/casario/casario-sala-2026.jpg' },
   { y: '2021', t: 'Prémio Cutipol', where: 'Mesa Marcada · National Geographic', items: ['Prémio Especial Cutipol da Mesa Marcada, votado por um painel de 22 chefs.', 'A Quinta de Ventozelo é distinguida pela National Geographic Traveller.'], img: PJ + 'ventozelo/vz-national-geographic.jpg', fit: true },
   { y: '2022', t: 'Cantina Incomum', where: 'Com Pedro Sá', items: ['Cria com Pedro Sá a Cantina Incomum, uma forma diferente de fazer um refeitório de empresa. O modelo ganha adeptos e tem sido replicado.'], img: PJ + 'cantina/cantina-worten.jpg' },
-  { y: '2026', t: 'À Mesa do Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.'], img: A + 'livros/club-portuense-capa.jpg', fit: true },
+  { y: '2026', t: 'À Mesa no Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa no Club Portuense, sobre a cozinha burguesa do Porto.'], img: A + 'livros/club-portuense-capa.jpg', fit: true },
   { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'], img: A + 'restaurantes/funchal-desenho.jpg' }
 ];
 
@@ -56,9 +56,9 @@ export const BOOKS = [
       { img: L + 'cozinha-mesa-marcada.jpg', title: 'O lançamento na Mesa Marcada', place: '2016' }
     ] },
   // Club Portuense: não está à venda (edição para os sócios); a pesquisa mostra o que há sobre ele.
-  { id: 'l-club', title: 'À Mesa do Club Portuense', year: '2026', img: L + 'club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.', buy: q('À Mesa do Club Portuense livro Miguel Castro e Silva'),
+  { id: 'l-club', title: 'À Mesa no Club Portuense', year: '2026', img: L + 'club-portuense-capa.jpg', note: 'Curador. A cozinha burguesa do Porto, numa edição para os sócios do Club Portuense.', buy: q('À Mesa no Club Portuense livro Miguel Castro e Silva'),
     preview: [
-      { img: L + 'club-portuense-capa.jpg', title: 'À Mesa do Club Portuense', place: '2026' },
+      { img: L + 'club-portuense-capa.jpg', title: 'À Mesa no Club Portuense', place: '2026' },
       { img: L + 'club-portuense-introducao.jpg', title: 'Introdução, por Miguel Castro e Silva', place: 'Página 22' },
       { img: A + 'projetos/eventos/cport-lancamento-1.jpg', title: 'Sessão de autógrafos no lançamento', place: 'Club Portuense' }
     ] }
