@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { hasGesture, claimSound } from '../sound.js';
-import { SoundIcon, FullIcon } from './icons.jsx';
+import { SoundIcon, FullIcon, PlayMark } from './icons.jsx';
 
 // A film that plays by itself, like a preview, while it is on screen (and pauses when it leaves).
 // The file is served by the site, so no player buttons or logos from anyone else appear on it.
 // It starts without sound, because browsers require it; once the visitor has touched the page
-// the music comes on. Buttons: sound (bottom left) and full screen (bottom right).
+// the music comes on. Buttons: sound (bottom left) and full screen (bottom right). If the browser
+// does not let it start (Safari in low power mode), a play sign shows and a click anywhere plays it.
 export default function AutoFilm({ src, title, poster, className = '' }) {
   const { t } = useLang();
   const box = useRef(null);
@@ -15,8 +16,9 @@ export default function AutoFilm({ src, title, poster, className = '' }) {
   const [near, setNear] = useState(false);
   const [sound, setSoundState] = useState(false);
   const [isFull, setFull] = useState(false);
+  const [wait, setWait] = useState(false);
 
-  const play = () => { const p = vid.current?.play(); if (p) p.catch(() => {}); };
+  const play = () => { const p = vid.current?.play(); if (p) p.catch((e) => { if (e.name === 'NotAllowedError') setWait(true); }); };
   const setSound = (on) => {
     const v = vid.current;
     if (!v) return;
@@ -74,7 +76,8 @@ export default function AutoFilm({ src, title, poster, className = '' }) {
     <div ref={box} className={'afilm' + (isFull ? ' is-full' : '') + (className ? ' ' + className : '')}
       onClick={(e) => { if (e.target === e.currentTarget || e.target === vid.current) toggleSound(); }}>
       <video ref={vid} src={near ? src : undefined} poster={poster} muted loop playsInline preload={near ? 'auto' : 'none'}
-        aria-label={t(title)} onLoadedData={wake} />
+        aria-label={t(title)} onLoadedData={wake} onPlay={() => setWait(false)} />
+      {wait && <PlayMark />}
       <button type="button" className="sbtn afilm__sound" aria-pressed={sound} onClick={toggleSound}
         aria-label={t(sound ? 'Desligar som' : 'Ativar som')} title={t(sound ? 'Desligar som' : 'Ativar som')}><SoundIcon on={sound} /></button>
       <button type="button" className="sbtn afilm__full" onClick={full}

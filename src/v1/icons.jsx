@@ -10,6 +10,11 @@ export function SoundIcon({ on }) {
   );
 }
 
+// The round play sign in the middle of a film the browser did not let start by itself.
+export function PlayMark() {
+  return <i className="pmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i>;
+}
+
 export function FullIcon() {
   return (
     <svg className="sico" viewBox="0 0 24 24" aria-hidden="true">

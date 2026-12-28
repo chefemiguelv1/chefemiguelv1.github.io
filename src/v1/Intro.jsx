@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLang } from '../i18n.jsx';
 import { claimSound } from '../sound.js';
-import { SoundIcon } from './icons.jsx';
+import { SoundIcon, PlayMark } from './icons.jsx';
 import { srcset } from '../img.js';
 
 // Hero and the chef's biography.
@@ -21,7 +21,9 @@ const videoSize = () => {
 const stillMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Browsers only autoplay without sound, so the film starts muted and the button (bottom left)
-// turns the sound on. With "reduce motion" it does not start by itself: the button plays it.
+// turns the sound on. When it cannot start by itself (Safari in low power mode, autoplay turned
+// off, or "reduce motion") the whole film is one play button. No autoplay attribute on purpose:
+// with it, Safari draws its own play button on top, and that one did not always answer (Melody, 28 dez).
 export function Hero() {
   const { t } = useLang();
   const video = useRef(null);
@@ -29,7 +31,9 @@ export function Hero() {
   const [fit] = useState(portrait);
   const [still] = useState(stillMotion);
   const [sound, setSound] = useState(false);
+  const [wait, setWait] = useState(still); // stopped, waiting for a click
   const want = useRef(!still); // should it be playing when the hero is on screen
+  const start = () => video.current.play()?.catch((e) => { if (e.name === 'NotAllowedError') setWait(true); });
 
   useEffect(() => {
     const v = video.current;
@@ -37,16 +41,18 @@ export function Hero() {
     v.muted = true;
     const sync = () => setSound(!v.muted);
     v.addEventListener('volumechange', sync);
+    const going = () => setWait(false);
+    v.addEventListener('play', going);
     // pause when the hero leaves the screen, play again when it comes back
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && want.current) v.play().catch(() => {});
+      if (e.isIntersecting && want.current) start();
       else if (!e.isIntersecting) v.pause();
     }, { threshold: 0.2 });
     io.observe(v);
     // another film took the sound
     const quiet = (e) => { if (e.detail !== 'hero') v.muted = true; };
     addEventListener('mcs-sound', quiet);
-    return () => { io.disconnect(); v.removeEventListener('volumechange', sync); removeEventListener('mcs-sound', quiet); };
+    return () => { io.disconnect(); v.removeEventListener('volumechange', sync); v.removeEventListener('play', going); removeEventListener('mcs-sound', quiet); };
   }, []);
 
   const toggleSound = () => {
@@ -58,19 +64,20 @@ export function Hero() {
       v.play().catch(() => { v.muted = true; });
     } else {
       v.muted = true;
-      if (still) { want.current = false; v.pause(); }
+      if (still) { want.current = false; v.pause(); setWait(true); }
     }
   };
 
-  const label = t(sound ? 'Desligar som' : still ? 'Ver o filme' : 'Ativar som');
+  const press = () => { want.current = true; if (still) toggleSound(); else start(); };
+
+  const label = t(sound ? 'Desligar som' : 'Ativar som');
   return (
-    <section className={'hero hero--video' + (fit ? ' hero--fit' : '')}>
+    <section className={'hero hero--video' + (fit ? ' hero--fit' : '') + (wait ? ' hero--wait' : '')}>
       <div className="hero__frame">
         <video
           ref={video}
           className="hero__video"
           poster={VIDEO + (size === 'vert' ? 'vert-poster.jpg' : 'poster.jpg')}
-          autoPlay={!still}
           muted
           loop
           playsInline
@@ -80,11 +87,9 @@ export function Hero() {
           <source src={VIDEO + size + '.webm'} type='video/webm; codecs="av01.0.08M.08, opus"' />
           <source src={VIDEO + size + '.mp4'} type="video/mp4" />
         </video>
-        <button type="button" className="sbtn hero__sound" aria-pressed={sound} onClick={toggleSound} aria-label={label} title={label}>
-          {still && !sound
-            ? <svg className="sico" viewBox="0 0 24 24" aria-hidden="true"><path className="sico__spk" d="M8 5.5v13l10.5-6.5z" /></svg>
-            : <SoundIcon on={sound} />}
-        </button>
+        {wait
+          ? <button type="button" className="hero__play" onClick={press} aria-label={t('Ver o filme')}><PlayMark /></button>
+          : <button type="button" className="sbtn hero__sound" aria-pressed={sound} onClick={toggleSound} aria-label={label} title={label}><SoundIcon on={sound} /></button>}
       </div>
       <h1>{t('Cozinha portuguesa com alma.')}</h1>
     </section>
