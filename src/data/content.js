@@ -11,7 +11,7 @@ export const TIMELINE = [
   { y: '1994', t: 'Restaurante do Miguel', where: 'Foz do Porto', items: ['Abre o Restaurante do Miguel, na Foz, um dos 12 melhores do país para a revista Exame.'] },
   { y: '1997', t: 'Bull & Bear', where: 'Porto', items: ['Abre o Bull & Bear na Bolsa do Porto: 3 Sóis Repsol, Garfo de Ouro do Expresso e Centurião Amex.', 'Restaurante e Café-Concerto do Rivoli, até 2002.'], img: A + 'restaurantes/bull-bear.jpg' },
   { y: '2001', t: 'Cozinheiro do Ano', where: 'Porto · Paris', items: ['Cozinheiro do Ano 2000 pela Academia Portuguesa de Gastronomia.', 'Publica Uma Cozinha de Aromas.', 'Professor convidado na Grégoire Ferrandi, em Paris.'], img: A + 'Livro_uma_cozinha_de_aromas_capa-1.jpg', fit: true },
-  { y: '2003', t: 'Sous vide e vinho', where: 'Porto · Douro', items: ['Organiza um curso de sous vide com Bruno Goussault (CREA, Paris). Desde então faz formação a chefes, formadores e à indústria alimentar.', 'Começa a fazer os seus lotes de vinho, primeiro no Douro e depois também no Dão e em Portalegre.'], img: PJ + 'vinho/vinho-chef.jpg' },
+  { y: '2003', t: 'Sous vide e vinho', where: 'Porto · Douro', items: ['Organiza um curso de sous vide com Bruno Goussault (CREA, Paris). Desde então faz formação a chefes, formadores e na indústria alimentar.', 'Começa a fazer os seus lotes de vinho, primeiro no Douro e depois também no Dão e em Portalegre.'], img: PJ + 'vinho/vinho-chef.jpg' },
   { y: '2004', t: 'Financial Times', where: 'Bull & Bear', items: ['O Bull & Bear fica entre os 25 melhores restaurantes da Europa para o Financial Times.', 'Entra no International Who’s Who of Chefs.'] },
   { y: '2005', t: 'Xangai', where: 'China · Porto · Londres', items: ['Jantar oficial da Presidência da República em Xangai.', '1.º lugar entre os 10 chefs de referência, para o 24 Horas.', 'Consultor da Fundação de Serralves, até 2007, e do Tugga, em Londres.', 'Colabora na remodelação da Quinta da Romaneira.'] },
   { y: '2006', t: 'Vista Alegre', where: 'Louça para restauração', items: ['Linha de louça para restauração com a Vista Alegre.', 'Começa a desenvolver refeições em vácuo a baixa temperatura.'], img: PJ + 'vista-alegre/vista-alegre-prato.jpg' },
@@ -19,17 +19,17 @@ export const TIMELINE = [
   { y: '2009', t: 'deCastro', where: 'Lisboa', items: ['Sai do Bull & Bear e do bbGourmet.', 'Abre o deCastro Elias, em Lisboa.', 'Registo europeu da marca deCastro.'], img: A + 'logos/decastro-2009.svg', logo: true },
   { y: '2010', t: 'Largo e NOSTERessencia', where: 'Chiado, Lisboa', items: ['Abre o LARGO, no Chiado, até 2015.', 'Série Chefs, na RTP 1.', 'Cria a marca NOSTERessencia, uma gama de produtos criada pelo chef.'], img: A + 'logos/noster.svg', logo: true },
   { y: '2011', t: 'Continente', where: 'Sonae MC', items: ['Consultoria alimentar ao Continente (Sonae MC).', 'Cavaleiro da Confraria do Vinho do Porto.'] },
-  { y: '2012', t: 'deCastro Gaia', where: 'Vila Nova de Gaia', items: ['Abre o deCastro Gaia, no Espaço Porto Cruz.'], img: A + 'casas/decastro-gaia/gaia-edificio-1.jpg' },
+  { y: '2012', t: 'deCastro Gaia', where: 'Vila Nova de Gaia', items: ['Abre o deCastro Gaia, no Espaço Porto Cruz.'], img: A + 'casas/decastro-gaia/gaia-sala-2026.jpg' },
   { y: '2013', t: 'deCastro Flores', where: 'Lisboa', items: ['Abre o deCastro na Praça das Flores.', 'Consultor do Itaú na área hospitalar.'], img: A + 'percurso/flores-desenho-3.jpg' },
   { y: '2014', t: 'Time Out Market', where: 'Lisboa', items: ['Abre o seu espaço no Mercado Time Out, em Lisboa.'], img: A + 'restaurantes/time-out-market-2025.jpg' },
-  { y: '2015', t: 'Less e Ventozelo', where: 'Lisboa · Douro', items: ['Abre o LESS, no Príncipe Real.', 'Começa a colaborar com a Quinta de Ventozelo, distinguida em 2021 pela National Geographic pela cozinha de proximidade e sustentável.'], img: A + 'casas/less/less-sala.jpg' },
+  { y: '2015', t: 'Less e Ventozelo', where: 'Lisboa · Douro', items: ['Abre o LESS, no Príncipe Real.', 'Colabora com a Quinta de Ventozelo na valorização da cozinha de proximidade.'], img: A + 'casas/less/less-sala.jpg' },
   { y: '2016', t: 'Na Cozinha de Miguel Castro e Silva', where: 'Livro · Lisboa', items: ['Publica Na Cozinha de Miguel Castro e Silva.', 'Colaboração com a Fundação Calouste Gulbenkian, até 2019.'], img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', fit: true },
   { y: '2017', t: 'Lumni', where: 'Prémio David Lopes Ramos', items: ['Prémio de carreira David Lopes Ramos, da Revista de Vinhos.', 'Abre o restaurante Lumni.'] },
-  { y: '2018', t: 'Casario', where: 'Ribeira, Porto', items: ['Abre o restaurante Casario, no Porto, a quatro mãos com o chef José Guedes.'], img: A + 'restaurantes/casario.webp' },
+  { y: '2018', t: 'Casario', where: 'Ribeira, Porto', items: ['Abre o restaurante Casario, no Porto, a quatro mãos com o chef José Guedes.'], img: A + 'casas/casario/casario-sala-2026.jpg' },
   { y: '2021', t: 'Prémio Cutipol', where: 'Mesa Marcada · National Geographic', items: ['Prémio Especial Cutipol da Mesa Marcada, votado por um painel de 22 chefs.', 'A Quinta de Ventozelo é distinguida pela National Geographic Traveller.'], img: PJ + 'ventozelo/vz-national-geographic.jpg', fit: true },
   { y: '2022', t: 'Cantina Incomum', where: 'Com Pedro Sá', items: ['Cria com Pedro Sá a Cantina Incomum, uma forma diferente de fazer um refeitório de empresa. O modelo ganha adeptos e tem sido replicado.'], img: PJ + 'cantina/cantina-worten.jpg' },
   { y: '2026', t: 'À Mesa do Club Portuense', where: 'Livro · Porto', items: ['Curador do livro À Mesa do Club Portuense, sobre a cozinha burguesa do Porto.'], img: A + 'livros/club-portuense-capa.jpg', fit: true },
-  { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'] }
+  { y: '2027', t: 'deCastro Funchal', where: 'Madeira', items: ['Abertura prevista em abril do deCastro Funchal, com a Justino’s Madeira Wine Company.'], img: A + 'restaurantes/funchal-desenho.jpg' }
 ];
 
 // Each book opens a preview (cover, jacket and pages); "Onde encontrar" searches for it on Google.
@@ -51,7 +51,6 @@ export const BOOKS = [
   { id: 'l-cozinha', title: 'Na Cozinha de Miguel Castro e Silva', year: '2016', img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', note: 'Com Augusto Freitas de Sousa. Fotografias de Jorge Simão.', buy: q('Na Cozinha de Miguel Castro e Silva Lua de Papel livro'),
     preview: [
       { img: A + 'Livro_Na_cozinha_de_MCS_CAPA.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: '2016' },
-      { img: L + 'cozinha-1.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
       { img: L + 'cozinha-2.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Fotografias de Jorge Simão' },
       { img: L + 'cozinha-capa-completa.jpg', title: 'Na Cozinha de Miguel Castro e Silva', place: 'Capa completa' },
       { img: L + 'cozinha-mesa-marcada.jpg', title: 'O lançamento na Mesa Marcada', place: '2016' }

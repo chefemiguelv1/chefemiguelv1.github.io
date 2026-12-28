@@ -136,7 +136,7 @@ export function Gallery() {
       </div>
       <div className="gwall">
         {shown.map((g, i) => (
-          <button type="button" key={g.img} className="gwall__shot" style={{ '--r': ratio(g) }} onClick={() => open(items, i)} aria-label={t(g.title)}>
+          <button type="button" key={g.img} className="gwall__shot" style={{ '--r': ratio(g) }} onClick={() => open(items, i)} aria-label={t('Ampliar') + (g.title ? ': ' + t(g.title) : '')}>
             <img src={sm(g.img)} alt="" loading="lazy" />
           </button>
         ))}

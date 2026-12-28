@@ -158,7 +158,7 @@ export function Footer() {
   const now = HOUSES.filter((h) => h.group === 'now');
   return (
     <footer className="sitefoot">
-      <a className="sitefoot__up" href="#top" aria-label={t('Voltar ao topo')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7" /></svg></a>
+      <a className="sitefoot__up" href="#top" >{t('Voltar ao topo')}</a>
       <div className="sitefoot__cols">
         <div><h3>{t('Contactos')}</h3><p>Miguel Castro e Silva</p><p>{t('Cozinheiro e consultor')}</p><a href="#contactos">{t('Enviar mensagem')}</a></div>
         <div><h3>{t('Restaurantes')}</h3>{now.map((h) => <a key={h.id} href={"#/" + h.id}>{h.name}</a>)}</div>

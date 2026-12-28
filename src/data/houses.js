@@ -12,9 +12,9 @@ export const HOUSES = [
   {
     id: 'casario', group: 'now', name: 'Casario', place: 'Ribeira, Porto', logo: 'assets/img/logos/casario-preto.png',
     text: 'Desde 2018, a quatro mãos com José Guedes.',
-    cover: 'assets/img/restaurantes/casario.webp',
+    cover: 'assets/img/restaurantes/casario-rio.jpg', // fotos atualizadas da Melody (email de dez 2026)
     link: 'https://www.grancruzhouse.pt/restaurant',
-    hero: 'assets/img/hero-casas/casario.webp',
+    hero: 'assets/img/hero-casas/casario-rio.jpg', heroPos: '32% 50%',
     info: 'Praça da Ribeira, Viela do Buraco 19, Porto · +351 227 662 270',
     // dez 2026: pratos de 2022 a 2025 da pasta da Melody primeiro
     dishes: dishes('casario', [
@@ -44,9 +44,9 @@ export const HOUSES = [
   {
     id: 'gaia', group: 'now', name: 'deCastro Gaia', place: 'Vila Nova de Gaia', logo: 'assets/img/logos/decastro-preto.svg',
     text: 'No Espaço Porto Cruz, desde 2012.',
-    cover: 'assets/img/restaurantes/decastro-gaia.jpg',
+    cover: 'assets/img/restaurantes/decastro-gaia-2026.jpg',
     link: 'https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia',
-    hero: 'assets/img/hero-casas/gaia.jpg',
+    hero: 'assets/img/hero-casas/gaia-2026.jpg',
     info: 'Espaço Porto Cruz, Vila Nova de Gaia · +351 910 553 559',
     // dez 2026: pratos da pasta da Melody primeiro (2026, depois as fotos de 2015 de Jorge Simão)
     dishes: dishes('decastro-gaia', [
@@ -73,7 +73,7 @@ export const HOUSES = [
       ['de_castro_rosbife', 'Rosbife, frutos frescos'],
       ['de_castro_espagos_presunto', 'Espargo verde, presunto e gorgonzola'],
       ['de_castro_cog_ovo', 'Cogumelos com ovo escalfado e tosta'],
-      ['de_castro_pudim_alho_frances', 'Pudim de alho-francês, pão e molho de manteiga'],
+      ['de_castro_pudim_alho_frances', 'Pudim de alho-francês e pão, molho de manteiga'],
       ['deCastro_Gaia_03'], ['deCastro_Gaia_12'], ['deCastro_Gaia_13'], ['deCastro_Gaia_14'], ['deCastro_Gaia_15'],
       ['de_castro_tarte_queijo', 'Tarte de queijo no forno, conserva de fruta'],
       ['de_castro_leite_creme', 'Leite-creme “Gran Cruz” queimado com sorvete de tangerina'],
@@ -111,13 +111,14 @@ export const HOUSES = [
       ['MerRib_16', 'Lombelo de vitela em vinho tinto com puré de batata trufado'],
       ['MerRib_18', 'Coxa de pato no forno com feijão branco'],
       ['Mercado_Ribeira_05', 'Costela mendinha de vitela maronesa com arroz de forno'],
-      ['Mercado_Ribeira_04'],
+      ['Mercado_Ribeira_04', 'Lascas de bacalhau com batata-doce e espinafre'],
       ['MerRib_12', 'Bolo de chocolate sem farinha']
     ])
   },
   {
-    // Madeira: ainda sem fotos nem página, só a caixa "Em breve" (Melody, R0 e R1; data e parceiro no CV)
+    // Madeira: ainda sem página, só a caixa "Em breve" com o desenho do edifício (Melody, dez 2026)
     id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira', logo: 'assets/img/logos/decastro-sem-gaia-preto.svg',
+    cover: 'assets/img/restaurantes/funchal-desenho.jpg',
     text: 'Abertura prevista para abril de 2027, com a Justino’s Madeira Wine Company.',
     dishes: []
   },

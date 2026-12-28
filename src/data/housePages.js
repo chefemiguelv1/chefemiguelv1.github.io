@@ -18,7 +18,8 @@ export const HOUSE_PAGES = {
       ['Horário', 'Terça a sexta, 17h às 22h30 · Sábado, 12h30 às 22h30 · Domingo, 12h30 às 19h']
     ],
     story: C + 'casario/cas-chefs-1.jpg', // Miguel e José Guedes (pasta da Melody)
-    spaces: ['assets/img/projetos/eventos/ev-tarde-casario.jpg', C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/cas-chefs-2.jpg', C + 'casario/cas-equipa.jpg', C + 'casario/Casario_02.jpg']
+    spacesTitle: 'Galeria', // Melody 21 dez: não é só o espaço, também tem pessoas
+    spaces: [{ img: 'assets/img/projetos/eventos/ev-tarde-casario.jpg', cap: 'No Casario, com Jorge Dias, Elsa Couto e José Guedes' }, C + 'casario/casario-sala-2026.jpg', C + 'casario/Casario_01.jpg', C + 'casario/Casario_05.jpg', C + 'casario/cas-chefs-2.jpg', C + 'casario/cas-equipa.jpg', C + 'casario/Casario_02.jpg']
   },
   gaia: {
     theme: '#A4532C',
@@ -33,6 +34,7 @@ export const HOUSE_PAGES = {
       ['Email', 'decastrogaia@myportocruz.com'],
       ['Horário', 'Terça a sábado, 12h30 às 16h e 19h30 às 23h · Domingo, 12h30 às 16h']
     ],
+    story: 'assets/img/hero-casas/gaia.jpg',
     spaces: ['01', '02', '04', '05', '06', '07'].map((n) => C + 'decastro-gaia/deCastro_Gaia_' + n + '.jpg')
       .concat([C + 'decastro-gaia/gaia-edificio-1.jpg', C + 'decastro-gaia/gaia-edificio-2.jpg'])
       .concat([C + 'decastro-gaia/de_castro_espa_01.jpg', C + 'decastro-gaia/de_castro_espa_02.jpg'])

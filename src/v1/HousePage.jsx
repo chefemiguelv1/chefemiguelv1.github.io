@@ -24,8 +24,9 @@ export default function HousePage({ id }) {
   const sorted = [...h.dishes.filter((d) => d.name), ...h.dishes.filter((d) => !d.name)];
   const shown = all ? sorted : sorted.slice(0, 4);
   const plates = sorted.map((d) => ({ img: d.img, title: d.name, place }));
-  const spaces = p.spaces.map((img) => ({ img, title: h.name, place: h.place }));
-  const storyImg = p.story || p.spaces[0] || (sorted[4] || sorted[0]).img;
+  // a photo of the house can be just the file or { img, cap }
+  const spaces = p.spaces.map((s) => ({ img: s.img || s, cap: s.cap, title: s.cap || h.name, place: h.place }));
+  const storyImg = p.story || (spaces[0] || sorted[4] || sorted[0]).img;
   const spaceShown = moreSpace ? spaces : spaces.slice(0, 3);
   const address = (p.facts.find(([k]) => k === 'Morada') || [])[1];
   const facts = p.facts.length ? p.facts : [['Onde', h.place], ['Ano', h.years]].filter(([, v]) => v);
@@ -37,7 +38,7 @@ export default function HousePage({ id }) {
   return (
     <article className="hp">
       <section className="hero hp__hero">
-        <img className="hero__img" src={h.hero || h.cover} srcSet={srcset(h.hero || h.cover, true)} sizes="100vw" fetchPriority="high" alt={h.name} />
+        <img className="hero__img" src={h.hero || h.cover} srcSet={srcset(h.hero || h.cover, true)} sizes="100vw" fetchPriority="high" alt={h.name} style={h.heroPos ? { objectPosition: h.heroPos } : undefined} />
         <p className="label">{[KIND[h.group], h.place, h.years].filter(Boolean).map(t).join(' · ')}</p>
         <h1>{h.name}</h1>
         <div className="hp__btns">
@@ -89,12 +90,15 @@ export default function HousePage({ id }) {
 
       {spaces.length > 1 && (
         <section className="hp__space">
-          <h2>{t('O espaço')}</h2>
-          <div className="hp__strip">
+          <h2>{t(p.spacesTitle || 'O espaço')}</h2>
+          <div className="hp__strip hp__strip--caps">
             {spaceShown.map((s, i) => (
-              <button key={s.img} type="button" className="hp__zoom" onClick={() => open(spaces, i)} aria-label={t('Ampliar foto') + ' ' + (i + 1) + ', ' + h.name}>
-                <img src={sm(s.img)} alt="" loading="lazy" />
-              </button>
+              <figure key={s.img}>
+                <button type="button" className="hp__zoom" onClick={() => open(spaces, i)} aria-label={t('Ampliar foto') + ' ' + (i + 1) + ', ' + t(s.title)}>
+                  <img src={sm(s.img)} alt="" loading="lazy" />
+                </button>
+                {s.cap && <figcaption>{t(s.cap)}</figcaption>}
+              </figure>
             ))}
           </div>
           {spaces.length > 3 && (

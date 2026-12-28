@@ -82,6 +82,8 @@ function Site() {
     if (target) target.scrollIntoView(); else scrollTo({ top: 0, behavior: 'instant' });
     return startReveal();
   }, [house]);
+  // the bar (white or see-through) depends on the page just drawn, so ask it to look again
+  useEffect(() => { dispatchEvent(new Event('scroll')); }, [house]);
   useEffect(() => {
     document.title = house ? t(pageName(house)) + ' · Miguel Castro e Silva' : t('Miguel Castro e Silva · Cozinheiro');
   }, [house, t]);

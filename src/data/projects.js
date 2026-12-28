@@ -4,7 +4,8 @@ import { WINES, WINES_INTRO } from './wines.js';
 
 const P = 'assets/img/projetos/';
 const C = 'assets/img/casas/';
-const pics = (dir, list) => list.map(([f, cap]) => ({ img: dir + f + '.jpg', cap }));
+// [ficheiro, legenda, enquadramento na miniatura (opcional)]
+const pics = (dir, list) => list.map(([f, cap, pos]) => ({ img: dir + f + '.jpg', cap, pos }));
 
 export const PROJECTS = [
   {
@@ -69,13 +70,12 @@ export const PROJECTS = [
   },
   {
     id: 'tomate', name: 'Tomate Coração de Boi', line: 'Douro, 11 anos de festival',
-    text: 'Co-organizador e consultor do festival do tomate do Douro durante 11 anos.',
-    cover: P + 'tcb/tcb-livro-capa.jpg', coverFit: 'contain', hero: P + 'tcb/tcb-chef-prato.jpg',
+    text: 'Miguel faz parte do júri do concurso desde a primeira edição.',
+    cover: P + 'tcb/tcb-livro-capa.jpg', coverFit: 'contain', hero: P + 'tcb/tcb-celeste-pereira.jpg', heroPos: '45% 4%', heroLow: true, // Miguel e Celeste Pereira
     lead: 'A outra riqueza do Vale Mágico.',
     about: [
-      'Todos os verões, o Concurso do Tomate Coração de Boi do Douro junta produtores, cozinheiros e as gentes da região à volta do tomate das hortas do Douro.',
-      'Miguel foi co-organizador e consultor do festival durante 11 anos, desde a primeira edição, e o chef residente do concurso.',
-      'Nos 10 anos do concurso saiu o livro “Tomate Coração de Boi do Douro”, com quatro receitas e um testemunho seu: pasta de beringela e tomate, raia frita com milhos de tomate, bacalhau com tomate e grão-de-bico, e tiborna de tomate.'
+      // texto da Melody (email de dez 2026): o crédito é da Celeste Pereira
+      'Miguel faz parte do júri desde a primeira edição e é apoiante do empenho de Celeste Pereira, uma das fundadoras, em dar continuidade ao evento.'
     ],
     story: P + 'tcb/tcb-livro-capa.jpg', storyFit: 'contain',
     testimony: {
@@ -88,19 +88,19 @@ export const PROJECTS = [
       ]
     },
     docs: [['Ler o testemunho no livro', 'assets/projetos/tcb-testemunho.pdf'], ['Ver as quatro receitas', 'assets/projetos/tcb-receitas.pdf']],
-    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
+    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026', '50% 8%'], ['tcb-2026-melody', 'No Tomate Coração de Boi 2026, com Melody Rae e clientes', '50% 30%'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
   },
   {
     id: 'vista-alegre', name: 'Vista Alegre', line: 'Louça para restauração, 2006',
     text: 'A linha Gourmet, desenhada em parceria com a equipa de design da Vista Alegre.',
-    cover: P + 'vista-alegre/vista-alegre-prato.jpg', hero: P + 'vista-alegre/vista-alegre-prato.jpg',
+    cover: P + 'vista-alegre/vista-alegre-prato.jpg', // a montra inteira em cima, sem cortes (Melody 21 dez: ver o Miguel à esquerda e o prato à direita)
+    heroFull: P + 'vista-alegre/vista-alegre-montra-full.jpg',
     lead: 'A linha Gourmet.',
     about: [
       'Em 2006 Miguel Castro e Silva desenhou com a equipa de design da Vista Alegre uma linha de louça para restauração, o Gourmet.',
       'Formas contemporâneas, pensadas para servir bem cada prato e para a apresentação da cozinha à mesa.'
     ],
-    // a montra inteira, em grande, por cima do texto (Melody 21 dez: ver a foto toda)
-    story: P + 'vista-alegre/vista-alegre-montra-full.jpg', storyWide: true,
+    story: P + 'vista-alegre/vista-alegre-prato.jpg',
     photos: []
   }
 ];
@@ -121,14 +121,19 @@ export const EVENTS = [
     ['ev-pacheca', 'Evento na Quinta da Pacheca'],
     ['ev-seixo', 'Evento na Quinta do Seixo'],
     ['ev-ventozelo', 'Evento na Quinta de Ventozelo'],
+    ['ev-ventozelo-melody', 'Evento na Quinta de Ventozelo, com Melody Rae', '50% 12%'],
     ['ev-jantar-ventozelo', 'Jantar especial na Quinta de Ventozelo'],
     ['ev-trofeu-portugal', 'Júri do Troféu Portugal'],
     ['ev-ferrugem', 'No Ferrugem, com Renato Cunha'],
     ['ev-casario-pb', 'No Casario']
   ]),
+  // Jantar Essência: um prato por fotografia, em vez das duas montagens com três pratos cortados
+  { img: C + 'decastro-gaia/gaia-2015-ourico.jpg', cap: 'Ouriço do mar e ovo, Jantar Essência' },
+  { img: C + 'decastro-gaia/gaia-2015-bacalhau.jpg', cap: 'Bacalhau com mão de vitela, Jantar Essência' },
+  { img: C + 'decastro-gaia/gaia-2015-risotto.jpg', cap: 'Risotto de cogumelos, Jantar Essência' },
+  { img: 'assets/img/pratos/galeria/essencia-carne.jpg', cap: 'Jantar Essência' },
+  { img: 'assets/img/pratos/galeria/essencia-sobremesa.jpg', cap: 'Jantar Essência' },
   ...pics(I, [
-    ['MCS_Ideias_Soltas_08', 'Jantar Essência'],
-    ['MCS_Ideias_Soltas_09', 'Jantar Essência'],
     ['MCS_Ideias_Soltas_10_A', 'Patanisca com enguia assada e mel, Última Ceia, Canal História'],
     ['MCS_Ideias_Soltas_10_B', 'Truta salmonada com laranja e funcho, Última Ceia, Canal História'],
     ['MCS_Ideias_Soltas_10_C', 'Codorniz recheada, Última Ceia, Canal História'],

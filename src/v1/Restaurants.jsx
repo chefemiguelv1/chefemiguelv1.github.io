@@ -20,7 +20,7 @@ export default function Restaurants() {
   const Soon = ({ h }) => (
     <div className="house house--soon">
       <div className="house__img soon" aria-hidden="true">
-        <span className="soon__year">2027</span>
+        {h.cover && <img className="soon__draw" src={h.cover} alt="" loading="lazy" />}
         <span className="soon__mid">
           <span className="soon__word">{t('Em breve')}</span>
           {h.logo && <img className="soon__logo" src={h.logo} alt="" loading="lazy" />}

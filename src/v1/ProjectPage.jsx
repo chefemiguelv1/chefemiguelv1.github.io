@@ -18,17 +18,26 @@ export default function ProjectPage({ id }) {
 
   return (
     <article className="hp hp--proj">
-      <section className={'hero hp__hero' + (p.logo ? ' hp__hero--logo' : '')}>
-        {!p.logo && <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} />}
+      {/* heroFull: a very wide picture, shown whole on white under the name instead of filling the screen */}
+      {p.heroFull ? (
+        <section className="hp__top">
+          <p className="label">{t('Projeto')} · {t(p.line)}</p>
+          <h1>{t(p.name)}</h1>
+          <button type="button" className="hp__zoom" onClick={() => open([{ img: p.heroFull, title: p.name }], 0)} aria-label={t('Ampliar') + ': ' + t(p.name)}>
+            <img src={p.heroFull} srcSet={srcset(p.heroFull, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} />
+          </button>
+        </section>
+      ) : <section className={'hero hp__hero' + (p.logo ? ' hp__hero--logo' : '') + (p.heroLow ? ' hp__hero--low' : '')}>
+        {!p.logo && <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} style={p.heroPos ? { objectPosition: p.heroPos } : undefined} />}
         <p className="label">{t('Projeto')} · {t(p.line)}</p>
         <h1>{t(p.name)}</h1>
         {p.link && <div className="hp__btns"><a className="hpb hpb--ghost" href={p.link} target="_blank" rel="noopener">{t(p.linkText)}</a></div>}
-      </section>
+      </section>}
 
-      <section className={'hp__story' + (p.storyWide ? ' hp__story--wide' : '')}>
+      <section className="hp__story">
         {p.logo
           ? <div className="hp__logobox"><img src={p.logo} alt={t(p.name)} /></div>
-          : <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes={p.storyWide ? '100vw' : '(max-width: 960px) 100vw, 45vw'} alt={t(p.name)} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />}
+          : <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes="(max-width: 960px) 100vw, 45vw" alt={t(p.name)} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />}
         <div>
           <h2>{t(p.lead)}</h2>
           {p.about.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}
@@ -70,7 +79,7 @@ export default function ProjectPage({ id }) {
             {photos.map((f, i) => (
               <figure key={f.img}>
                 <button type="button" className="hp__zoom" onClick={() => open(items, i)} aria-label={t('Ampliar') + ': ' + t(f.cap || p.name)}>
-                  <img src={sm(f.img)} alt="" loading="lazy" />
+                  <img src={sm(f.img)} alt="" loading="lazy" style={f.pos ? { objectPosition: f.pos } : undefined} />
                 </button>
                 {f.cap && <figcaption>{t(f.cap)}</figcaption>}
               </figure>

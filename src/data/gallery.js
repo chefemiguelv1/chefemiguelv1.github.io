@@ -1,5 +1,7 @@
 // Gallery (Melody, 21 dez 2026): only food, no people and no spaces, with every dish photo
-// on the site: the signature dishes, the dishes of each restaurant, Ventozelo and the event dishes.
+// we have: signature dishes, the dishes of each restaurant, Ventozelo, the cantinas, the events and
+// the "Flores & gallery" folder she sent. Each photo once: the Bull & Bear montages are out because
+// their dishes are already here one by one, and so are the photos that repeat a Lumni dish.
 import { HOUSES } from './houses.js';
 import { EVENTS } from './projects.js';
 
@@ -26,7 +28,8 @@ const ORDER = ['now', 'archive', 'out'];
 const HOUSE_DISHES = HOUSES
   .filter((h) => ORDER.includes(h.group))
   .sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group))
-  .flatMap((h) => h.dishes.map((d) => ({ img: d.img, title: d.name || h.name, place: d.name ? h.name : '' })));
+  .flatMap((h) => h.dishes.map((d) => ({ img: d.img, title: d.name || h.name, place: d.name ? h.name : '' })))
+  .filter((g) => !/bull-bear\//.test(g.img));
 
 const VENTOZELO = [
   [PJ + 'ventozelo/vz-pickles.jpg', 'Pickles feitos com os legumes da horta'],
@@ -34,16 +37,46 @@ const VENTOZELO = [
   [PJ + 'ventozelo/vz-assado-vitela.jpg', 'Assado de vitela'],
   [PJ + 'ventozelo/vz-cabrito.jpg', 'Cabrito com arroz de forno'],
   [C + 'cantina-ventozelo/Cantina_de_Ventozelo_01.jpg', 'Ensopada de bacalhau com grão e beringelada'],
-  [C + 'cantina-ventozelo/Cantina_Ventozelo_Almoco_Alcatra-Barosa-Arroz-Tomate.jpg', 'Alcatra barrosã']
-].map(([img, name]) => ({ img, title: name, place: 'Quinta de Ventozelo' }));
+  [A + 'pratos/galeria/ventozelo-peixe-forno.jpg', '']
+].map(([img, name]) => ({ img, title: name || 'Quinta de Ventozelo', place: name ? 'Quinta de Ventozelo' : '' }));
+
+// dishes from Melody's "Flores & gallery" folder and others that were not on the site; only the
+// names that came with the photos are used
+const G = A + 'pratos/galeria/';
+const EXTRA = [
+  [G + 'flores-arroz-negro.jpg', 'deCastro Flores'],
+  [G + 'flores-milho-frito.jpg', 'deCastro Flores'],
+  [G + 'bacalhau.jpg', 'Bacalhau'],
+  [G + 'barbo.jpg', 'Barbo'],
+  [G + 'favas.jpg', 'Favas'],
+  [G + 'pato.jpg', 'Pato'],
+  [G + 'ameijoas-feijao.jpg', 'Amêijoas com feijão-manteiga'],
+  [G + 'pudim-peixe.jpg', 'Pudim de peixe'],
+  [G + 'raia-frita.jpg', 'Raia frita'],
+  [G + 'mercado-petiscos.jpg', ''],
+  [G + 'mercado-arroz.jpg', ''],
+  [G + 'mel.jpg', ''],
+  [G + 'leite-creme-figos.jpg', 'Leite-creme com figos e pinhões', 'Casario'],
+  [C + 'casario/Casario_robalo.jpg', 'Robalo', 'Casario'],
+  [C + 'casario/Casario_vieira_acafrao.jpg', 'Vieira com açafrão', 'Casario'],
+  [C + 'time-out-market/MerRib_13.jpg', 'Toucinho do céu', 'Time Out Market'],
+  [C + 'time-out-market/Mercado_Ribeira_06.jpg', 'Bolo de chocolate sem farinha', 'Time Out Market'],
+  [C + 'time-out-market/Mercado_Ribeira_08.jpg', 'Bacalhau à Brás', 'Time Out Market'],
+  [G + 'essencia-carne.jpg', 'Jantar Essência'],
+  [G + 'essencia-sobremesa.jpg', 'Jantar Essência'],
+  // from the 2016 book (the picture that came out of its preview, without the person)
+  [G + 'livro-raia.jpg', 'Na Cozinha de Miguel Castro e Silva', 'Fotografias de Jorge Simão'],
+  [G + 'livro-enchido.jpg', 'Na Cozinha de Miguel Castro e Silva', 'Fotografias de Jorge Simão'],
+  ...['001', '004', '005', '006', '007', '008', '009', '1', '3'].map((n) => [C + 'cantina-incomum/MCS_Cantina_' + n + '.jpg', 'Projeto Cantina'])
+].map(([img, title, place]) => ({ img, title, place: place || '' }));
 
 // event dishes: the Ideias Soltas photos and the dishes moved from the restaurants
 const EVENT_DISHES = EVENTS
-  .filter((e) => /ideias-soltas\/MCS_Ideias_Soltas_(0[1-7]|1[01]_)|gaia-2015-maca/.test(e.img))
+  .filter((e) => /ideias-soltas\/MCS_Ideias_Soltas_(0[12456]|1[01]_)|gaia-2015-maca/.test(e.img))
   .map((e) => ({ img: e.img, title: e.cap, place: '' }));
 
 const seen = new Set();
-export const GALLERY = [...SIGNATURE, ...HOUSE_DISHES, ...VENTOZELO, ...EVENT_DISHES]
+export const GALLERY = [...SIGNATURE, ...HOUSE_DISHES, ...VENTOZELO, ...EXTRA, ...EVENT_DISHES]
   .filter((g) => !seen.has(g.img) && seen.add(g.img));
 
 // Films. The biography (cut, without the photo at 1:20) plays from the site; the others are on

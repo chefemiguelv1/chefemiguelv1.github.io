@@ -49,7 +49,7 @@ export default function Wines() {
           {shown.map((e, i) => (
             <figure key={e.img}>
               <button type="button" className={'hp__zoom' + (e.video ? ' events__film' : '')} onClick={() => open(items, i)} aria-label={t(e.video ? 'Ver o filme' : 'Ampliar') + ': ' + t(e.cap)}>
-                <img src={sm(e.img)} alt="" loading="lazy" />
+                <img src={sm(e.img)} alt="" loading="lazy" style={e.pos ? { objectPosition: e.pos } : undefined} />
                 {e.video && <i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></i>}
               </button>
               <figcaption>{t(e.cap)}</figcaption>

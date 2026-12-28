@@ -274,6 +274,40 @@ main.is-sub > section { display: none !important; }
 }
 .lb__film video { width: 100%; height: 100%; background: #000; }
 
-/* Projetos: a wide picture shown whole above the text (Vista Alegre) */
-.hp .hp__story.hp__story--wide { grid-template-columns: 1fr; }
-.hp .hp__story--wide > img { aspect-ratio: auto; object-fit: contain; border-radius: 0; max-width: 1400px; margin: 0 auto; }
+/* Projetos: a very wide picture shown whole at the top, on white (Vista Alegre) */
+.hp .hp__top { padding-top: clamp(7rem, 11vw, 9.5rem); padding-bottom: 0; background: #fff; }
+.hp .hp__top h1 { margin: .9rem 0 clamp(1.6rem, 3vw, 2.6rem); font: 500 clamp(2.4rem, 5.4vw, 5rem)/1 var(--serif); letter-spacing: -.03em; color: var(--fg); }
+.hp .hp__top .hp__zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.hp .hp__top img { display: block; width: 100%; height: auto; }
+
+/* Email da Melody (dez 2026) */
+/* Funchal: the drawing of the building at the foot of the "Em breve" card */
+.house--soon .soon .soon__draw { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 852/639; object-fit: cover; opacity: 1; }
+.house--soon:hover .soon .soon__draw { transform: none; }
+/* sizes follow the card (cqw), so "Em breve" / "Coming soon" stays on one line above the drawing */
+.house--soon .house__img.soon { container-type: inline-size; }
+.house--soon .soon .soon__mid { margin-bottom: 0; align-self: start; padding-top: 21cqw; gap: 3cqw; }
+.house--soon .soon .soon__word { font-size: 13cqw; white-space: nowrap; }
+.house--soon .soon .soon__logo { width: 34cqw; }
+@media (max-width: 760px) { .house--soon .soon .soon__tag { top: .6rem; left: .6rem; padding: .4rem .6rem; font-size: .5rem; } .house--soon .soon .soon__mid { padding-top: 24cqw; } .house--soon .soon .soon__logo { display: none; } }
+
+/* Prémios: three per row, so each picture has room to be seen */
+.press .prizes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.6rem; }
+.press .prizes li.has-img { padding-right: 180px; min-height: calc(160px + 2.4rem); }
+.press .prizes li.has-img .prizes__img { width: 160px; height: 160px; right: 0; }
+.press .prizes .prizes__img--logo img { padding: 14px; }
+@media (max-width: 1200px) { .press .prizes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) {
+  .press .prizes { grid-template-columns: 1fr; }
+  .press .prizes li.has-img { padding-right: 150px; min-height: calc(130px + 2rem); }
+  .press .prizes li.has-img .prizes__img { width: 130px; height: 130px; }
+}
+
+/* the fixed "Voltar" button sits at the bottom left: keep the name and the buttons of the photo above it */
+@media (min-width: 761px) { .hp .hp__hero { padding-bottom: 6.6rem; } }
+/* a standing photo whose heads reach the top: on the phone it starts under the white bar */
+@media (max-width: 760px) {
+  .hp .hp__hero--low .hero__img { top: 64px; height: calc(100% - 64px); object-position: 50% 0; }
+  .hp .hp__top { padding-top: 6.6rem; }
+}
+.hp .hp__top + .hp__story { padding-top: clamp(2.4rem, 6vw, 5rem); }
