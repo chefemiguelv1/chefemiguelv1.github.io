@@ -41,10 +41,10 @@ export const HOUSES = [
       ['cas-barriga-bisaro', 'Barriga de porco bísaro, couve', { pos: '50% 90%' }],
       ['cas-novilho-legumes', 'Novilho, legumes assados e molho de vinho'],
       ['Casario_06_prato', 'Robalo & Lagostim com arroz de açafrão e limão'],
-      ['cas-panqueca', 'Panqueca com maçã caramelizada', SWEET],
       ['Casario_leite_creme', 'Leite-creme de anis e laranja, amêndoa e figo', SWEET],
       ['Casario_tartelete_choco', 'Tartelete de chocolate com frutos tropicais', SWEET],
-      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate', SWEET]
+      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate', SWEET],
+      ['cas-panqueca', 'Panqueca com maçã caramelizada', SWEET] // a última de todas (Melody, resposta de 31 dez)
     ])
   },
   {
