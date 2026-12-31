@@ -62,20 +62,15 @@
 .wines .collab { display: block; margin-top: 0; padding-top: 0; border-top: 0; }
 .wines .collab ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* Restaurante em breve: o logo, o ano em contorno por trás e a etiqueta */
-.house--soon .house__img.soon { position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
-.house--soon .soon .soon__year { position: absolute; left: 0; right: 0; bottom: -.14em; padding: 0; border: 0; border-radius: 0; text-align: center;
-  font: 500 clamp(6rem, 12vw, 11rem)/1 var(--serif); letter-spacing: -.02em; text-transform: none; color: transparent; -webkit-text-stroke: 1px rgba(17, 17, 16, .16); }
-.house--soon .soon .soon__mid, .house--soon .soon .soon__word { padding: 0; border: 0; border-radius: 0; background: none; text-transform: none; }
-.house--soon .soon .soon__mid { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.1rem; width: 100%; margin-bottom: 14%; }
-.house--soon .soon .soon__word { font: 500 clamp(2.6rem, 3.6vw, 3.6rem)/1 var(--serif); color: var(--fg); letter-spacing: -.01em; }
-.house--soon .soon .soon__logo { position: relative; width: 66%; max-width: 230px; aspect-ratio: auto; object-fit: contain; opacity: .9; }
-.house--soon .soon .soon__tag { position: absolute; top: 1rem; left: 1rem; display: inline-flex; align-items: center; gap: .55rem; padding: .6rem .95rem;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font: 600 .62rem/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--fg); }
-.house--soon .soon .soon__tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg); animation: soonPulse 1.8s ease-in-out infinite; }
-@keyframes soonPulse { 50% { opacity: .25; } }
-@media (prefers-reduced-motion: reduce) { .house--soon .soon .soon__tag::before { animation: none; } }
-.house--soon:hover .soon .soon__logo { transform: none; }
+/* Restaurante em breve (deCastro Funchal): o logótipo grande e "Em breve" pequeno por cima do desenho do edifício,
+   que ocupa três quintos do cartão (Melody, 31 dez). Tudo em percentagem ou pela largura do ecrã, sem unidades do
+   próprio cartão. */
+.house--soon .house__img.soon { position: relative; display: block; overflow: hidden; border: 1px solid var(--line); background: var(--bg); }
+.house--soon .soon .soon__draw { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 852/639; object-fit: cover; opacity: 1; }
+.house--soon .soon .soon__mid { position: absolute; inset: 0 0 60%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(.45rem, 1vw, 1rem); padding: 4% 0 0; border: 0; border-radius: 0; }
+.house--soon .soon .soon__logo { width: 78%; height: auto; aspect-ratio: auto; object-fit: contain; opacity: 1; }
+.house--soon .soon .soon__word { padding: 0; border: 0; border-radius: 0; font: 500 clamp(.8rem, 1.35vw, 1.3rem)/1 var(--sans); letter-spacing: 0; text-transform: none; color: var(--fg); }
+.house--soon:hover .soon img { transform: none; }
 
 /* Livros: a capa abre a pré-visualização */
 .shelf__open { position: relative; }
@@ -107,12 +102,11 @@
 .press .clips figcaption small { font-size: .8rem; color: var(--muted); }
 .press .clips figcaption span { flex-basis: 100%; margin-top: .4rem; text-decoration: underline; text-underline-offset: .45em; text-decoration-thickness: 1px; font: 700 .62rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--fg); }
 
-/* Galeria: fotos inteiras em filas da mesma altura, do claro para o escuro */
+/* Galeria: fotos inteiras em filas da mesma altura, do claro para o escuro (o lugar de cada uma vem de wall.js) */
 .gallery .gbar { align-items: flex-end; margin-bottom: clamp(1.4rem, 2.5vw, 2rem); }
 .gallery .gbar .subhead { margin: 0; }
-.gwall { display: flex; flex-wrap: wrap; gap: 10px; }
-.gwall::after { content: ""; flex-grow: 999; }
-.gwall__shot { --h: clamp(150px, 18vw, 250px); flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--h)); aspect-ratio: var(--r); padding: 0; border: 0; background: var(--card); overflow: hidden; cursor: zoom-in; }
+.gwall { position: relative; }
+.gwall__shot { position: absolute; padding: 0; border: 0; background: var(--card); overflow: hidden; cursor: zoom-in; }
 .gwall__shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s; }
 .gwall__shot:hover img { transform: scale(1.04); }
 .gallery .films { margin-top: 0; }
@@ -142,8 +136,6 @@
   .wines .collab ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 600px) {
-  .gwall { gap: 6px; }
-  .gwall__shot { --h: 104px; }
   .cform__row { grid-template-columns: 1fr; }
   .wines .collab ul { grid-template-columns: 1fr; }
   .afilm__sound { left: 10px; bottom: 10px; }
@@ -233,6 +225,8 @@ main.is-sub > section { display: none !important; }
 .path__pic { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .path__list .path__pic img { display: block; width: 100%; aspect-ratio: 4/3; }
 .path__list .path__pic img.path__logo { padding: 10px 6px; }
+/* books and the 2021 award: standing pictures, as large as the photos of the other years (Melody, 31 dez) */
+.path__list .path__pic img.path__tall { width: auto; max-width: 100%; height: 260px; aspect-ratio: auto; margin: 0 auto; }
 @media (max-width: 1100px) {
   .path__list > li { grid-template-columns: 7rem 1fr 200px; grid-template-areas: "y t pic" "y items pic"; row-gap: .6rem; }
   .path__list > li > b { grid-area: y; }
@@ -240,10 +234,12 @@ main.is-sub > section { display: none !important; }
   .path__list > li > .path__items { grid-area: items; }
   .path__list > li > .path__pic, .path__list > li > .path__nopic { grid-area: pic; }
   .path__list .path__pic img { display: block; filter: none; }
+  .path__list .path__pic img.path__tall { height: 216px; }
 }
 @media (max-width: 600px) {
   .path__list > li { grid-template-columns: 1fr; grid-template-areas: "y" "t" "items" "pic"; }
   .path__list > li > .path__pic { width: min(100%, 340px); margin-top: .5rem; }
+  .path__list .path__pic img.path__tall { height: 350px; margin: 0; }
   .path__list > li > .path__nopic { display: none; }
 }
 
@@ -274,6 +270,23 @@ main.is-sub > section { display: none !important; }
 }
 .lb__film video { width: 100%; height: 100%; background: #000; }
 
+/* Eventos: the dishes, under the name of the event they were served at (Melody, 31 dez) */
+.events__dishes { margin-top: clamp(3rem, 5vw, 4.5rem); }
+.events__dishes h4 { margin: 0 0 1.3rem; font: 600 clamp(1.15rem, 1.6vw, 1.4rem)/1.2 var(--sans); color: var(--fg); }
+
+/* Páginas dos restaurantes: morada, telefone, email e horário em colunas alinhadas (Melody, 31 dez). Com quatro
+   informações ocupam a linha toda e os botões passam para baixo. Com três, o horário fica com a largura de que precisa. */
+.hp__info dd a { white-space: nowrap; }
+.hp__hours { display: block; }
+.hp .hp__info dl.is-three { display: grid; grid-template-columns: minmax(170px, 1fr) auto auto; }
+.hp .hp__info dl.is-four { flex: 1 1 100%; display: grid; grid-template-columns: minmax(200px, 1fr) auto auto auto; }
+.hp .hp__info dl.is-three > div:last-child, .hp .hp__info dl.is-four > div:last-child { padding-right: 0; }
+@media (max-width: 1100px) {
+  .hp .hp__info dl.is-four { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.8rem; }
+  .hp .hp__info dl.is-four > div:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 600px) { .hp .hp__info dl.is-three, .hp .hp__info dl.is-four { grid-template-columns: minmax(0, 1fr); row-gap: 1.4rem; } }
+
 /* Projetos: a very wide picture shown whole at the top, on white (Vista Alegre) */
 .hp .hp__top { padding-top: clamp(7rem, 11vw, 9.5rem); padding-bottom: 0; background: #fff; }
 .hp .hp__top h1 { margin: .9rem 0 clamp(1.6rem, 3vw, 2.6rem); font: 500 clamp(2.4rem, 5.4vw, 5rem)/1 var(--serif); letter-spacing: -.03em; color: var(--fg); }
@@ -281,16 +294,6 @@ main.is-sub > section { display: none !important; }
 .hp .hp__top img { display: block; width: 100%; height: auto; }
 
 /* Email da Melody (dez 2026) */
-/* Funchal: the drawing of the building at the foot of the "Em breve" card */
-.house--soon .soon .soon__draw { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; aspect-ratio: 852/639; object-fit: cover; opacity: 1; }
-.house--soon:hover .soon .soon__draw { transform: none; }
-/* sizes follow the card (cqw), so "Em breve" / "Coming soon" stays on one line above the drawing */
-.house--soon .house__img.soon { container-type: inline-size; }
-.house--soon .soon .soon__mid { margin-bottom: 0; align-self: start; padding-top: 21cqw; gap: 3cqw; }
-.house--soon .soon .soon__word { font-size: 13cqw; white-space: nowrap; }
-.house--soon .soon .soon__logo { width: 34cqw; }
-@media (max-width: 760px) { .house--soon .soon .soon__tag { top: .6rem; left: .6rem; padding: .4rem .6rem; font-size: .5rem; } .house--soon .soon .soon__mid { padding-top: 24cqw; } .house--soon .soon .soon__logo { display: none; } }
-
 /* Prémios: three per row, so each picture has room to be seen */
 .press .prizes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 1.6rem; }
 .press .prizes li.has-img { padding-right: 180px; min-height: calc(160px + 2.4rem); }
@@ -326,4 +329,3 @@ main.is-sub > section { display: none !important; }
 .hero__play { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .hero__play:hover .pmark { transform: scale(1.06); }
 .hero__play:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
-.hero--wait h1 { pointer-events: none; }

@@ -72,7 +72,7 @@ export function Hero() {
 
   const label = t(sound ? 'Desligar som' : 'Ativar som');
   return (
-    <section className={'hero hero--video' + (fit ? ' hero--fit' : '') + (wait ? ' hero--wait' : '')}>
+    <section className={'hero hero--video' + (fit ? ' hero--fit' : '')}>
       <div className="hero__frame">
         <video
           ref={video}
@@ -110,21 +110,27 @@ export function Chef() {
       </figure>
       <div className="chef__body">
         <div className="chef__text">
-          {/* Bio curta do CV novo (PT v4 e EN v3, última página), com os países que a Melody juntou a 10 dez */}
+          {/* Bio curta do CV novo (PT v4 e EN v3, última página), com os países que a Melody juntou a 10 dez
+              e os parágrafos que ela pediu a 31 dez */}
           {en
-            ? ['bio1', 'bio2', 'bio3', 'bio4'].map((k) => <p key={k}>{t(k)}</p>)
+            ? ['bio1', 'bio2', 'bio3', 'bio4', 'bio5', 'bio6', 'bio7', 'bio8', 'bio9'].map((k) => <p key={k}>{t(k)}</p>)
             : <>
           <p>Miguel Castro e Silva nasceu no Porto em 1961. Antes da cozinha houve a música, primeiro o piano e depois o baixo, e a vela. Estudou na Alemanha, sem concluir, e foi nas cozinhas de Munique, depois de um curso de cozinha no Algarve, que aprendeu o rigor do ofício. De volta ao Porto, trabalhou cinco anos no setor têxtil.</p>
-          <p>Em 1992 abriu o primeiro restaurante, a Quinta do Vales, na Maia. Seguiram-se o Restaurante do Miguel, na Foz, em 1994, e o Bull &amp; Bear, no edifício da Bolsa do Porto, em 1997: 3 Sóis no guia Repsol, Garfo de Ouro do Expresso e um dos 25 melhores restaurantes da Europa para o Financial Times. Desde 2003 cria os seus próprios lotes de vinho, no Douro, no Dão e em Portalegre.</p>
-          <p>Em 2009 mudou-se para Lisboa e abriu o deCastro, cozinha de petiscos portugueses que deu origem a outras casas, em Gaia, na Praça das Flores e no Time Out Market, e ao LESS, no Príncipe Real. Em 2017 abriu o Lumni e, em 2018, o Casario, no Porto, com o chef José Guedes. Hoje a sua cozinha está no Casario, no deCastro Gaia e no Time Out Market, e em abril de 2027 abre o deCastro Funchal, com a Justino’s Madeira Wine Company.</p>
-          <p>Pioneiro do sous vide em Portugal, é consultor na restauração coletiva e hospitalar. Cozinheiro do Ano pela Academia Portuguesa de Gastronomia, recebeu o prémio de carreira David Lopes Ramos em 2017 e o Prémio Especial Cutipol da Mesa Marcada em 2021. Levou a cozinha portuguesa à Hungria, ao Brasil, à Bélgica, à China, ao Reino Unido, a Itália, a França, à Alemanha, a Espanha, a Doha, a Hong Kong e a Macau.</p>
+          <p>Em 1992 abriu o primeiro restaurante, a Quinta do Vales, na Maia. Seguiram-se o Restaurante do Miguel, na Foz, em 1994, e o Bull &amp; Bear, no edifício da Bolsa do Porto, em 1997: 3 Sóis no guia Repsol, Garfo de Ouro do Expresso e um dos 25 melhores restaurantes da Europa para o Financial Times.</p>
+          <p>Desde 2003 cria os seus próprios lotes de vinho, no Douro, no Dão e em Portalegre.</p>
+          <p>Em 2009 mudou-se para Lisboa e abriu o deCastro, cozinha de petiscos portugueses que deu origem a outras casas, em Gaia, na Praça das Flores e no Time Out Market, e ao LESS, no Príncipe Real.</p>
+          <p>Em 2017 abriu o Lumni e, em 2018, o Casario, no Porto, com o chef José Guedes.</p>
+          <p>Hoje a sua cozinha está no Casario, no deCastro Gaia e no Time Out Market, e em abril de 2027 abre o deCastro Funchal, com a Justino’s Madeira Wine Company.</p>
+          <p>Pioneiro do sous vide em Portugal, é consultor na restauração coletiva e hospitalar.</p>
+          <p>Cozinheiro do Ano pela Academia Portuguesa de Gastronomia, recebeu o prémio de carreira David Lopes Ramos em 2017 e o Prémio Especial Cutipol da Mesa Marcada em 2021.</p>
+          <p>Levou a cozinha portuguesa à Hungria, ao Brasil, à Bélgica, à China, ao Reino Unido, a Itália, a França, à Alemanha, a Espanha, a Doha, a Hong Kong e a Macau.</p>
             </>}
         </div>
         <div className="facts">
           <div><b>1992</b><span>{t('Primeiro restaurante')}</span></div>
-          <div><b>3</b><span>{t('Casas abertas hoje')}</span></div>
+          <div><b>3+5</b><span>{t('Restaurantes + cantinas abertos hoje')}</span></div>
           <div><b>4</b><span>{t('Livros publicados')}</span></div>
-          <div><b>2017</b><span>{t('Prémio de carreira')}</span></div>
+          <div><b>2017</b><span>{t('Primeiro prémio de carreira')}</span></div>
         </div>
       </div>
     </section>

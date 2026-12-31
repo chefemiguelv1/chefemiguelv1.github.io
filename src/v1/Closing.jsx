@@ -166,7 +166,7 @@ export function Footer() {
         <div><h3>{t('Informação legal')}</h3><a href="privacidade.html">{t('Política de privacidade')}</a><a href="cookies.html">{t('Política de cookies')}</a><a href="termos.html">{t('Termos de utilização')}</a><a href="termos.html#litigios">{t('Resolução de litígios')}</a><a href="https://www.livroreclamacoes.pt" {...out}>{t('Livro de Reclamações')}</a></div>
         <div><h3>{t('Seguir')}</h3><a href={INSTAGRAM} {...out}>Instagram</a></div>
       </div>
-      <p className="sitefoot__copy">{t('© 2026 Miguel Castro e Silva. Todos os direitos reservados.')}<span className="sitefoot__credit">{t('Música do filme:')} “Dreams Become Real”, {t('de Kevin MacLeod')} (<a href="https://incompetech.com" {...out}>incompetech.com</a>), {t('licença')} <a href={en ? 'https://creativecommons.org/licenses/by/3.0/' : 'https://creativecommons.org/licenses/by/3.0/deed.pt'} {...out}>CC BY 3.0</a>.</span></p>
+      <p className="sitefoot__copy">{t('© 2026 Miguel Castro e Silva. Todos os direitos reservados.')}<span className="sitefoot__credit">{t('Coordenado por: Melody Rae, da MLiving - Notas Originais')}</span><span className="sitefoot__credit">{t('Música do filme:')} “Dreams Become Real”, {t('de Kevin MacLeod')} (<a href="https://incompetech.com" {...out}>incompetech.com</a>), {t('licença')} <a href={en ? 'https://creativecommons.org/licenses/by/3.0/' : 'https://creativecommons.org/licenses/by/3.0/deed.pt'} {...out}>CC BY 3.0</a>.</span></p>
       <div className="sitefoot__badge">
         <MawebsTag />
       </div>

@@ -1,11 +1,12 @@
 import { sm } from '../img.js';
-import { useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { TIMELINE, BOOKS, AWARDS, CLIPS } from '../data/content.js';
 import { GALLERY, FILMS } from '../data/gallery.js';
 import { useLightbox } from '../lightbox.jsx';
 import { useLang } from '../i18n.jsx';
 import AutoFilm from './AutoFilm.jsx';
 import { LIGHT } from '../data/galleryLight.js';
+import { wall } from '../wall.js';
 
 // Melody (21 dez): bigger pictures, shown on phones too, and each one opens in the lightbox.
 export function Path() {
@@ -29,7 +30,7 @@ export function Path() {
             <ul className="path__items">{s.items.map((x) => <li key={x}>{t(x)}</li>)}</ul>
             {s.img
               ? <button type="button" className="path__pic" onClick={() => zoom(pics, pics.findIndex((x) => x.img === s.img))} aria-label={t('Ampliar') + ': ' + s.y + ', ' + t(s.t)}>
-                  <img className={s.logo ? 'path__logo' : s.fit ? 'path__fit' : undefined} src={sm(s.img)} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
+                  <img className={s.logo ? 'path__logo' : s.fit ? 'path__fit' : s.tall ? 'path__tall' : undefined} src={sm(s.img)} alt="" loading="lazy" style={s.pos ? { objectPosition: s.pos } : undefined} />
                 </button>
               : <span className="path__nopic" />}
           </li>
@@ -108,19 +109,38 @@ export function Press() {
   );
 }
 
-const light = (g) => (LIGHT[g.img] ? LIGHT[g.img][0] : -1);
-const ratio = (g) => (LIGHT[g.img] ? LIGHT[g.img][1] : 1);
+// every photo with its brightness and its shape, from the lightest to the darkest
+const PHOTOS = GALLERY
+  .map((g) => ({ ...g, light: LIGHT[g.img] ? LIGHT[g.img][0] : -1, r: LIGHT[g.img] ? LIGHT[g.img][1] : 1 }))
+  .sort((a, b) => b.light - a.light);
 
-// Gallery: "Fotos", a wall of whole dish photos (rows of the same height) that goes from the
-// lightest photo to the darkest; then "Vídeos", one under the other (Melody, 21 dez).
+// the width of an element; before it is on the page (or while it is hidden), the width it will have
+function useWidth(ref) {
+  const [width, setWidth] = useState(() => Math.floor(document.documentElement.clientWidth - 2 * Math.min(72, Math.max(20, innerWidth * 0.045))));
+  useLayoutEffect(() => {
+    const read = () => { const w = Math.floor(ref.current.getBoundingClientRect().width); if (w) setWidth(w); };
+    read();
+    const watch = new ResizeObserver(read);
+    watch.observe(ref.current);
+    return () => watch.disconnect();
+  }, [ref]);
+  return width;
+}
+
+// Gallery: "Fotos", a wall of whole dish photos that goes from the lightest photo to the darkest;
+// then "Vídeos", one under the other (Melody, 21 dez).
 export function Gallery() {
   const [more, setMore] = useState(false);
   const open = useLightbox();
   const { t } = useLang();
+  const box = useRef(null);
+  const width = useWidth(box);
   const FIRST = 14;
-  const photos = [...GALLERY].sort((a, b) => light(b) - light(a));
-  const shown = more ? photos : photos.slice(0, FIRST);
-  const items = photos.map((g) => ({ img: g.img, title: g.title, place: g.place }));
+  const plan = useMemo(() => wall(PHOTOS, width, Math.min(290, Math.max(140, width * 0.26)), width < 560 ? 6 : 10), [width]);
+  // closed, it ends with a complete row
+  const last = more ? plan.rows[plan.rows.length - 1] : plan.rows.find((x) => x.end >= FIRST);
+  const shown = PHOTOS.slice(0, last.end);
+  const items = PHOTOS.map((g) => ({ img: g.img, title: g.title, place: g.place }));
   const toggle = () => {
     if (more) document.getElementById('galeria')?.scrollIntoView({ behavior: 'smooth' });
     setMore(!more);
@@ -134,17 +154,20 @@ export function Gallery() {
       <div className="gbar">
         <h3 className="subhead subhead--first">{t('Fotos')}</h3>
       </div>
-      <div className="gwall">
-        {shown.map((g, i) => (
-          <button type="button" key={g.img} className="gwall__shot" style={{ '--r': ratio(g) }} onClick={() => open(items, i)} aria-label={t('Ampliar') + (g.title ? ': ' + t(g.title) : '')}>
-            <img src={sm(g.img)} alt="" loading="lazy" />
-          </button>
-        ))}
+      <div className="gwall" ref={box} style={{ height: last.bottom }}>
+        {shown.map((g, i) => {
+          const { x, y, w, h } = plan.boxes[i];
+          return (
+            <button type="button" key={g.img} className="gwall__shot" style={{ left: x, top: y, width: w, height: h }} onClick={() => open(items, i)} aria-label={t('Ampliar') + (g.title ? ': ' + t(g.title) : '')}>
+              <img src={sm(g.img)} alt="" loading="lazy" />
+            </button>
+          );
+        })}
       </div>
-      {photos.length > FIRST && (
+      {PHOTOS.length > FIRST && (
         <div className="path__more">
           <button type="button" onClick={toggle} aria-expanded={more}>
-            {more ? t('Mostrar menos') : t('Ver todas as fotos') + ' (' + photos.length + ')'}
+            {more ? t('Mostrar menos') : t('Ver todas as fotos') + ' (' + PHOTOS.length + ')'}
           </button>
         </div>
       )}

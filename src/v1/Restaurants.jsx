@@ -22,10 +22,9 @@ export default function Restaurants() {
       <div className="house__img soon" aria-hidden="true">
         {h.cover && <img className="soon__draw" src={h.cover} alt="" loading="lazy" />}
         <span className="soon__mid">
-          <span className="soon__word">{t('Em breve')}</span>
           {h.logo && <img className="soon__logo" src={h.logo} alt="" loading="lazy" />}
+          <span className="soon__word">{t('Em breve')}</span>
         </span>
-        <span className="soon__tag">{t('Abril 2027')}</span>
       </div>
       <h3>{h.name}</h3>
       <p>{t(line(h))}</p>

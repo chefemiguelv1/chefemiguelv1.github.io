@@ -18,8 +18,15 @@ export default function ProjectPage({ id }) {
 
   return (
     <article className="hp hp--proj">
-      {/* heroFull: a very wide picture, shown whole on white under the name instead of filling the screen */}
-      {p.heroFull ? (
+      {/* a brand (NOSTERessencia): its logo at the top instead of the name, then the text in the centre (Melody, 31 dez).
+          heroFull: a very wide picture, shown whole on white under the name instead of filling the screen */}
+      {p.logo ? (
+        <section className="hp__brandpage">
+          <h1><img src={p.logo} alt={t(p.name)} /></h1>
+          <h2>{t(p.lead)}</h2>
+          {p.about.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}
+        </section>
+      ) : p.heroFull ? (
         <section className="hp__top">
           <p className="label">{t('Projeto')} · {t(p.line)}</p>
           <h1>{t(p.name)}</h1>
@@ -27,23 +34,21 @@ export default function ProjectPage({ id }) {
             <img src={p.heroFull} srcSet={srcset(p.heroFull, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} />
           </button>
         </section>
-      ) : <section className={'hero hp__hero' + (p.logo ? ' hp__hero--logo' : '') + (p.heroLow ? ' hp__hero--low' : '')}>
-        {!p.logo && <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} style={p.heroPos ? { objectPosition: p.heroPos } : undefined} />}
+      ) : <section className={'hero hp__hero' + (p.heroLow ? ' hp__hero--low' : '')}>
+        <img className="hero__img" src={p.hero} srcSet={srcset(p.hero, true)} sizes="100vw" fetchPriority="high" alt={t(p.name)} style={p.heroPos ? { objectPosition: p.heroPos } : undefined} />
         <p className="label">{t('Projeto')} · {t(p.line)}</p>
         <h1>{t(p.name)}</h1>
         {p.link && <div className="hp__btns"><a className="hpb hpb--ghost" href={p.link} target="_blank" rel="noopener">{t(p.linkText)}</a></div>}
       </section>}
 
-      <section className="hp__story">
-        {p.logo
-          ? <div className="hp__logobox"><img src={p.logo} alt={t(p.name)} /></div>
-          : <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes="(max-width: 960px) 100vw, 45vw" alt={t(p.name)} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />}
+      {!p.logo && <section className="hp__story">
+        <img className={p.storyFit ? 'hp__story--fit' : ''} src={story} srcSet={srcset(story)} sizes="(max-width: 960px) 100vw, 45vw" alt={t(p.name)} loading="lazy" style={p.storyPos ? { objectPosition: p.storyPos } : undefined} />
         <div>
           <h2>{t(p.lead)}</h2>
           {p.about.map((x) => <p key={x.slice(0, 24)}>{t(x)}</p>)}
           {p.quote && <blockquote>“{t(p.quote)}”<cite>Miguel Castro e Silva</cite></blockquote>}
         </div>
-      </section>
+      </section>}
 
       {p.testimony && (
         <section className="hp__testimony">

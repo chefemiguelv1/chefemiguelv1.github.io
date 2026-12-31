@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { sm } from '../img.js';
 import { useLightbox } from '../lightbox.jsx';
-import { PROJECTS, EVENTS, EVENT_FILMS } from '../data/projects.js';
+import { PROJECTS, EVENTS, EVENT_FILMS, EVENT_DISHES } from '../data/projects.js';
 import { useLang } from '../i18n.jsx';
 
 // Projetos e Eventos (dez 2026, replaces the Vinhos section): the continuous projects, each
 // with its own page (#/id), then the events with Melody's captions. The event film sits with
-// the photos (Melody, 21 dez); the collaborations came out.
+// the photos (Melody, 21 dez); the collaborations came out. Under them, the dishes of each event
+// with the name of the event (Melody, 31 dez).
 export default function Wines() {
   const open = useLightbox();
   const { t } = useLang();
@@ -62,6 +63,24 @@ export default function Wines() {
           </button>
         </div>
 
+        {EVENT_DISHES.map((e) => {
+          const plates = e.dishes.map((d) => ({ img: d.img, title: d.cap || e.name, place: d.cap ? e.name : '' }));
+          return (
+            <div className="events__dishes" key={e.name}>
+              <h4>{t(e.name)}</h4>
+              <div className="events__grid">
+                {e.dishes.map((d, i) => (
+                  <figure key={d.img}>
+                    <button type="button" className="hp__zoom" onClick={() => open(plates, i)} aria-label={t('Ampliar') + ': ' + t(d.cap || e.name)}>
+                      <img src={sm(d.img)} alt="" loading="lazy" />
+                    </button>
+                    {d.cap && <figcaption>{t(d.cap)}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
 
     </section>

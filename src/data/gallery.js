@@ -3,7 +3,7 @@
 // the "Flores & gallery" folder she sent. Each photo once: the Bull & Bear montages are out because
 // their dishes are already here one by one, and so are the photos that repeat a Lumni dish.
 import { HOUSES } from './houses.js';
-import { EVENTS } from './projects.js';
+import { EVENT_DISHES } from './projects.js';
 
 const A = 'assets/img/';
 const S = A + 'pratos/assinatura/';
@@ -61,9 +61,6 @@ const EXTRA = [
   [C + 'casario/Casario_vieira_acafrao.jpg', 'Vieira com açafrão', 'Casario'],
   [C + 'time-out-market/MerRib_13.jpg', 'Toucinho do céu', 'Time Out Market'],
   [C + 'time-out-market/Mercado_Ribeira_06.jpg', 'Bolo de chocolate sem farinha', 'Time Out Market'],
-  [C + 'time-out-market/Mercado_Ribeira_08.jpg', 'Bacalhau à Brás', 'Time Out Market'],
-  [G + 'essencia-carne.jpg', 'Jantar Essência'],
-  [G + 'essencia-sobremesa.jpg', 'Jantar Essência'],
   // from the 2016 book, without the person
   // from the picture that was in the 2001 book by mistake: it is the cover photo of the 2007 one (Melody, 21 dez)
   [G + 'food-cogumelos.jpg', 'The Food & Cooking of Portugal'],
@@ -74,14 +71,23 @@ const EXTRA = [
   ...['001', '004', '005', '006', '007', '008', '009', '1', '3'].map((n) => [C + 'cantina-incomum/MCS_Cantina_' + n + '.jpg', 'Projeto Cantina'])
 ].map(([img, title, place]) => ({ img, title, place: place || '' }));
 
-// event dishes: the Ideias Soltas photos and the dishes moved from the restaurants
-const EVENT_DISHES = EVENTS
-  .filter((e) => /ideias-soltas\/MCS_Ideias_Soltas_(0[12456]|1[01]_)|gaia-2015-maca/.test(e.img))
-  .map((e) => ({ img: e.img, title: e.cap, place: '' }));
+// the dishes of the events, with the name of the event
+const FROM_EVENTS = EVENT_DISHES.flatMap((e) => e.dishes.map((d) => ({ img: d.img, title: d.cap || e.name, place: d.cap ? e.name : '' })));
 
-const seen = new Set();
-export const GALLERY = [...SIGNATURE, ...HOUSE_DISHES, ...VENTOZELO, ...EXTRA, ...EVENT_DISHES]
-  .filter((g) => !seen.has(g.img) && seen.add(g.img));
+// Melody (31 dez): dishes the gallery showed twice. These photos stay only on the restaurant pages.
+const TWICE = [
+  C + 'less/MCS_LESS_07.jpg',
+  C + 'decastro-gaia/de_castro_bacalhau_bras.jpg',
+  C + 'decastro-gaia/gaia-toucinho.jpg',
+  C + 'time-out-market/tom-toucinho-ceu.jpg'
+];
+// Melody (31 dez): the sardines bigger than the rest, the wraps smaller (see wall.js)
+const SIZE = { [S + 'sardinhas.jpg']: 'big', [C + 'cantina-incomum/MCS_Cantina_004.jpg']: 'small' };
+
+const seen = new Set(TWICE);
+export const GALLERY = [...SIGNATURE, ...HOUSE_DISHES, ...VENTOZELO, ...EXTRA, ...FROM_EVENTS]
+  .filter((g) => !seen.has(g.img) && seen.add(g.img))
+  .map((g) => ({ ...g, size: SIZE[g.img] }));
 
 // Films. The biography (cut, without the photo at 1:20) plays from the site; the others are on
 // YouTube. "Peixe em Lisboa" is with the event photos. The interview opens the Imprensa section.

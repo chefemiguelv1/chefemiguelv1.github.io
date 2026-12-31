@@ -9,7 +9,7 @@ const KIND = { now: 'Restaurante', project: 'Projeto', archive: 'Casa anterior',
 
 // A page for each restaurant (#/id), the same layout for all of them:
 // the photo from the restaurant's own site, then where it is and how to book,
-// the dishes, the story and the space.
+// the story, the dishes and the space (the story comes before the dishes: Melody, 31 dez).
 export default function HousePage({ id }) {
   const open = useLightbox();
   const { t } = useLang();
@@ -20,8 +20,9 @@ export default function HousePage({ id }) {
   const now = h.group === 'now';
   const place = h.name + ' · ' + h.place;
 
-  // named dishes first, so the four on show always have a name under them
-  const sorted = [...h.dishes.filter((d) => d.name), ...h.dishes.filter((d) => !d.name)];
+  // named dishes first, so the four on show always have a name under them; desserts always last
+  const rank = (d) => (d.sweet ? 2 : d.name ? 0 : 1);
+  const sorted = [...h.dishes].sort((a, b) => rank(a) - rank(b));
   const shown = all ? sorted : sorted.slice(0, 4);
   const plates = sorted.map((d) => ({ img: d.img, title: d.name, place }));
   // a photo of the house can be just the file or { img, cap }
@@ -33,7 +34,9 @@ export default function HousePage({ id }) {
 
   const toDishes = () => document.getElementById('pratos').scrollIntoView({ behavior: 'smooth' });
   const value = (k, v) => k === 'Telefone' ? <a href={'tel:' + v.replace(/\s/g, '')}>{v}</a>
-    : k === 'Email' ? <a href={'mailto:' + v}>{v}</a> : t(v);
+    : k === 'Email' ? <a href={'mailto:' + v}>{v}</a>
+    // uma linha por grupo de dias; "12h30 às 16h" nunca parte a meio
+    : k === 'Horário' ? t(v).replace(/(\d\S*) (às|to) (?=\d)/g, '$1\u00a0$2\u00a0').split(' · ').map((x) => <span key={x} className="hp__hours">{x}</span>) : t(v);
 
   return (
     <article className="hp">
@@ -48,7 +51,7 @@ export default function HousePage({ id }) {
       </section>
 
       <section className="hp__info">
-        <dl>
+        <dl className={{ 3: 'is-three', 4: 'is-four' }[facts.length]}>
           {facts.map(([k, v]) => <div key={k}><dt>{t(k)}</dt><dd>{value(k, v)}</dd></div>)}
         </dl>
         {(h.link || address) && (
@@ -56,25 +59,6 @@ export default function HousePage({ id }) {
             {h.link && <a className="hpb" href={h.link} target="_blank" rel="noopener">{t(now ? 'Reservar mesa' : 'Visitar site')}</a>}
             {address && <a className="hpb" href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address)} target="_blank" rel="noopener">{t('Como chegar')}</a>}
           </div>
-        )}
-      </section>
-
-      <section className="hp__menu" id="pratos">
-        <h2>{t('Pratos')}</h2>
-        <div className="hp__plates">
-          {shown.map((d, i) => (
-            <figure key={d.img}>
-              <button type="button" className="hp__zoom" onClick={() => open(plates, i)} aria-label={t('Ampliar') + ': ' + t(d.name || h.name)}>
-                <img src={sm(d.img)} alt="" loading="lazy" />
-              </button>
-              {d.name && <figcaption>{t(d.name)}</figcaption>}
-            </figure>
-          ))}
-        </div>
-        {sorted.length > 4 && (
-          <button className="hpb hp__all" onClick={() => setAll(!all)}>
-            {all ? t('Mostrar menos') : t('Ver todos os pratos') + ' (' + sorted.length + ')'}
-          </button>
         )}
       </section>
 
@@ -87,6 +71,25 @@ export default function HousePage({ id }) {
           {p.quote && <blockquote>“{t(p.quote)}”<cite>Miguel Castro e Silva</cite></blockquote>}
         </div>
       </section>}
+
+      <section className="hp__menu" id="pratos">
+        <h2>{t('Pratos')}</h2>
+        <div className="hp__plates">
+          {shown.map((d, i) => (
+            <figure key={d.img}>
+              <button type="button" className="hp__zoom" onClick={() => open(plates, i)} aria-label={t('Ampliar') + ': ' + t(d.name || h.name)}>
+                <img src={sm(d.img)} alt="" loading="lazy" style={d.pos ? { objectPosition: d.pos } : undefined} />
+              </button>
+              {d.name && <figcaption>{t(d.name)}</figcaption>}
+            </figure>
+          ))}
+        </div>
+        {sorted.length > 4 && (
+          <button className="hpb hp__all" onClick={() => setAll(!all)}>
+            {all ? t('Mostrar menos') : t('Ver todos os pratos') + ' (' + sorted.length + ')'}
+          </button>
+        )}
+      </section>
 
       {spaces.length > 1 && (
         <section className="hp__space">

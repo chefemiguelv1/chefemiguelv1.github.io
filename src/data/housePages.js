@@ -35,9 +35,9 @@ export const HOUSE_PAGES = {
       ['Horário', 'Terça a sábado, 12h30 às 16h e 19h30 às 23h · Domingo, 12h30 às 16h']
     ],
     story: 'assets/img/hero-casas/gaia.jpg',
-    spaces: ['01', '02', '04', '05', '06', '07'].map((n) => C + 'decastro-gaia/deCastro_Gaia_' + n + '.jpg')
-      .concat([C + 'decastro-gaia/gaia-edificio-1.jpg', C + 'decastro-gaia/gaia-edificio-2.jpg'])
-      .concat([C + 'decastro-gaia/de_castro_espa_01.jpg', C + 'decastro-gaia/de_castro_espa_02.jpg'])
+    // Melody 31 dez: as duas do edifício fecham a lista. Faltam 4 fotos novas dela, que entram antes dessas.
+    spaces: ['deCastro_Gaia_01', 'deCastro_Gaia_05', 'deCastro_Gaia_06', 'deCastro_Gaia_07', 'de_castro_espa_01', 'de_castro_espa_02', 'gaia-edificio-1', 'gaia-edificio-2']
+      .map((n) => C + 'decastro-gaia/' + n + '.jpg')
   },
   tom: {
     theme: '#C8102E',

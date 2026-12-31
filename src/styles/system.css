@@ -80,8 +80,6 @@ main > section:not(.hero), main > article > section:not(.hero):not(.hp__back) { 
 .chef__play { color: #111; }
 .chef__play i { background: #111; }
 .film__img i { background: rgba(17, 17, 16, .72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.house--soon .house__img { border-color: var(--line); background: transparent; }
-.house--soon .house__img span { color: var(--muted); border-color: var(--line); }
 .gstrip__shot { background: var(--card); }
 .faq__list, .prizes, .facts, .awards { border-top-color: var(--fg); }
 

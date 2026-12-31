@@ -4,8 +4,11 @@
 
 const C = 'assets/img/casas/';
 
+// Each dish: [file, name, more]. "more" is SWEET for a dessert (desserts close every list: Melody,
+// 31 dez) or { pos } to frame the round picture.
+const SWEET = { sweet: true };
 function dishes(dir, list) {
-  return list.map(([file, name]) => ({ img: C + dir + '/' + file + '.jpg', name: name || '' }));
+  return list.map(([file, name, more]) => ({ img: C + dir + '/' + file + '.jpg', name: name || '', ...more }));
 }
 
 export const HOUSES = [
@@ -27,18 +30,21 @@ export const HOUSES = [
       ['cas-2022-lollipop', 'Lollipop de lula e camarão'],
       ['cas-2023-beterraba', 'Beterraba'],
       ['cas-polvo', 'Polvo'],
-      ['cas-panqueca', 'Panqueca com maçã caramelizada'],
       ['Casario_polvo_agriao', 'Polvo com batata doce e agrião'],
       ['Casario_rodovalho', 'Rodovalho com arroz de algas'],
       ['Casario_terrina_sapateira', 'Terrina de sapateira e maçã verde'],
       ['Casario_novilho', 'Novilho com molho à marrar e gratinado de batata'],
       ['Casario_04', 'Vitela barrosã com ensopado de grão e trompetas'],
-      ['Casario_07', 'Puré de batata trufado com gema, espargo e queijo dos Açores · Lollipop de lula e camarão · Carpaccio de novilho'],
-      ['Casario_08', 'Barriga de porco bísaro, couve · Novilho, legumes assados e molho de vinho · Bacalhau à Gomes de Sá'],
-      ['Casario_leite_creme', 'Leite-creme de anis e laranja, amêndoa e figo'],
-      ['Casario_tartelete_choco', 'Tartelete de chocolate com frutos tropicais'],
-      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate'],
-      ['Casario_06_prato']
+      // Melody 31 dez: das duas montagens de três pratos saíram o lollipop e o bacalhau; cada prato tem agora a sua foto
+      ['cas-pure-trufado', 'Puré de batata trufado com gema, espargo e queijo dos Açores', { pos: '50% 40%' }],
+      ['cas-carpaccio', 'Carpaccio de novilho'],
+      ['cas-barriga-bisaro', 'Barriga de porco bísaro, couve', { pos: '50% 90%' }],
+      ['cas-novilho-legumes', 'Novilho, legumes assados e molho de vinho'],
+      ['Casario_06_prato', 'Robalo & Lagostim com arroz de açafrão e limão'],
+      ['cas-panqueca', 'Panqueca com maçã caramelizada', SWEET],
+      ['Casario_leite_creme', 'Leite-creme de anis e laranja, amêndoa e figo', SWEET],
+      ['Casario_tartelete_choco', 'Tartelete de chocolate com frutos tropicais', SWEET],
+      ['Casario_09', 'Pudim Abade de Priscos · Mil-folhas de maçã assada com creme mascarpone · Mousse de chocolate', SWEET]
     ])
   },
   {
@@ -48,18 +54,11 @@ export const HOUSES = [
     link: 'https://www.espacoportocruz.pt/espaco/restaurante-decastro-gaia',
     hero: 'assets/img/hero-casas/gaia-2026.jpg',
     info: 'Espaço Porto Cruz, Vila Nova de Gaia · +351 910 553 559',
-    // dez 2026: pratos da pasta da Melody primeiro (2026, depois as fotos de 2015 de Jorge Simão)
+    // dez 2026: pratos da pasta da Melody primeiro. Os três de 2015 são do Jantar Essência: estão nos Eventos (Melody 31 dez)
     dishes: dishes('decastro-gaia', [
       ['gaia-2026-arroz-camarao', 'Arroz de camarão e açafrão'],
       ['gaia-costela', 'Costela mendinha com milhos e couve'],
       ['gaia-lula', 'Lula'],
-      ['gaia-pudim-mel', 'Pudim de mel, requeijão e compota de abóbora'],
-      ['gaia-gratinado-maca', 'Gratinado de maçã com molho de baunilha'],
-      ['gaia-tarte-tatin', 'Tarte tatin de figo'],
-      ['gaia-toucinho', 'Toucinho do céu'],
-      ['gaia-2015-ourico', 'Ouriço do mar e ovo'],
-      ['gaia-2015-bacalhau', 'Bacalhau com mão de vitela e compota de Porto'],
-      ['gaia-2015-risotto', 'Risotto de cogumelos'],
       ['de_castro_arroz_marisco', 'Arroz de marisco'],
       ['de_castro_camarao_alho', 'Camarão com malagueta e alho'],
       ['de_castro_bacalhau_bras', 'Bacalhau à Brás'],
@@ -74,10 +73,14 @@ export const HOUSES = [
       ['de_castro_espagos_presunto', 'Espargo verde, presunto e gorgonzola'],
       ['de_castro_cog_ovo', 'Cogumelos com ovo escalfado e tosta'],
       ['de_castro_pudim_alho_frances', 'Pudim de alho-francês e pão, molho de manteiga'],
-      ['deCastro_Gaia_03'], ['deCastro_Gaia_12'], ['deCastro_Gaia_13'], ['deCastro_Gaia_14'], ['deCastro_Gaia_15'],
-      ['de_castro_tarte_queijo', 'Tarte de queijo no forno, conserva de fruta'],
-      ['de_castro_leite_creme', 'Leite-creme “Gran Cruz” queimado com sorvete de tangerina'],
-      ['de_castro_bolo_choco', 'Bolo de chocolate sem farinha, pralinê de avelã']
+      ['deCastro_Gaia_03'], ['deCastro_Gaia_12'], ['deCastro_Gaia_13'], ['deCastro_Gaia_14'],
+      ['gaia-pudim-mel', 'Pudim de mel, requeijão e compota de abóbora', SWEET],
+      ['gaia-gratinado-maca', 'Gratinado de maçã com molho de baunilha', SWEET],
+      ['gaia-tarte-tatin', 'Tarte tatin de figo', SWEET],
+      ['gaia-toucinho', 'Toucinho do céu', SWEET],
+      ['de_castro_tarte_queijo', 'Tarte de queijo no forno, conserva de fruta', SWEET],
+      ['de_castro_leite_creme', 'Leite-creme “Gran Cruz” queimado com sorvete de tangerina', SWEET],
+      ['de_castro_bolo_choco', 'Bolo de chocolate sem farinha, pralinê de avelã', SWEET]
     ])
   },
   {
@@ -97,7 +100,6 @@ export const HOUSES = [
       ['tom-perna-frango', 'Perna de frango assada'],
       ['tom-tartaro-atum', 'Tártaro de atum'],
       ['tom-iscas-bacalhau', 'Iscas de bacalhau com milhos de tomate'],
-      ['tom-toucinho-ceu', 'Toucinho do céu'],
       ['MCS_Mercado_TO_2025_03_lombo_bacalhau', 'Lombo de bacalhau fresco com feijoca'],
       ['MCS_Mercado_TO_2025_01_lula', 'Lula grelhada e arroz negro, molho de manteiga'],
       ['MCS_Mercado_TO_2025_04_vitela', 'Vitela em vinho tinto com puré de batata trufado'],
@@ -112,12 +114,13 @@ export const HOUSES = [
       ['MerRib_18', 'Coxa de pato no forno com feijão branco'],
       ['Mercado_Ribeira_05', 'Costela mendinha de vitela maronesa com arroz de forno'],
       ['Mercado_Ribeira_04', 'Lascas de bacalhau com batata-doce e espinafre'],
-      ['MerRib_12', 'Bolo de chocolate sem farinha']
+      ['tom-toucinho-ceu', 'Toucinho do céu', SWEET],
+      ['MerRib_12', 'Bolo de chocolate sem farinha', SWEET]
     ])
   },
   {
     // Madeira: ainda sem página, só a caixa "Em breve" com o desenho do edifício (Melody, dez 2026)
-    id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira', logo: 'assets/img/logos/decastro-sem-gaia-preto.svg',
+    id: 'funchal', group: 'soon', name: 'deCastro Funchal', place: 'Funchal, Madeira', logo: 'assets/img/logos/decastro-curto.svg',
     cover: 'assets/img/restaurantes/funchal-desenho.jpg',
     text: 'Abertura prevista para abril de 2027, com a Justino’s Madeira Wine Company.',
     dishes: []
@@ -130,7 +133,7 @@ export const HOUSES = [
       ['BB_002', 'Filetes de sardinha marinados · Salada tépida de lulas · Tártaro de carapau'],
       ['BB_003', 'Arroz de robalo e amêijoas · Terrina de polvo · Robalo marinado'],
       ['BB_004', 'Risotto de rúcula e berbigão · Bacalhau assado e migas de poejo · Garoupa com uvas'],
-      ['BB_005_pratos', 'Pudim, mel, requeijão e compota de abóbora · Gratinado de maçã com molho de baunilha']
+      ['BB_005_pratos', 'Pudim, mel, requeijão e compota de abóbora · Gratinado de maçã com molho de baunilha', SWEET]
     ])
   },
   {
@@ -145,7 +148,7 @@ export const HOUSES = [
       ['Largo_006', 'Risotto de bacalhau'],
       ['Largo_007', 'Risotto de cepes e morilles'],
       ['Largo_008', 'Magret e risotto de espargos verdes'],
-      ['Largo_009_mousse', 'Mousse de chocolate']
+      ['Largo_009_mousse', 'Mousse de chocolate', SWEET]
     ])
   },
   {
@@ -162,8 +165,8 @@ export const HOUSES = [
       ['MCS_LESS_04', 'Tártaro de robalo com pesto de beterraba e noz'],
       ['MCS_LESS_05', 'Arroz de açafroa e limão com vieira e ovas avruga'],
       ['MCS_LESS_06', 'Lulas salteadas'],
-      ['MCS_LESS_08', 'Marquise de chocolate · Mousse de chocolate'],
-      ['MCS_LESS_02', 'Mil-folhas de maçã assada com creme mascarpone']
+      ['MCS_LESS_08', 'Marquise de chocolate · Mousse de chocolate', SWEET],
+      ['MCS_LESS_02', 'Mil-folhas de maçã assada com creme mascarpone', SWEET]
     ])
   },
   {
@@ -172,16 +175,26 @@ export const HOUSES = [
     text: 'Restaurante aberto em 2017.',
     noStory: true, // Melody 21 dez: sai a última coluna (prato com o texto)
     cover: C + 'lumni/lumni-vieiras.jpg',
-    dishes: dishes('lumni', [
-      ['lumni-vieiras', 'Vieiras com açafrão'],
-      ['lumni-linguado-carabineiro', 'Linguado com carabineiro'],
-      ['lumni-linguado-vieira', 'Linguado com vieira'],
-      ['lumni-bacalhau', 'Bacalhau com mão de vitela'],
-      ['lumni-tartaro', 'Tártaro de tomate coração-de-boi'],
-      ['lumni-xerem', 'Xerém de berbigão'],
-      ['lumni-mousse', 'Mousse de chocolate a 0 ºC'],
-      ['lumni-eat-art']
-    ])
+    dishes: [
+      ...dishes('lumni', [
+        ['lumni-vieiras', 'Vieiras com açafrão'],
+        ['lumni-linguado-carabineiro', 'Linguado com carabineiro'],
+        ['lumni-linguado-vieira', 'Linguado e vieira com molho de alho-francês'],
+        ['lumni-bacalhau', 'Bacalhau com mão de vitela'],
+        ['lumni-tartaro', 'Tártaro de tomate coração-de-boi'],
+        ['lumni-xerem', 'Xerém de berbigão']
+      ]),
+      // Melody 31 dez: seis pratos que estavam nos Eventos e são do Lumni. O sexto, o linguado e vieira,
+      // é a mesma fotografia que já estava aqui em cima e ficou com o nome completo.
+      ...dishes('ideias-soltas', [
+        ['MCS_Ideias_Soltas_01', 'Rodovalho com arroz de lingueirão'],
+        ['MCS_Ideias_Soltas_02', 'Lula recheada com toucinho alentejano'],
+        ['MCS_Ideias_Soltas_04', 'Bife do lombo com espinafres e queijo da serra'],
+        ['MCS_Ideias_Soltas_05', 'Risotto de rúcula com berbigão'],
+        ['MCS_Ideias_Soltas_06', 'Borrego em duas texturas com ensopado alentejano']
+      ]),
+      ...dishes('lumni', [['lumni-eat-art'], ['lumni-mousse', 'Mousse de chocolate a 0 ºC', SWEET]])
+    ]
   },
   {
     // dez 2026: sai das casas anteriores (já está no Percurso). A página #/decastro continua a abrir.
@@ -197,9 +210,9 @@ export const HOUSES = [
       ['deCastro_12', 'Raia de alhada'],
       ['deCastro_11', 'Pernil de borrego com ensopado de grão'],
       ['deCastro_01', 'Pica-pau de vitela'],
-      ['deCastro_07', 'Toucinho do céu'],
-      ['deCastro_08', 'Tartelete de chocolate branco com framboesas'],
-      ['deCastro_09', 'Pão de ló com compota de limão']
+      ['deCastro_07', 'Toucinho do céu', SWEET],
+      ['deCastro_08', 'Tartelete de chocolate branco com framboesas', SWEET],
+      ['deCastro_09', 'Pão de ló com compota de limão', SWEET]
     ])
   }
 ];

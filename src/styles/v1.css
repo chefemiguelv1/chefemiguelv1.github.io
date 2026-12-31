@@ -106,7 +106,7 @@ body.locked { overflow: hidden; }
 .projects .label { color: rgba(242,237,228,.55); }
 .projects .label .n, .projects .title em { color: var(--sand); }
 .projects .head__aside { color: rgba(242,237,228,.6); }
-.houses { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1.25rem, 2vw, 2rem); }
+.houses { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.25rem, 2vw, 2rem); }
 .house { background: none; border: 0; padding: 0; text-align: left; color: inherit; }
 .house__img { overflow: hidden; }
 .house img { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform .6s, opacity .3s; opacity: .55; }
@@ -266,7 +266,7 @@ body.locked { overflow: hidden; }
   .bar__burger { display: inline-flex; }
   .chef, .contact, .press__top, .collab { grid-template-columns: 1fr; }
   .chef__photo { position: static; }
-  .houses { grid-template-columns: 1fr 1fr; }
+  .houses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .collab ul { grid-template-columns: 1fr 1fr; }
   .clips { grid-template-columns: repeat(3, 1fr); }
   .grid { grid-template-columns: repeat(2, 1fr); }

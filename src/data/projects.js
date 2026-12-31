@@ -22,7 +22,8 @@ export const PROJECTS = [
     photos: [
       { img: P + 'cantina/cantina-worten.jpg', cap: 'Cantina Worten' },
       ...pics(C + 'cantina-incomum/', [['MCS_Cantina_002', 'Cantina Sonae, Maia'], ['MCS_Cantina_8', 'Cantina Worten'], ['MCS_Cantina_003', 'Copa da Cantina Worten']]),
-      ...pics(C + 'cantina-incomum/', [['MCS_Cantina_001'], ['MCS_Cantina_005'], ['MCS_Cantina_006'], ['MCS_Cantina_007'], ['MCS_Cantina_004'], ['MCS_Cantina_009'], ['MCS_Cantina_1'], ['MCS_Cantina_3'], ['MCS_Cantina_008']])
+      // os bolos e as sobremesas no fim (Melody 31 dez)
+      ...pics(C + 'cantina-incomum/', [['MCS_Cantina_005'], ['MCS_Cantina_006'], ['MCS_Cantina_007'], ['MCS_Cantina_004'], ['MCS_Cantina_009'], ['MCS_Cantina_1'], ['MCS_Cantina_001'], ['MCS_Cantina_3'], ['MCS_Cantina_008']])
     ]
   },
   {
@@ -88,7 +89,7 @@ export const PROJECTS = [
       ]
     },
     docs: [['Ler o testemunho no livro', 'assets/projetos/tcb-testemunho.pdf'], ['Ver as quatro receitas', 'assets/projetos/tcb-receitas.pdf']],
-    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026', '50% 8%'], ['tcb-2026-melody', 'No Tomate Coração de Boi 2026, com Melody Rae e clientes', '50% 30%'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
+    photos: pics(P + 'tcb/', [['tcb-2026-chef', 'Tomate Coração de Boi 2026', '50% 0%'], ['tcb-2026-melody', 'No Tomate Coração de Boi 2026, com Melody Rae e clientes', '50% 30%'], ['tcb-2025-mesa', 'Os tomates a concurso, 2025'], ['tcb-2024-tomates', 'Os tomates a concurso, 2024'], ['tcb-chef-prato', 'Um prato do chef, no Douro'], ['tcb-celeste', 'Tomate coração de boi'], ['tcb-2018', 'Tomate Coração de Boi 2018'], ['tcb-2017-juri', 'No júri do concurso, 2017']])
   },
   {
     id: 'vista-alegre', name: 'Vista Alegre', line: 'Louça para restauração, 2006',
@@ -105,52 +106,55 @@ export const PROJECTS = [
   }
 ];
 
-// Eventos: as fotos da Melody com as legendas dela, o lançamento do livro do Club Portuense
-// e o que antes estava em "Ideias Soltas".
-const E = P + 'eventos/';
+// Eventos: as fotos da Melody com as legendas dela e o lançamento do livro do Club Portuense.
+export const EVENTS = pics(P + 'eventos/', [
+  ['cport-lancamento-1', 'Lançamento do livro À Mesa no Club Portuense'],
+  ['cport-lancamento-2', 'Lançamento de À Mesa no Club Portuense, com Jorge Dias'],
+  ['ev-selo-de-mar-c', 'Encontro de Gerações, Selo de Mar no deCastro Gaia'],
+  ['ev-almoco-setecentista', 'Um Almoço Setecentista, no deCastro Gaia'],
+  ['ev-arrebita', 'No Arrebita, com Jorge Simões'],
+  ['ev-rock-in-rio', 'Chefs Stage, no Rock in Rio'],
+  ['ev-prova-gaia', 'Prova de vinhos no deCastro Gaia, com Jorge Dias e José Manuel Sousa Soares'],
+  ['ev-pacheca', 'Evento na Quinta da Pacheca'],
+  ['ev-seixo', 'Evento na Quinta do Seixo'],
+  ['ev-ventozelo', 'Evento na Quinta de Ventozelo'],
+  ['ev-ventozelo-melody', 'Evento na Quinta de Ventozelo, com Melody Rae', '50% 12%'],
+  ['ev-jantar-ventozelo', 'Jantar especial na Quinta de Ventozelo'],
+  ['ev-trofeu-portugal', 'Júri do Troféu Portugal'],
+  ['ev-ferrugem', 'No Ferrugem, com Renato Cunha'],
+  ['ev-casario-pb', 'No Casario']
+]);
+
+// Os pratos dos eventos, arrumados pelo evento a que pertencem e com as sobremesas no fim (Melody 31 dez).
+// Os pratos do Lumni que aqui estavam passaram para a página do Lumni.
 const I = C + 'ideias-soltas/';
-export const EVENTS = [
-  ...pics(E, [
-    ['cport-lancamento-1', 'Lançamento do livro À Mesa no Club Portuense'],
-    ['cport-lancamento-2', 'Lançamento de À Mesa no Club Portuense, com Jorge Dias'],
-    ['ev-selo-de-mar-c', 'Encontro de Gerações, Selo de Mar no deCastro Gaia'],
-    ['ev-almoco-setecentista', 'Um Almoço Setecentista, no deCastro Gaia'],
-    ['ev-arrebita', 'No Arrebita, com Jorge Simões'],
-    ['ev-rock-in-rio', 'Chefs Stage, no Rock in Rio'],
-    ['ev-prova-gaia', 'Prova de vinhos no deCastro Gaia, com Jorge Dias e José Manuel Sousa Soares'],
-    ['ev-pacheca', 'Evento na Quinta da Pacheca'],
-    ['ev-seixo', 'Evento na Quinta do Seixo'],
-    ['ev-ventozelo', 'Evento na Quinta de Ventozelo'],
-    ['ev-ventozelo-melody', 'Evento na Quinta de Ventozelo, com Melody Rae', '50% 12%'],
-    ['ev-jantar-ventozelo', 'Jantar especial na Quinta de Ventozelo'],
-    ['ev-trofeu-portugal', 'Júri do Troféu Portugal'],
-    ['ev-ferrugem', 'No Ferrugem, com Renato Cunha'],
-    ['ev-casario-pb', 'No Casario']
-  ]),
-  // Jantar Essência: um prato por fotografia, em vez das duas montagens com três pratos cortados
-  { img: C + 'decastro-gaia/gaia-2015-ourico.jpg', cap: 'Ouriço do mar e ovo, Jantar Essência' },
-  { img: C + 'decastro-gaia/gaia-2015-bacalhau.jpg', cap: 'Bacalhau com mão de vitela, Jantar Essência' },
-  { img: C + 'decastro-gaia/gaia-2015-risotto.jpg', cap: 'Risotto de cogumelos, Jantar Essência' },
-  { img: 'assets/img/pratos/galeria/essencia-carne.jpg', cap: 'Jantar Essência' },
-  { img: 'assets/img/pratos/galeria/essencia-sobremesa.jpg', cap: 'Jantar Essência' },
-  ...pics(I, [
-    ['MCS_Ideias_Soltas_10_A', 'Patanisca com enguia assada e mel, Última Ceia, Canal História'],
-    ['MCS_Ideias_Soltas_10_B', 'Truta salmonada com laranja e funcho, Última Ceia, Canal História'],
-    ['MCS_Ideias_Soltas_10_C', 'Codorniz recheada, Última Ceia, Canal História'],
-    ['MCS_Ideias_Soltas_10_D', 'Sericaia com chutney de figo e noz, Última Ceia, Canal História'],
-    ['MCS_Ideias_Soltas_11_A', 'Polvo com migas de broa, 10’ Fest - Açores'],
-    ['MCS_Ideias_Soltas_11_B', 'Lombo açoriano, batata-doce e espinafres, 10’ Fest - Açores'],
-    ['MCS_Ideias_Soltas_11_C', 'Pudim de mel de ananás com curcuma, 10’ Fest - Açores'],
-    ['MCS_Ideias_Soltas_01', 'Rodovalho com arroz de lingueirão'],
-    ['MCS_Ideias_Soltas_02', 'Lula recheada com toucinho alentejano'],
-    ['MCS_Ideias_Soltas_03', 'Linguado e vieira com molho de alho-francês'],
-    ['MCS_Ideias_Soltas_04', 'Bife do lombo com espinafres e queijo da serra'],
-    ['MCS_Ideias_Soltas_05', 'Risotto de rúcula com berbigão'],
-    ['MCS_Ideias_Soltas_06', 'Borrego em duas texturas com ensopado alentejano'],
-    ['MCS_Ideias_Soltas_07', 'Mousse de chocolate com pralinê de avelã']
-  ]),
-  // sai dos pratos do deCastro Gaia: é um prato de eventos (Melody 21 dez)
-  { img: C + 'decastro-gaia/gaia-2015-maca.jpg', cap: 'Maçã com sabayon' }
+export const EVENT_DISHES = [
+  {
+    name: 'Jantar Essência', // um prato por fotografia, em vez das duas montagens com três pratos cortados
+    dishes: [
+      ...pics(C + 'decastro-gaia/', [['gaia-2015-ourico', 'Ouriço do mar e ovo'], ['gaia-2015-bacalhau', 'Bacalhau com mão de vitela e compota de Porto'], ['gaia-2015-risotto', 'Risotto de cogumelos']]),
+      { img: 'assets/img/pratos/galeria/essencia-carne.jpg' },
+      ...pics(C + 'decastro-gaia/', [['gaia-2015-maca', 'Maçã com sabayon']]),
+      { img: 'assets/img/pratos/galeria/essencia-sobremesa.jpg' }
+    ]
+  },
+  {
+    name: 'Canal História',
+    dishes: pics(I, [
+      ['MCS_Ideias_Soltas_10_A', 'Patanisca com enguia assada e mel'],
+      ['MCS_Ideias_Soltas_10_B', 'Truta salmonada com laranja e funcho'],
+      ['MCS_Ideias_Soltas_10_C', 'Codorniz recheada'],
+      ['MCS_Ideias_Soltas_10_D', 'Sericaia com chutney de figo e noz']
+    ])
+  },
+  {
+    name: '10’ Fest - Açores',
+    dishes: pics(I, [
+      ['MCS_Ideias_Soltas_11_A', 'Polvo com migas de broa'],
+      ['MCS_Ideias_Soltas_11_B', 'Lombo açoriano, batata-doce e espinafres'],
+      ['MCS_Ideias_Soltas_11_C', 'Pudim de mel de ananás com curcuma']
+    ])
+  }
 ];
 
 // O vídeo de eventos fica junto das fotos (Melody 21 dez); o "Cozinha no campo" continua na Galeria.
