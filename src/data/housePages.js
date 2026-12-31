@@ -35,8 +35,9 @@ export const HOUSE_PAGES = {
       ['Horário', 'Terça a sábado, 12h30 às 16h e 19h30 às 23h · Domingo, 12h30 às 16h']
     ],
     story: 'assets/img/hero-casas/gaia.jpg',
-    // Melody 31 dez: as duas do edifício fecham a lista. Faltam 4 fotos novas dela, que entram antes dessas.
-    spaces: ['deCastro_Gaia_01', 'deCastro_Gaia_05', 'deCastro_Gaia_06', 'deCastro_Gaia_07', 'de_castro_espa_01', 'de_castro_espa_02', 'gaia-edificio-1', 'gaia-edificio-2']
+    // Melody 31 dez: entram as quatro fotos novas da esplanada e as duas do edifício fecham a lista
+    spaces: ['deCastro_Gaia_01', 'deCastro_Gaia_05', 'deCastro_Gaia_06', 'deCastro_Gaia_07', 'de_castro_espa_01', 'de_castro_espa_02',
+      'gaia-esplanada-mojito', 'gaia-esplanada-fim-de-tarde', 'gaia-esplanada-noite', 'gaia-esplanada-fogo', 'gaia-edificio-1', 'gaia-edificio-2']
       .map((n) => C + 'decastro-gaia/' + n + '.jpg')
   },
   tom: {
